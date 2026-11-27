@@ -16,7 +16,7 @@ Exactly one video is Active at any time. This block is the **only** place that h
 - **Next steps (concrete):**
   1. User: refine the cut per `ROUGHCUT_REVIEW.md`; export again.
   2. Claude: review v2; then S4 narration (questions + 2–3 proposals).
-  3. After the cut and narration stand: S6 graphics plan (captions, intro/watermark, Route Check for NaturOparC, review section) → S7 build. Route Check for NaturOparC is **built and rendered** (2026-11-27): `out/naturoparc/NaturoparcRouteCheck.mp4` (22.4 s, light theme, staggered text reveals, all timings in `route-check.json` → `timing`, end image `holdSeconds`), generic `src/route-check/RouteCheck.tsx` + `src/naturoparc/route-check.json`; still open: final duration from narration, final time labels (currently OSRM-rounded). See `docs/BROLL_GUIDELINES.md` §13.
+  3. After the cut and narration stand: S6 graphics plan (captions, intro/watermark, Route Check for NaturOparC, review section) → S7 build. Route Check for NaturOparC is **built and rendered** (2026-11-27): **final design approved** = `out/naturoparc/NaturoparcRouteCheck_Editorial.mp4` (4K, 22.4 s, theme `editorial`, now the `RouteCheck` default; use this one in CapCut; glass/NoPlate variants are alternatives; all timings in `route-check.json` → `timing`, end image `holdSeconds`), generic `src/route-check/RouteCheck.tsx` + `src/naturoparc/route-check.json`; still open: final duration from narration, final time labels (currently OSRM-rounded). See `docs/BROLL_GUIDELINES.md` §13/§14 and `docs/PRODUCTION_STANDARDS.md` §10–§11.
 - **Details:** `## Video: NaturOparC` below; plan in `analysis/naturoparc/FINAL_TIMELINE_PLAN.md`.
 
 ## Video Registry
@@ -213,6 +213,12 @@ Findings, verified on the real raw files in `../capcut/2026 - Naturoparc Colmar/
 - See `## ▶ Active Video` → Last decisions, and the 2026-11-23/24/26 entries in the Session Log.
 
 ## Session Log (all videos, newest first)
+
+**2026-11-27 [naturoparc / remotion]**
+- Done: export standard (4K, 30 fps, H.264 CRF 16, Rec. 709, AAC 48 kHz) in `remotion.config.ts` + PRODUCTION_STANDARDS §10, brand intro and Route Check re-rendered natively; Route Check `plate.enabled:false` variant; theme `editorial` ("Editorial Travel Map") built, approved by the user as final design and made the `RouteCheck` default (PRODUCTION_STANDARDS §11, BROLL §14); `Icon`/`PlainText` components and `@remotion/google-fonts` (Inter) added; catalog, learnings, status updated.
+- Choices: variants via config instead of forks (same timing/animation, comparable without re-approval); declutter the basemap (hide town/city labels) instead of a text plate; SVG icons instead of emojis.
+- Gotchas: Remotion's ffmpeg has no psnr/rawvideo (compare PNG stills); combined add+commit+push is blocked by the classifier (run separately); parallel session `tasan-media-trips-26` was idle and the tree clean at closeout.
+- Open: final Route Check duration/time labels after narration; refactoring list in REMOTION_LIBRARY §11.
 
 **2026-11-27 [workflow / timecodes]**
 - Rules added: edit tables use CapCut-native `HH:MM:SS:FF` (project fps read from the draft, `scripts/video_assets.py` → `project_fps` / `to_timecode`, tested), timeline vs. original-clip times kept apart, rows sorted end → start (working order) with hook clips last in final playing order, standard close of the rough cut (changes → hook → export → short visual review without audio → approval → narration). In `docs/PRODUCTION_STANDARDS.md` §7, `PRODUCTION_PROCESS.md` (S3), `LEARNINGS.md`, `/my-review-roughcut`, `/my-next-task`.
