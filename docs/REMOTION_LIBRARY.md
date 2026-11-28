@@ -55,6 +55,14 @@ Ersetzt nach Freigabe das separate `TasanBrandIntro` (PRODUCTION_STANDARDS §3).
 - **Echtes Glas:** nur möglich, wenn das Footage in der Remotion-Komposition liegt (`backdrop`); im transparenten Export bleibt es ein Alpha-sicherer Glaslook (Körperverlauf, Kante, Glanz, Schatten).
 - **Einschränkungen:** Vorschau nutzt lokale Proxies in `public/_brandtest/` (gitignored, Familienmaterial).
 
+#### TasanSignatureLogo — Wortmarke „Signatur“ mit Split-A-Choreografie (Konzeptphase, NICHT freigegeben)
+- **Entscheidung:** Entwurf 5 „Signatur“ (eigene Zeichnung: geschlossene Körper, A ohne Balken mit flacher Spitze und Punkt) der Wortmarken-Studie. Geometrie zentral in `src/brand/signature.ts` (Polygone, S aus der Mittellinie berechnet, optisches Kerning).
+- **Pfad:** `src/brand/TasanSignatureLogo.tsx` (`TasanSignatureLogo`, `TasanSignatureWatermark`), Vorschau `src/brand/TasanSignaturePreview.tsx` (`TasanSignaturePreview` mit `bg`, `sound` A/B/none). V1 (`TasanLogo`) und V2 (`TasanLogoFrostV2`) bleiben als Vergleich.
+- **Choreografie (96 Frames @30 fps, Konstanten `SIG`):** ein A in der Mitte (0–12) → teilt sich in zwei A (14–34), S im Spalt (20–34), T/N versetzt (26–43) → Präsentation mit Lichtlauf + Akzent (40–60) → geschwungener Flug mit leichtem Overshoot in die Ecke (56–90) → ab 90 statisch = Wasserzeichen.
+- **Material:** milchige Tönung, Lichtsichel an den Kanten, Schattensichel, Unterkanten-Caustic, Haarkante, wanderndes Licht (Winkel dreht bis Flugende, dann fix), weicher Schatten. Alpha-sicher; kein Footage im Glas (siehe LEARNINGS: Three.js verworfen).
+- **Sonic Logo v3:** `scripts/brand/make-sonic-logo-v3.py` → `public/brand/audio/logo/tasan-sig-{A,B}.wav`; A „Aurora“ (warm, Drone + Pad-Aufbau, langer Ausklang), B „Pulse“ (Hybrid, straffer). Reine Synthese, Timing-Block spiegelt `SIG`.
+- **Export:** `npx remotion render TasanSignatureLogo x.mov --config=remotion.alpha.config.ts --scale=2 --muted`; Wasserzeichen: `npx remotion still TasanSignatureWatermark x.png --scale=2`; Ton separat (WAV) in CapCut an den Overlay-Start legen.
+
 #### Wortmarken-Studie (Entwurfsphase, intern)
 - **Pfad:** `src/brand/wordmarks.tsx` (6 statische TASAN-Wortmarken als Einheitenraum + `node`-Renderer), `src/brand/TasanWordmarkMatrix.tsx` (Design-Matrix: flach dunkel/hell, Glas hell/dunkel, Wasserzeichen 1:1; Composition `TasanWordmarkMatrix`), `src/brand/TasanFontSpecimen.tsx` (Schriftmuster, `TasanFontSpecimen`). Footage-Proxies als `public/_brandtest/{bright,dark,busy}.jpg` (lokal, gitignored).
 - **Glas-Renderer (`GlassMark`):** geschlossener Körper — Footage durch die Buchstaben (vergrößert + Milchglas-Blur), Tönung, Sheen, Lichtsichel nur an oberen Kanten, Unterkanten-Caustic, Haar-Innenkante (feMorphology erode), weicher Schatten. Keine Konturlinie rundherum.
