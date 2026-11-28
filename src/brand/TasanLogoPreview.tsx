@@ -1,6 +1,7 @@
 import React from 'react';
-import { AbsoluteFill, OffthreadVideo, Sequence, staticFile } from 'remotion';
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile } from 'remotion';
 import { TasanLogo, type TasanLogoVariant } from './TasanLogo';
+import { TasanLogoFrostV2 } from './TasanLogoFrostV2';
 
 /**
  * Preview-only compositions for judging the logo concepts over real footage.
@@ -45,6 +46,48 @@ export const TasanLogoMatrix: React.FC<{ real: boolean }> = ({ real }) => {
 					</div>
 				)),
 			)}
+		</AbsoluteFill>
+	);
+};
+
+/** Frost V2 over footage; optional sonic logo (A/B) locked to the animation start. */
+export const TasanLogoV2Preview: React.FC<{ bg: PreviewBg; real: boolean; sound: 'A' | 'B' | 'none' }> = ({ bg, real, sound }) => (
+	<AbsoluteFill style={{ background: '#000' }}>
+		<Footage bg={bg} />
+		<Sequence from={12} durationInFrames={PREVIEW_DURATION - 12} layout="none">
+			<TasanLogoFrostV2 backdrop={real ? <Footage bg={bg} /> : undefined} />
+			{sound !== 'none' && <Audio src={staticFile(`brand/audio/logo/tasan-sonic-${sound}.wav`)} />}
+		</Sequence>
+	</AbsoluteFill>
+);
+
+const Tag: React.FC<{ text: string; left: number; top: number }> = ({ text, left, top }) => (
+	<div style={{ position: 'absolute', left, top, fontFamily: 'Helvetica Neue, Arial, sans-serif', fontSize: 30, fontWeight: 600, letterSpacing: 2, color: '#fff', textShadow: '0 1px 6px rgba(0,0,0,0.8)' }}>{text}</div>
+);
+
+/** Direct comparison: V1 (left) vs V2 (right), two footage rows. Each cell is a 1920x1080 scene scaled to 960x540. */
+export const TasanLogoCompare: React.FC<{ bgTop: PreviewBg; bgBottom: PreviewBg }> = ({ bgTop, bgBottom }) => {
+	const rows: PreviewBg[] = [bgTop, bgBottom];
+	return (
+		<AbsoluteFill style={{ background: '#111' }}>
+			{rows.map((bg, r) => (
+				<React.Fragment key={r}>
+					<div style={{ position: 'absolute', left: 0, top: r * 540, width: 960, height: 540, overflow: 'hidden' }}>
+						<div style={{ width: 1920, height: 1080, transform: 'scale(0.5)', transformOrigin: '0 0', position: 'relative' }}>
+							<TasanLogoPreview variant="frost" bg={bg} real />
+						</div>
+					</div>
+					<div style={{ position: 'absolute', left: 960, top: r * 540, width: 960, height: 540, overflow: 'hidden' }}>
+						<div style={{ width: 1920, height: 1080, transform: 'scale(0.5)', transformOrigin: '0 0', position: 'relative' }}>
+							<TasanLogoV2Preview bg={bg} real sound="none" />
+						</div>
+					</div>
+				</React.Fragment>
+			))}
+			<Tag text="FROST V1" left={20} top={1024} />
+			<Tag text="FROST V2" left={980} top={1024} />
+			<div style={{ position: 'absolute', left: 958, top: 0, width: 4, height: 1080, background: '#111' }} />
+			<div style={{ position: 'absolute', left: 0, top: 538, width: 1920, height: 4, background: '#111' }} />
 		</AbsoluteFill>
 	);
 };

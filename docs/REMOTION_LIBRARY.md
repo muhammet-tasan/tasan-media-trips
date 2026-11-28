@@ -55,6 +55,12 @@ Ersetzt nach Freigabe das separate `TasanBrandIntro` (PRODUCTION_STANDARDS §3).
 - **Echtes Glas:** nur möglich, wenn das Footage in der Remotion-Komposition liegt (`backdrop`); im transparenten Export bleibt es ein Alpha-sicherer Glaslook (Körperverlauf, Kante, Glanz, Schatten).
 - **Einschränkungen:** Vorschau nutzt lokale Proxies in `public/_brandtest/` (gitignored, Familienmaterial).
 
+#### TasanLogoFrostV2 — Iteration 2 des Konzepts Frost (Konzeptphase, NICHT freigegeben)
+- **Pfad:** `src/brand/TasanLogoFrostV2.tsx` (`TasanLogoFrostV2`, `TasanWatermarkV2`); V1 (`TasanLogo` variant `frost`) bleibt als Vergleich. Vorschau/Vergleich: `TasanLogoV2Preview` (`bg`, `real`, `sound` A/B/none), `TasanLogoCompare` (`bgTop`, `bgBottom`).
+- **Neu gegenüber V1:** kompaktere Wortmarke (~25 % schmaler, optisches Kerning), räumliches Glas aus Maskenebenen (Körperverlauf, Lichtseiten-Glanzsichel, Schatten-Sichel, Caustic an der Unterkante, gerichtetes Kantenlicht, feine Chromatik, Glasperlen als A-Punkte), **wanderndes Licht** (Lichtwinkel dreht sich bis Bewegungsende, danach fix), Buchstaben-Aufbau per Wipe von unten + Blur-in + Stagger, diagonaler Sweep + dünner Anamorphic-Streak, **Optical Sizing** (beim Verkleinern dickere Striche + weitere Laufweite), Bewegung mit Scale-vor-Position und leichtem Bogen. 76 Frames @30 fps (Aufbau 2–32, Sweep 24–46, Move 40–70, ab 70 statisch).
+- **Sonic Logo:** `scripts/brand/make-sonic-logo.py` (reine numpy-Synthese, keine Samples → rechtlich eindeutig) erzeugt `public/brand/audio/logo/tasan-sonic-A.wav` („Crystal“, 5 Glasglocken pro Buchstabe) und `-B.wav` („Warm“, Sub-Swell + Singing-Glass); Timing-Block im Skript spiegelt die Konstanten der Komponente (`V2_*`).
+- **Export:** `npx remotion render TasanLogoFrostV2 out/brand/logo/v2/x.mov --config=remotion.alpha.config.ts --scale=2 --muted` + `npx remotion still TasanWatermarkV2 …png --scale=2`; Ton separat als WAV in CapCut an den Animationsstart legen.
+
 ### 📋 Outro
 Nicht entworfen.
 

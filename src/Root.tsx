@@ -6,7 +6,8 @@ import { NaturoparcRouteCheck, NaturoparcRouteCheckNoPlate, NaturoparcRouteCheck
 import { routeCheckTimeline } from './route-check/RouteCheck';
 import { TasanBrandIntro, INTRO_DURATION } from './brand/TasanBrandIntro';
 import { TasanLogo, TasanWatermark, TASAN_LOGO_DURATION } from './brand/TasanLogo';
-import { TasanLogoPreview, TasanLogoMatrix, PREVIEW_DURATION } from './brand/TasanLogoPreview';
+import { TasanLogoPreview, TasanLogoMatrix, TasanLogoV2Preview, TasanLogoCompare, PREVIEW_DURATION } from './brand/TasanLogoPreview';
+import { TasanLogoFrostV2, TasanWatermarkV2, TASAN_V2_DURATION } from './brand/TasanLogoFrostV2';
 
 export const Root: React.FC = () => {
 	return (
@@ -76,6 +77,11 @@ export const Root: React.FC = () => {
 			<Composition id="TasanWatermark" component={TasanWatermark} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ variant: 'frost' as const }} />
 			<Composition id="TasanLogoPreview" component={TasanLogoPreview} durationInFrames={PREVIEW_DURATION} fps={30} width={1920} height={1080} defaultProps={{ variant: 'frost' as const, bg: 'busy' as const, real: true }} />
 			<Composition id="TasanLogoMatrix" component={TasanLogoMatrix} durationInFrames={PREVIEW_DURATION} fps={30} width={1920} height={1080} defaultProps={{ real: true }} />
+			{/* Frost V2 (iteration; V1 = TasanLogo variant frost stays as reference) */}
+			<Composition id="TasanLogoFrostV2" component={TasanLogoFrostV2} durationInFrames={TASAN_V2_DURATION} fps={30} width={1920} height={1080} />
+			<Composition id="TasanWatermarkV2" component={TasanWatermarkV2} durationInFrames={1} fps={30} width={1920} height={1080} />
+			<Composition id="TasanLogoV2Preview" component={TasanLogoV2Preview} durationInFrames={PREVIEW_DURATION} fps={30} width={1920} height={1080} defaultProps={{ bg: 'busy' as const, real: true, sound: 'A' as const }} />
+			<Composition id="TasanLogoCompare" component={TasanLogoCompare} durationInFrames={PREVIEW_DURATION} fps={30} width={1920} height={1080} defaultProps={{ bgTop: 'bright' as const, bgBottom: 'dark' as const }} />
 			<Composition
 				id="TasanBrandIntro"
 				component={TasanBrandIntro}
