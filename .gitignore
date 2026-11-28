@@ -38,7 +38,4 @@ analysis/*/gallery.html
 analysis/*/editlist.csv
 analysis/*/events_summary.json
 
-# Per-session notification on/off state (ntfy hooks) — ephemeral, session-scoped,
-# recreated as needed; never shared across machines or committed
-.claude/notify-state/
 public/_brandtest/

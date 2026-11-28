@@ -36,9 +36,8 @@ Shared infrastructure (`public/geo/`, `public/maplibre/`) stays where it is, not
 - **docs/FOOTAGE_ANALYSIS.md** – Supporting footage-sighting tool (metadata/thumbnails/gallery for raw DJI clips; §10: finding overlooked scenes); consult before extending `scripts/footage-analysis/`
 - **PROJECT_STATUS.md → `## Video Assets (portable)`** – per-video mapping slug → CapCut folder name/raw/export/draft (names only, no absolute paths); `scripts/video_assets.py` resolves the machine-specific paths (env `TASAN_CAPCUT_ROOT`, optional gitignored `.claude/local.json`). Add a row for every new video. Tests: `python3 scripts/test-video-assets.py`
 - **docs/CAPCUT_DRAFT_RESEARCH.md** – PARKED research on generating CapCut projects; preserved knowledge only, do not build on it. Reading a CapCut draft read-only for review is fine
-- **docs/NOTIFICATIONS.md** – Optional mobile push notifications (ntfy.sh) for this project; per-task option `/my-notification-on`, off by default (run `python3 scripts/test-notifications.py` after touching the hooks)
-- **.claude/skills/** – Workflow skills (slash commands) for project management (includes `/my-notification-on`)
-- **.claude/hooks/** – Notification hooks for this project only (see `docs/NOTIFICATIONS.md`); not global to other Claude Code projects
+- **docs/NOTIFICATIONS.md** – Optional mobile push notifications (ntfy.sh) for this project; global skill `/my-notification once|on|off|status`, off by default per session (run `python3 scripts/test-notifications.py` after touching the hooks)
+- **.claude/skills/** – Workflow skills (slash commands) for project management (project skills; `/my-notification` is global in `~/.claude/skills/`)
 - **src/** – Remotion compositions (React + TypeScript) for targeted B-roll/graphics only, not full video assembly
 - **scripts/footage-analysis/** – Standalone Python tool for sighting raw footage before a CapCut rough cut; not Remotion, not part of the composition code
 - **public/** – Static assets and video files

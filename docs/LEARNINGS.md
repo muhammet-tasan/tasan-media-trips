@@ -73,6 +73,6 @@ Format: `- **Learning** — Warum/Wie. *(Quelle, Datum · Stufe)*`
 - **Arbeitsstil:** Analyse gründlich, aber intern; im Chat nur die eine Schnittanleitung als Tabelle (Timecode | Szene | Änderung | Dauer | Priorität), ohne Kürzel und Zeilenverweise, mit vollständigem Dateinamen + Start/Ende bei neuem Material. *(2026-11-27)*
 - **Projektgedächtnis:** Active-Video-Block + Registry + je Video ein Abschnitt; Skills lesen generisch und prüfen gegen Git; keine Videonamen in Skills/CLAUDE.md. *(2026-11-24)*
 - **Git-Historie kann „pausiert“ nicht von „fertig“ unterscheiden** — Status beim Nutzer erfragen. *(2026-11-24)*
-- **Benachrichtigungen sind eine Auftrags-Option** (`/my-notification-on` im Prompt), standardmäßig aus, per Hook erzwungen — nicht über Prompt-Anweisungen. *(2026-11-24)*
+- **Benachrichtigungen:** ein globaler Skill `/my-notification once|on|off|status`, pro Session, standardmäßig aus, per Hook erzwungen — nicht über Prompt-Anweisungen. Claude Code kennt für Skill-Argumente nur `argument-hint`, keine echte Autovervollständigung. *(2026-11-28)*
 - **CapCut-Entwürfe sind lesbares JSON** (Schnittliste auslesbar, Generieren geparkt, `docs/CAPCUT_DRAFT_RESEARCH.md`); CapCut exportiert standardmäßig nach `%LOCALAPPDATA%\CapCut\Videos\<Entwurfsname>.mp4`. *(2026-11-26 · S2/S3)*
 - **Pfade pro Video: Namen im Repo, Pfade pro Rechner lokal** — Tabelle `Video Assets (portable)` + `scripts/video_assets.py`. *(2026-11-24)*

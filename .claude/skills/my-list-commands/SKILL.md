@@ -28,7 +28,7 @@ This project includes eight specialized commands to streamline workflow:
 
 6. **`/my-review-roughcut`** — Reviews your CapCut rough cut of the active video with time-based suggestions (dramaturgy, image quality, retention, scene length, information, B-roll placement, privacy) and points out overlooked raw-footage scenes; writes `analysis/<slug>/ROUGHCUT_REVIEW.md`.
 
-7. **`/my-notification-on`** — Per-task option: add it to any prompt (e.g. `/goal /my-notification-on <Bedingung>`) to get ntfy.sh push notifications for that task only. Off by default; resets automatically after the task. See `docs/NOTIFICATIONS.md`.
+7. **`/my-notification once|on|off|status`** — Global (all projects) ntfy.sh push switch: `once` = next task only, `on` = whole session, `off`, `status`. Off by default in every new session. See `docs/NOTIFICATIONS.md`.
 
 8. **`/my-remotion-library`** — Central entry to our own Remotion components: without arguments a categorized overview (available / internal / planned); with a task it finds and reuses existing components before anything new is built. Catalog: `docs/REMOTION_LIBRARY.md`.
 

@@ -102,6 +102,7 @@ Final German voice-over added near the end, but narration topics/approximate tim
 > **Registry status: done** — completed, confirmed by the user on 2026-11-24. The unchecked items, "Blocked/In Progress" and "Next Steps" below are the **historical** planning state from before completion; they are no longer open work. Kept for reference (the B-roll components and decisions remain the reference implementation for future videos).
 
 ### Status
+- [x] **Current design (2026-11-28, global):** one global skill `~/.claude/skills/my-notification/` + one global hook script `~/.claude/hooks/notify.py` (hooks in `~/.claude/settings.json`); modes `once` (next task, auto-off) / `on` (session) / `off` / `status`; new sessions start OFF; per-session state; skill shows `argument-hint` (Claude Code has no enum autocomplete for skills). Project hooks and `/my-notification-on` removed (no duplicate pings). Tested: `python3 scripts/test-notifications.py` (50 checks). Supersedes the per-task design below. See `docs/NOTIFICATIONS.md`
 - [x] Main Pocket 3 footage manually cut in CapCut
 - [x] Unwanted spoken voices removed from original footage (useful ambient sound kept where possible)
 - [x] 9-second Lamborghini intro/hook added
@@ -355,7 +356,7 @@ Local-only tool for sighting raw DJI Osmo Pocket 3 footage before building a Cap
 
 ## Shared Tooling: Notifications
 
-Optional mobile push notifications (ntfy.sh, topic `tasan-trips`) scoped to this project only, not global to other Claude Code projects. Full mechanism, usage, and limits documented in `docs/NOTIFICATIONS.md` — this section only tracks status.
+Optional mobile push notifications (ntfy.sh, topic `tasan-trips`) now **global** (all projects), controlled by the skill `/my-notification once|on|off|status`. Full mechanism, usage, and limits documented in `docs/NOTIFICATIONS.md` — this section only tracks status.
 
 ### Status
 - [x] **Current design (2026-11-24, per-task):** single script `.claude/hooks/notify.py` (hooks `UserPromptSubmit`/`Stop`/`Notification`/`SessionStart`/`SessionEnd` in `.claude/settings.json`). Off by default; the standalone token `/my-notification-on` anywhere in a prompt (e.g. `/goal /my-notification-on …`) arms notifications for **that task only**, bound to the hook payload's `prompt_id`; cleared when the task ends and again at the next prompt. `/goal` alone arms nothing. Replaced the older `toggle.sh`/`ntfy-ping.sh`/`session-*.sh` scripts and the never-released `/my-notification-off`. Details: `docs/NOTIFICATIONS.md`
