@@ -55,6 +55,10 @@ Ersetzt nach Freigabe das separate `TasanBrandIntro` (PRODUCTION_STANDARDS §3).
 - **Echtes Glas:** nur möglich, wenn das Footage in der Remotion-Komposition liegt (`backdrop`); im transparenten Export bleibt es ein Alpha-sicherer Glaslook (Körperverlauf, Kante, Glanz, Schatten).
 - **Einschränkungen:** Vorschau nutzt lokale Proxies in `public/_brandtest/` (gitignored, Familienmaterial).
 
+#### Wortmarken-Studie (Entwurfsphase, intern)
+- **Pfad:** `src/brand/wordmarks.tsx` (6 statische TASAN-Wortmarken als Einheitenraum + `node`-Renderer), `src/brand/TasanWordmarkMatrix.tsx` (Design-Matrix: flach dunkel/hell, Glas hell/dunkel, Wasserzeichen 1:1; Composition `TasanWordmarkMatrix`), `src/brand/TasanFontSpecimen.tsx` (Schriftmuster, `TasanFontSpecimen`). Footage-Proxies als `public/_brandtest/{bright,dark,busy}.jpg` (lokal, gitignored).
+- **Glas-Renderer (`GlassMark`):** geschlossener Körper — Footage durch die Buchstaben (vergrößert + Milchglas-Blur), Tönung, Sheen, Lichtsichel nur an oberen Kanten, Unterkanten-Caustic, Haar-Innenkante (feMorphology erode), weicher Schatten. Keine Konturlinie rundherum.
+
 #### TasanLogoFrostV2 — Iteration 2 des Konzepts Frost (Konzeptphase, NICHT freigegeben)
 - **Pfad:** `src/brand/TasanLogoFrostV2.tsx` (`TasanLogoFrostV2`, `TasanWatermarkV2`); V1 (`TasanLogo` variant `frost`) bleibt als Vergleich. Vorschau/Vergleich: `TasanLogoV2Preview` (`bg`, `real`, `sound` A/B/none), `TasanLogoCompare` (`bgTop`, `bgBottom`).
 - **Neu gegenüber V1:** kompaktere Wortmarke (~25 % schmaler, optisches Kerning), räumliches Glas aus Maskenebenen (Körperverlauf, Lichtseiten-Glanzsichel, Schatten-Sichel, Caustic an der Unterkante, gerichtetes Kantenlicht, feine Chromatik, Glasperlen als A-Punkte), **wanderndes Licht** (Lichtwinkel dreht sich bis Bewegungsende, danach fix), Buchstaben-Aufbau per Wipe von unten + Blur-in + Stagger, diagonaler Sweep + dünner Anamorphic-Streak, **Optical Sizing** (beim Verkleinern dickere Striche + weitere Laufweite), Bewegung mit Scale-vor-Position und leichtem Bogen. 76 Frames @30 fps (Aufbau 2–32, Sweep 24–46, Move 40–70, ab 70 statisch).

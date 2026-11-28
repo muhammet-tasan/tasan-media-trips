@@ -7,6 +7,8 @@ import { routeCheckTimeline } from './route-check/RouteCheck';
 import { TasanBrandIntro, INTRO_DURATION } from './brand/TasanBrandIntro';
 import { TasanLogo, TasanWatermark, TASAN_LOGO_DURATION } from './brand/TasanLogo';
 import { TasanLogoPreview, TasanLogoMatrix, TasanLogoV2Preview, TasanLogoCompare, PREVIEW_DURATION } from './brand/TasanLogoPreview';
+import { TasanWordmarkMatrix } from './brand/TasanWordmarkMatrix';
+import { TasanFontSpecimen } from './brand/TasanFontSpecimen';
 import { TasanLogoFrostV2, TasanWatermarkV2, TASAN_V2_DURATION } from './brand/TasanLogoFrostV2';
 
 export const Root: React.FC = () => {
@@ -82,6 +84,8 @@ export const Root: React.FC = () => {
 			<Composition id="TasanWatermarkV2" component={TasanWatermarkV2} durationInFrames={1} fps={30} width={1920} height={1080} />
 			<Composition id="TasanLogoV2Preview" component={TasanLogoV2Preview} durationInFrames={PREVIEW_DURATION} fps={30} width={1920} height={1080} defaultProps={{ bg: 'busy' as const, real: true, sound: 'A' as const }} />
 			<Composition id="TasanLogoCompare" component={TasanLogoCompare} durationInFrames={PREVIEW_DURATION} fps={30} width={1920} height={1080} defaultProps={{ bgTop: 'bright' as const, bgBottom: 'dark' as const }} />
+			<Composition id="TasanWordmarkMatrix" component={TasanWordmarkMatrix} durationInFrames={1} fps={30} width={3900} height={2170} />
+			<Composition id="TasanFontSpecimen" component={TasanFontSpecimen} durationInFrames={1} fps={30} width={2000} height={1500} />
 			<Composition
 				id="TasanBrandIntro"
 				component={TasanBrandIntro}
