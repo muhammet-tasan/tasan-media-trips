@@ -46,8 +46,14 @@ Google-Review-Abschnitt (Top-5-Kommentare + Fazit des Autors, S8), Cost Check, P
 - **Beispiel:** `npx remotion render src/index.ts TasanBrandIntro out/brand/TasanBrandIntro.mp4`
 - **Doku:** Kommentarkopf der Datei (Messungen des Rings), `LEARNINGS.md` → Branding.
 
-### 📋 Wasserzeichen-Reveal (Standard §3)
-TASAN-Schriftzug erscheint über laufender Aufnahme, verkleinert sich, gleitet in eine Ecke und bleibt dezent stehen. Als Overlay mit Transparenz (Alpha-Export) zu planen. Noch nicht gebaut; `TasanBrandIntro` bleibt bis dahin unverändert.
+### 🧪 TasanLogo — animiertes Wort-Logo → Eck-Wasserzeichen (Konzeptphase, NICHT freigegeben)
+Ersetzt nach Freigabe das separate `TasanBrandIntro` (PRODUCTION_STANDARDS §3). Bis zur Entscheidung bleibt das alte Intro unverändert.
+- **Pfad:** `src/brand/TasanLogo.tsx` (Komponente `TasanLogo`, `TasanWatermark`), Vorschau-Kompositionen `src/brand/TasanLogoPreview.tsx` (`TasanLogoPreview`, `TasanLogoMatrix`).
+- **Konzepte (`variant`):** `frost` (kräftige Glasröhren, Specular-Sweep) · `etch` (Haarlinie zeichnet sich, verdickt zu Glas, weite Laufweite) · `lens` (Glaslinse fährt über das Wort und enthüllt es). Eigene Monoline-Buchstaben als SVG-Pfade (A ohne Querbalken, mit Punkt).
+- **Konfiguration:** `variant`, `corner` (top-left/-right, bottom-left/-right), `backdrop` (dasselbe Footage-Element wie darunter → echtes Glas), `scrim`, `frameOverride`. Timing 66 Frames @30 fps (Reveal 0–30, Hold bis 36, Bewegung 36–64); Endframe = Wasserzeichen.
+- **Exporte:** transparent per `remotion.alpha.config.ts` (ProRes 4444 + Alpha, 4K via `--scale=2`), Wasserzeichen als PNG-Still der Komposition `TasanWatermark`. Beispiel: `npx remotion render TasanLogo out/brand/logo/x.mov --config=remotion.alpha.config.ts --scale=2 --props='{"variant":"frost"}'`.
+- **Echtes Glas:** nur möglich, wenn das Footage in der Remotion-Komposition liegt (`backdrop`); im transparenten Export bleibt es ein Alpha-sicherer Glaslook (Körperverlauf, Kante, Glanz, Schatten).
+- **Einschränkungen:** Vorschau nutzt lokale Proxies in `public/_brandtest/` (gitignored, Familienmaterial).
 
 ### 📋 Outro
 Nicht entworfen.

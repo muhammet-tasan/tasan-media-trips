@@ -15,6 +15,10 @@ Format: `- **Learning** — Warum/Wie. *(Quelle, Datum · Stufe)*`
 - **Erst Schnitt, dann Erzählung, dann Grafiken** — Grafikdauer folgt dem Sprechtext, nicht umgekehrt. *(Mulhouse RouteCheck: von 8 s auf 16 s gewachsen, weil 8 s die Inhalte nicht trugen · S6)*
 
 ## Grafiken & Remotion (S6/S7)
+- **Branding-Overlay: Alpha-Glas ≠ echtes Glas** — ein transparenter Export kann das Footage darunter nicht brechen; Körperverlauf + Kantenlicht + Schatten wirken auf hell und dunkel. Echte Brechung/Vergrößerung geht nur mit dem Footage in der Komposition (`<foreignObject>` mit Gegentransformation, Maske aus den Buchstaben). *(TasanLogo · S7)*
+- **ProRes-Alpha braucht eigene Config** — die globale `remotion.config.ts` (CRF/yuv420p) lässt `--codec=prores` scheitern; `--config=remotion.alpha.config.ts` benutzen. Letzter Animations-Frame vs. Wasserzeichen-PNG: max. Differenz 2/255 (10-Bit-Quantisierung). *(TasanLogo · S7)*
+- **`<Freeze>` in 1-Frame-Komposition zeigt Frame 0** — für Standbilder eines späten Animationsframes einen `frameOverride`-Prop verwenden. *(TasanLogo · S7)*
+- **`remotion ffmpeg` unter Git-Bash:** Filter wie `scale=1920:-2,fps=30` werden verstümmelt → `-s 1920x1080 -r 30` nutzen; Ausgabepfade absolut angeben. *(TasanLogo · S7)*
 - **Route Check: echte Karte, echte Routen** — MapLibre + OpenFreeMap, OSRM-Routen lokal gecacht, Ländergrenzen als eigene Ebene; keine gezeichneten Phantasie-Karten. *(Mulhouse · S7)*
 - **Route Check «Editorial Travel Map» ist der Standard** — eine Schriftfamilie (Inter), Grün trägt Inhalt/Icons, Terrakotta nur die Routen-Geschichte, Länderkürzel winzig (13 px); lieber Karten-Labels ausblenden und helle Textkontur nutzen als eine Tafel dahinterlegen. *(NaturOparC · S7)*
 - **Keine farbigen Emojis im Layout** — SVG-Linien-Icons (`src/components/Icons.tsx`) wirken ruhiger und lassen sich in Markenfarbe färben; der Standort-Pin als Emoji (rosa) brach die Palette. *(NaturOparC · S7)*

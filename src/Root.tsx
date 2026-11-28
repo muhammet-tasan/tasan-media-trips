@@ -5,6 +5,8 @@ import { MulhouseTripScore, MULHOUSE_TRIP_SCORE_DURATION } from './mulhouse-auto
 import { NaturoparcRouteCheck, NaturoparcRouteCheckNoPlate, NaturoparcRouteCheckEditorial, NATUROPARC_ROUTE_CHECK_CONFIG } from './naturoparc/NaturoparcRouteCheck';
 import { routeCheckTimeline } from './route-check/RouteCheck';
 import { TasanBrandIntro, INTRO_DURATION } from './brand/TasanBrandIntro';
+import { TasanLogo, TasanWatermark, TASAN_LOGO_DURATION } from './brand/TasanLogo';
+import { TasanLogoPreview, TasanLogoMatrix, PREVIEW_DURATION } from './brand/TasanLogoPreview';
 
 export const Root: React.FC = () => {
 	return (
@@ -69,6 +71,11 @@ export const Root: React.FC = () => {
 				width={1920}
 				height={1080}
 			/>
+			{/* New TASAN logo (animated wordmark -> corner watermark). Transparent comps have no background. */}
+			<Composition id="TasanLogo" component={TasanLogo} durationInFrames={TASAN_LOGO_DURATION} fps={30} width={1920} height={1080} defaultProps={{ variant: 'frost' as const }} />
+			<Composition id="TasanWatermark" component={TasanWatermark} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ variant: 'frost' as const }} />
+			<Composition id="TasanLogoPreview" component={TasanLogoPreview} durationInFrames={PREVIEW_DURATION} fps={30} width={1920} height={1080} defaultProps={{ variant: 'frost' as const, bg: 'busy' as const, real: true }} />
+			<Composition id="TasanLogoMatrix" component={TasanLogoMatrix} durationInFrames={PREVIEW_DURATION} fps={30} width={1920} height={1080} defaultProps={{ real: true }} />
 			<Composition
 				id="TasanBrandIntro"
 				component={TasanBrandIntro}
