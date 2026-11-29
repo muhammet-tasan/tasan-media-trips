@@ -25,7 +25,7 @@
         "lon": 7.3585,
         "lat": 48.0794
       },
-      "at": 13
+      "at": 11.6
     },
     {
       "key": "strasbourg",
@@ -36,7 +36,7 @@
         "lon": 7.7521,
         "lat": 48.5734
       },
-      "at": 15.1
+      "at": 13.0
     },
     {
       "key": "freiburg",
@@ -47,7 +47,7 @@
         "lon": 7.8421,
         "lat": 47.999
       },
-      "at": 17.2
+      "at": 14.4
     },
     {
       "key": "basel",
@@ -59,7 +59,11 @@
         "lon": 7.5886,
         "lat": 47.5596
       },
-      "at": 19.3
+      "at": 15.8,
+      "labelOffset": {
+        "x": 30,
+        "y": 12
+      }
     }
   ],
   "theme": "light",
@@ -110,7 +114,7 @@
     "destinationAt": 1.5,
     "establishSeconds": 1.5,
     "fadeSeconds": 0.6,
-    "endImageAt": 20.4,
+    "endImageAt": 16.9,
     "plate": {
       "at": 1.5,
       "fade": 0.8
@@ -124,5 +128,35 @@
     "location": {
       "at": 5
     }
-  }
+  },
+  "mapEmphasis": {
+    "borders": {
+      "color": "rgba(25,59,43,0.78)",
+      "width": 3.4,
+      "dash": [
+        14,
+        7
+      ]
+    },
+    "rivers": {
+      "color": "rgba(58,138,176,0.95)",
+      "width": 4.6,
+      "minorWidth": 1.4,
+      "minorColor": "rgba(130,180,205,0.55)",
+      "highlightNames": [
+        "Rhein",
+        "Rhin",
+        "Rhine",
+        "Grand Canal d'Alsace",
+        "Rheinseitenkanal"
+      ]
+    },
+    "motorways": {
+      "color": "#fbe6bd",
+      "casingColor": "#c2a56e",
+      "width": 3.2
+    }
+  },
+  "infoLeft": 250,
+  "destArrow": {}
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { LngLat, LngLatBounds, Map as MapLibreMap, config as maplibreConfig } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -59,12 +59,24 @@ export type RouteCheckConfig = {
 	/** Horizontal shift (px, negative = left) and width of the info plate (default 0 / 660). */
 	plateOffsetX?: number;
 	plateWidth?: number;
+	/** Editorial theme: left edge of the info block in px (default 8 % of the canvas width). Larger = closer to the map centre. */
+	infoLeft?: number;
+	/** Editorial theme: curved terracotta arrow from the destination title to the destination marker (draws on with the title). Omitted = no arrow. */
+	destArrow?: { /** start delay after the title reveal in s (default 0.3) */ delay?: number; /** draw duration in s (default 1) */ seconds?: number; /** bow of the curve as fraction of the length, negative = other side (default 0.16) */ bow?: number; /** gap to the marker centre in px (default 40) */ gapEnd?: number; /** gap after the title text in px (default 26) */ gapStart?: number; width?: number };
 	/** Map background colour (default: theme). */
 	mapBackground?: string;
 	/** Frosted-glass plate: fill colour incl. alpha, blur radius (px), saturation, border, shadow. All optional (default: theme). */
 	plate?: { /** false = no container at all (no fill, glass, border, shadow): text sits directly on the map with a text shadow. Default true. */ enabled?: boolean; /** text-shadow used when enabled=false (default: theme label shadow) */ textShadow?: string; background?: string; blur?: number; saturate?: number; border?: string; shadow?: string };
 	/** Timing in SECONDS: sync the reveals to the voice-over here, no code changes needed. */
 	timing?: RouteCheckTiming;
+	/** Optional geographic emphasis (all widths in px at the resting zoom, scaled with zoom). Omitted = map exactly as before.
+	 * Hierarchy (bottom -> top): rivers < motorways < country borders < animated routes. */
+	mapEmphasis?: MapEmphasis;
+};
+export type MapEmphasis = {
+	borders?: { color?: string; width?: number; dash?: number[] };
+	rivers?: { color?: string; width?: number; /** width of minor waterways (default width * 0.35) */ minorWidth?: number; /** colour of minor waterways (default: colour) */ minorColor?: string; /** waterway names drawn at full emphasis (e.g. the Rhine); all others use minorWidth/minorColor. Empty = by waterway class (river/canal). */ highlightNames?: string[] };
+	motorways?: { color?: string; casingColor?: string; width?: number };
 };
 /** at = reveal time (s), fade = fade-in duration (s). */
 export type TextTiming = { at?: number; fade?: number };
@@ -121,7 +133,7 @@ const THEMES: Record<'dark' | 'light' | 'editorial', Theme> = {
 	editorial: {
 		style: 'geo/tasan-map-style-light.json', bg: '#f6f1e3', accent: '#C45E32', accentSoft: '#193B2B', tag: '#526457',
 		heading: '#193B2B', subheading: '#526457', headingShadow: '0 0 10px rgba(246,241,227,0.9)',
-		border: 'rgba(82,100,87,0.4)', countryLabel: 'rgba(25,59,43,0.2)',
+		border: 'rgba(82,100,87,0.4)', countryLabel: 'rgba(25,59,43,0.5)',
 		routeCasing: 'rgba(255,255,255,0.85)', routeMain: '#C45E32', routeSecondary: 'rgba(196,94,50,0.88)',
 		marker: '#193B2B', label: '#193B2B', labelShadow: '0 0 8px rgba(246,241,227,0.9)',
 		plateBg: 'transparent', plateBlur: 0, plateSaturate: 1, plateName: '#193B2B', plateTagline: '#526457', plateDetail: '#526457',
@@ -213,6 +225,8 @@ export const RouteCheck: React.FC<{ config: RouteCheckConfig; routesFile: string
 	const startCameraRef = useRef<Camera | null>(null);
 	const lastCameraKeyRef = useRef<string>('');
 	const initialHandleRef = useRef<number | null>(null);
+	const titleRef = useRef<HTMLSpanElement>(null);
+	const [titleBox, setTitleBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
 	const frameRef = useRef(frame); // frame this tab starts on (renders can begin mid-video)
 	frameRef.current = frame;
 
@@ -255,6 +269,31 @@ export const RouteCheck: React.FC<{ config: RouteCheckConfig; routesFile: string
 			map.resize();
 			if (ed?.hideSmallTowns) {
 				for (const id of ['place_town', 'place_city', 'place_city_large', 'place_state']) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', 'none');
+			}
+			if (config.mapEmphasis) {
+				const zoomScaled = (w: number) => ['interpolate', ['linear'], ['zoom'], 6, w * 0.5, 9, w, 12, w * 1.6] as unknown as number;
+				const me = config.mapEmphasis;
+				if (me.rivers && map.getLayer('waterway')) {
+					const w = me.rivers.width ?? 3.2;
+					const mw = me.rivers.minorWidth ?? w * 0.35;
+					if (me.rivers.color) map.setPaintProperty('waterway', 'line-color', me.rivers.minorColor ? (['case', me.rivers.highlightNames?.length ? ['in', ['coalesce', ['get', 'name'], ''], ['literal', me.rivers.highlightNames]] : ['in', ['get', 'class'], ['literal', ['river', 'canal']]], me.rivers.color, me.rivers.minorColor] as never) : me.rivers.color);
+					const hl = me.rivers.highlightNames;
+					const isMajor = hl?.length ? ['in', ['coalesce', ['get', 'name'], ''], ['literal', hl]] : ['in', ['get', 'class'], ['literal', ['river', 'canal']]];
+					const byClass = (major: number, minor: number) => ['case', isMajor, major, minor];
+					map.setPaintProperty('waterway', 'line-width', ['interpolate', ['linear'], ['zoom'], 6, byClass(w * 0.5, mw * 0.5), 9, byClass(w, mw), 12, byClass(w * 1.6, mw * 1.6)] as never);
+				}
+				if (me.motorways) {
+					const w = me.motorways.width ?? 3.4;
+					for (const id of ['highway_motorway_casing', 'highway_motorway_inner']) if (map.getLayer(id)) map.setLayerZoomRange(id, 5, 24);
+					if (map.getLayer('highway_motorway_casing')) {
+						map.setPaintProperty('highway_motorway_casing', 'line-color', me.motorways.casingColor ?? '#b9a574');
+						map.setPaintProperty('highway_motorway_casing', 'line-width', zoomScaled(w + 2.5));
+					}
+					if (map.getLayer('highway_motorway_inner')) {
+						map.setPaintProperty('highway_motorway_inner', 'line-color', me.motorways.color ?? '#fff3cf');
+						map.setPaintProperty('highway_motorway_inner', 'line-width', zoomScaled(w));
+					}
+				}
 			}
 			if (config.mapBackground) {
 				const bgLayer = map.getStyle().layers.find((l) => l.type === 'background');
@@ -310,6 +349,14 @@ export const RouteCheck: React.FC<{ config: RouteCheckConfig; routesFile: string
 
 	const DEST_REVEAL = tl.destReveal;
 
+	// Measure the destination title (layout box, unaffected by the reveal transform) for the arrow start.
+	useLayoutEffect(() => {
+		const el = titleRef.current;
+		if (!el) return;
+		const b = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+		setTitleBox((old) => (old && old.x === b.x && old.y === b.y && old.w === b.w && old.h === b.h ? old : b));
+	}, [frame, ready]);
+
 	const map = mapRef.current;
 	const destPx = ready && map ? map.project([dest.coords.lon, dest.coords.lat]) : null;
 
@@ -333,7 +380,7 @@ export const RouteCheck: React.FC<{ config: RouteCheckConfig; routesFile: string
 									return `M ${pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L ')}`;
 								})
 								.join(' ');
-							return <path key={i} d={d} fill="none" stroke={th.border} strokeWidth={2.3} strokeLinecap="round" strokeLinejoin="round" />;
+							return <path key={i} d={d} fill="none" stroke={config.mapEmphasis?.borders?.color ?? th.border} strokeWidth={config.mapEmphasis?.borders?.width ?? 2.3} strokeDasharray={config.mapEmphasis?.borders?.dash?.join(' ')} strokeLinecap="round" strokeLinejoin="round" />;
 						})}
 					</svg>
 
@@ -341,7 +388,7 @@ export const RouteCheck: React.FC<{ config: RouteCheckConfig; routesFile: string
 					{(config.countryLabels ?? []).map((c) => {
 						const p = map.project([c.lon, c.lat]);
 						return (
-							<div key={c.code} style={{ position: 'absolute', left: p.x, top: p.y, transform: 'translate(-50%, -50%)', fontFamily: FONT_FAMILY, fontSize: 30, fontWeight: 600, letterSpacing: 7, color: th.countryLabel, whiteSpace: 'nowrap' }}>
+							<div key={c.code} style={{ position: 'absolute', left: p.x, top: p.y, transform: 'translate(-50%, -50%)', fontFamily: FONT_FAMILY, fontSize: 30, fontWeight: ed ? 700 : 600, letterSpacing: 7, color: th.countryLabel, textShadow: ed ? '0 0 6px rgba(246,241,227,0.9)' : undefined, whiteSpace: 'nowrap' }}>
 								{c.code}
 							</div>
 						);
@@ -390,12 +437,55 @@ export const RouteCheck: React.FC<{ config: RouteCheckConfig; routesFile: string
 					{/* Destination marker */}
 					<MarkerPulse x={destPx.x} y={destPx.y} at={DEST_REVEAL} color={th.accent} />
 
+					{/* Destination arrow: title -> marker, draws on organically right after the title appears */}
+					{ed && config.destArrow && titleBox && (() => {
+						const da = config.destArrow!;
+						const left = Math.round(config.infoLeft ?? CANVAS_WIDTH * 0.08);
+						const top = Math.round(Math.min(CANVAS_HEIGHT - 380, destPx.y + (config.plateOffsetY ?? -55)));
+						const sx = left + titleBox.x + titleBox.w + (da.gapStart ?? 26);
+						const sy = top + titleBox.y + titleBox.h * 0.52;
+						const dx = destPx.x - sx, dy = destPx.y - sy;
+						const len = Math.hypot(dx, dy);
+						const gap = da.gapEnd ?? 40;
+						const bow = (da.bow ?? 0.16) * len;
+						// control point: midpoint pushed to the upper-right normal -> gentle curve
+						const nx = dy / len, ny = -dx / len;
+						const cx = sx + dx * 0.5 + nx * bow, cy = sy + dy * 0.5 + ny * bow;
+						// end point: on the line from the control point towards the marker, `gap` px short of it
+						const ux = (destPx.x - cx), uy = (destPx.y - cy), ul = Math.hypot(ux, uy);
+						const ex = destPx.x - (ux / ul) * gap, ey = destPx.y - (uy / ul) * gap;
+						const start = tl.title.at + Math.round((da.delay ?? 0.3) * fps);
+						const dur = Math.max(1, Math.round((da.seconds ?? 1) * fps));
+						const prog = easeOutCubic(interpolate(frame, [start, start + dur], [0, 1], CLAMP));
+						const w = da.width ?? 3.2;
+						const tx = (ex - cx), ty = (ey - cy), tl2 = Math.hypot(tx, ty);
+						const tdx = tx / tl2, tdy = ty / tl2;
+						const head = 15;
+						const hp = (a: number) => {
+							const c = Math.cos(a), sn = Math.sin(a);
+							return `${(ex - head * (tdx * c - tdy * sn)).toFixed(1)} ${(ey - head * (tdx * sn + tdy * c)).toFixed(1)}`;
+						};
+						const headOpacity = interpolate(frame, [start + dur * 0.78, start + dur], [0, 1], CLAMP);
+						const d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+						const headD = `M ${hp(0.5)} L ${ex.toFixed(1)} ${ey.toFixed(1)} L ${hp(-0.5)}`;
+						return (
+							<svg width="100%" height="100%" style={{ position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}>
+								<path d={d} fill="none" stroke={ed.halo ? 'rgba(246,241,227,0.85)' : '#fff'} strokeWidth={w + 4} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog} />
+								<path d={d} fill="none" stroke={th.accent} strokeWidth={w} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog} />
+								<g opacity={headOpacity}>
+									<path d={headD} fill="none" stroke="rgba(246,241,227,0.85)" strokeWidth={w + 4} strokeLinecap="round" strokeLinejoin="round" />
+									<path d={headD} fill="none" stroke={th.accent} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
+								</g>
+							</svg>
+						);
+					})()}
+
 					{/* Destination info plate: glass layer (own opacity) + fully opaque text blocks on top; final size from frame 0 */}
 					{ed && (
 						<div
 							style={{
 								position: 'absolute',
-								left: Math.round(CANVAS_WIDTH * 0.08),
+								left: Math.round(config.infoLeft ?? CANVAS_WIDTH * 0.08),
 								top: Math.round(Math.min(CANVAS_HEIGHT - 380, destPx.y + (config.plateOffsetY ?? -55))),
 								width: plateWidth,
 								textAlign: 'left',
@@ -406,8 +496,10 @@ export const RouteCheck: React.FC<{ config: RouteCheckConfig; routesFile: string
 							}}
 						>
 							<TextReveal at={tl.title.at} duration={tl.title.dur} style={{ fontSize: 50, fontWeight: 700, color: ed.ink, letterSpacing: -0.5, lineHeight: 1.1 }}>
-								{dest.name}
-								{dest.country && <span style={{ color: ed.muted, fontWeight: 500, fontSize: 15, letterSpacing: 1.2, marginLeft: 12, verticalAlign: 'middle' }}>{dest.country}</span>}
+								<span ref={titleRef} style={{ display: 'inline-block' }}>
+									{dest.name}
+									{dest.country && <span style={{ color: ed.muted, fontWeight: 500, fontSize: 15, letterSpacing: 1.2, marginLeft: 12, verticalAlign: 'middle' }}>{dest.country}</span>}
+								</span>
 							</TextReveal>
 							{dest.tagline && (
 								<TextReveal at={tl.tagline.at} duration={tl.tagline.dur} style={{ fontSize: 30, fontWeight: 500, color: ed.muted, marginTop: 8 }}>
