@@ -64,6 +64,21 @@ Format: `- **Learning** — Warum/Wie. *(Quelle, Datum · Stufe)*`
 - **Familiäres Ausflugsvideo, kein Tiervideo:** ruhige Umgebungsszenen kürzen statt löschen; ein Hook darf Erlebnis/Aktivität (z. B. Brücken/Trittsteine) neben Tieren zeigen; Hook-Suche über das gesamte Material, nicht nur über Clips, die schon im Schnitt sind. *(2026-11-27 · S3/S6)*
 - **CapCut-Kombinationsclips verstecken die Quellclips** — für ein Review besser vorher auflösen. *(2026-11-26 · S2/S3)*
 
+## Playful Animationen (S6/S7)
+Stil und Regeln: `docs/PRODUCTION_STANDARDS.md` §12 (aus sechs Iterationen V1–V6 der NaturOparC-Parkplatz-Animation). Damit ein neuer Gag nicht wieder sechs Runden braucht:
+- **Zuerst klären, was in der Szene gerade passiert ist** — V3 zeigte eine Autofahrt, dabei waren wir schon angekommen und gingen zu Fuß los (V3→V4). Vor dem Bau eine Frage zur Bedeutung stellen. *(NaturOparC, 2026-11-29)*
+- **V1 war zu aufdringlich** — bis zu 6 Elemente, gesättigte Primärfarben, 46 Konfettiteile, Hupe und Knall bei −3 dBFS. «Dezent» heißt nicht weniger kreativ, sondern wenige Elemente, ein Akzent, weicher Ton (−14 dBFS). *(V1→V2)*
+- **Reine Icons mit Fade wirken wie UI oder Aufkleber** (V2); eine gepunktete Route mit Abzeichen wirkt wie eine Kartenanimation (Route-Check-Sprache nicht für Humor übernehmen). Was trägt: Figur oder Gegenstand aus der Welt der Szene, Schichtung (Tiefe/Licht), Bewegung mit Grund. *(V2)*
+- **Comic-Figuren mit Gesichtern und bunte Buchstaben sind für Familien und Erwachsene zu kindisch** (V3). Humor entsteht über Situation, Timing und kleine Akzente (Staub, Punkte), nicht über Gesichter. *(V3)*
+- **Typografie:** kursive Serife wirkte altmodisch, Outfit 700 wirkt modern und freundlich (einstöckiges g). Ivory auf hellem Kies ist zu schwach (geschätzt ca. 2:1): fester Deep-Forest-«Extrude»-Schatten gibt die Kante ohne Box; ein dunkler Lichtfleck wirkt wie ein Schatten im Video; Deep-Forest-Text ist auf Kies am stärksten, aber hart und auf Gras schwächer. *(V4–V6)*
+- **Farbe:** wenige Farben (Grün/Ivory/Orange), **ein** Akzent, der sich reimt («!» und Verbindungspunkte); Gold ist auf hellem Kies zu blass und bleibt für Szenen, die es brauchen. *(V6-Tests S1–S8)*
+- **Verbindung Bild ↔ Satz:** eine lange Linie oder Unterstreichung wirkt dekorativ und hängt nicht an den Abdrücken; vier kleine Trittstein-Punkte vom letzten Abdruck zum ersten Buchstaben verbinden klar und bleiben leise. *(V5→V6)*
+- **Kamerabewegung der Zielszene prüfen** (5 Frames über die Dauer) und einen freien Bereich wählen; die Animation in die Segmentlänge einpassen (2,0 s in 2,03 s), damit der Abgang nicht über den Schnitt läuft. *(V5)*
+- **Kleine Tiere/Details brauchen Vollauflösung:** Frösche auf einem Seerosenblatt waren in 1-s-Thumbnails (240 px) unsichtbar und erst im vergrößerten 4K-Ausschnitt klar; Marker-Szenen immer mit mehreren Frames und Ausschnitten prüfen. *(Markeranalyse, 2026-11-28 · S1/S6)*
+- **Erst billige statische Tests, dann rendern:** 6–8 Stills (Palette × Textstil × Verbindung) über dem echten Frame, Detailausschnitt plus 640×360-Handytest, kritisch vergleichen; ein Still dauert Sekunden, ein Render mit Ton Minuten. Das hat in V6 Kontrast, Farbanzahl und Verbindung in einer Runde entschieden. *(V6)*
+- **Direkt wiederverwenden statt neu iterieren:** Tokens/Palette, Outfit + Extrude, ein Akzent, Staging in eine Richtung, `CURVE`, Staub als Secondary Action, Trittstein-Punkte, Sound-Bausteine, Export-Pipeline. Eine neue Szene braucht nur Motiv, Platzierung im freien Bereich und Beat-Frames.
+- **Technik:** eigener Remotion-Einstieg (`src/<slug>/overlays/index.ts`) statt `src/Root.tsx`, solange parallele Sessions dort ändern; Vorschau als Komposition mit Proxy per `--public-dir` (der mitgelieferte FFmpeg hat kein `concat`/`overlay`; Footage bleibt außerhalb des Repos); Alpha = ProRes 4444 mit 1080p-Canvas, danach leere Tonspur entfernen; nach dem Auslagern von Komponenten Stills pixelweise (und WAV bytegleich) vergleichen. Tonbausteine per numpy, Ereignisse auf Animations-Frames; Hören macht der Nutzer. *(2026-11-29)*
+
 ## Branding (S6/S7)
 - **TasanBrandIntro aus dem Original-Kling-Video komponieren, nicht nachbauen** — konstante Crop/Maske, Hintergrund per Blend-Modus angleichen (Lighten) statt hartem Farbabgleich. *(Mulhouse · S7)*
 - **Wasserzeichen-Reveal statt eigener Intro-Block** — Logo erscheint über laufender Aufnahme und wandert in eine Ecke; unterbricht die Geschichte nicht (Standard §3, noch nicht gebaut). *(2026-11-23 · S6)*
@@ -89,4 +104,5 @@ Format: `- **Learning** — Warum/Wie. *(Quelle, Datum · Stufe)*`
 - **Git-Historie kann „pausiert“ nicht von „fertig“ unterscheiden** — Status beim Nutzer erfragen. *(2026-11-24)*
 - **Benachrichtigungen:** ein globaler Skill `/my-notification once|on|off|status`, pro Session, standardmäßig aus, per Hook erzwungen — nicht über Prompt-Anweisungen. Claude Code kennt für Skill-Argumente nur `argument-hint`, keine echte Autovervollständigung. *(2026-11-28)*
 - **CapCut-Entwürfe sind lesbares JSON** (Schnittliste auslesbar, Generieren geparkt, `docs/CAPCUT_DRAFT_RESEARCH.md`); CapCut exportiert standardmäßig nach `%LOCALAPPDATA%\CapCut\Videos\<Entwurfsname>.mp4`. *(2026-11-26 · S2/S3)*
+- **Bash-Tool: Heredocs mit Apostrophen/Sonderzeichen schlagen unvorhersehbar fehl** (Skripte und Quelldateien deshalb mit dem Write-Tool anlegen). *(2026-11-29)*
 - **Pfade pro Video: Namen im Repo, Pfade pro Rechner lokal** — Tabelle `Video Assets (portable)` + `scripts/video_assets.py`. *(2026-11-24)*

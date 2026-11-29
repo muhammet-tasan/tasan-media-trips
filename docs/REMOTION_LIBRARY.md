@@ -3,7 +3,7 @@
 Zentraler Katalog aller selbst entwickelten Remotion-Bausteine. Einstieg: `/my-remotion-library` (zeigt standardmäßig nur die **Toolbox** unten; Technik nur auf Nachfrage bzw. aus den Abschnitten 1–11). **Vor jeder neuen Remotion-Arbeit zuerst hier nachsehen**; nach jeder freigegebenen Komponente hier eintragen (Regeln: `docs/PRODUCTION_STANDARDS.md` §9). Der Katalog verweist auf Code und Doku, er wiederholt keine Details.
 
 ## Toolbox (Quelle der einfachen Standardausgabe von `/my-remotion-library`)
-Nur **verfügbare, eigenständig nutzbare** Komponenten, ohne Technik. Neue freigegebene Komponente = eine Zeile hier (Kategorie · Name · ein Satz Klartext) **plus** technischer Eintrag unten. Leere Kategorien (Emojis und Illustrationen, Übergänge, Soundeffekte) werden nicht angezeigt, bis es etwas Eigenständiges gibt.
+Nur **verfügbare, eigenständig nutzbare** Komponenten, ohne Technik. Neue freigegebene Komponente = eine Zeile hier (Kategorie · Name · ein Satz Klartext) **plus** technischer Eintrag unten. Leere Kategorien (Emojis und Illustrationen, Übergänge) werden nicht angezeigt, bis es etwas Eigenständiges gibt.
 
 | Kategorie | Name | Was sie macht |
 |---|---|---|
@@ -15,6 +15,11 @@ Nur **verfügbare, eigenständig nutzbare** Komponenten, ohne Technik. Neue frei
 | Designelemente | DarkPanel | Dunkle, halbtransparente Tafel im TASAN-Look von Video 1 |
 | Animationseffekte | RouteDraw | Eine Fahrtroute zeichnet sich Stück für Stück auf die Karte |
 | Animationseffekte | MarkerPulse | Ein Ortspunkt springt ein und sendet einen Puls-Ring aus (oder ruhig ohne Puls) |
+| Titel und Textanimationen | PlayfulPhrase | Kurzer Schlüsselsatz in moderner Rundschrift mit festem dunklem Schatten: Wörter steigen nacheinander ein, ein Zeichen in Orange landet zuletzt (Playful-Stil) |
+| Designelemente | ShoePrint | Gedrückter, zweifarbiger Schuhabdruck (links/rechts) für Schrittspuren (Playful-Stil) |
+| Animationseffekte | SteppingDots | Orange Punkte poppen nacheinander entlang einer Kurve auf und verbinden eine Illustration mit dem Satz (Playful-Stil) |
+| Animationseffekte | DustPuff | Weiche Staubwolke bei Bodenkontakt, wie bei jedem Schritt (Playful-Stil) |
+| Soundeffekte | Playful-Klangbaukasten | Weiche, selbst erzeugte Klänge: Kies-Schritte, Luftbewegung, kleiner harmonischer Akzent (Playful-Stil) |
 
 Status: ✅ verfügbar (konfigurierbar, wiederverwendbar) · 🧪 vorhanden, aber videospezifisch/intern (nur nach Refactoring oder als Vorlage nutzbar) · 📋 geplant (existiert nicht).
 Alle Kompositionen: Export-Standard `PRODUCTION_STANDARDS` §10 (4K UHD, 30 fps, H.264 CRF 16, Rec. 709, AAC 48 kHz; in `remotion.config.ts`; 1080p-Szenen mit `--scale=2`), MP4 über `npx remotion render src/index.ts <CompositionId> out/<slug>/<CompositionId>.mp4`; Einzelbild `npx remotion still …`. Registrierung in `src/Root.tsx`. Design-/Timing-Standards und Nutzerpräferenzen: `docs/BROLL_GUIDELINES.md` (§13 Route Check, §14 bewährte Muster).
@@ -103,7 +108,8 @@ Dunkler und heller Kartenstil, Ländergrenzen, vendorter MapLibre-Worker (`publi
 | `TextReveal` — Text-Reveal | ✅ | `src/components/TextReveal.tsx` | Props `at`, `duration` (Frames), `rise` (px, Standard 10), `style`; rendert ein `<div>` mit Opacity/Transform, `easeOutCubic`; Platz von Frame 0 reserviert (nichts verschiebt sich). Beispiel: `<TextReveal at={90} duration={18} style={{fontSize: 38}}>Tier- und Naturpark</TextReveal>` (Route Check rechnet Sekunden aus der Config in Frames um) |
 | Beat-System `layoutBeats` / `beatStyle` / `HeaderBeat` / `TextBeat` | 🧪 intern | `MulhouseTripScore.tsx` | `{enter, hold, exit}` je Botschaft, Crossfade-Überlappung, Länge = Summe der Phasen, 22 px Rise |
 | Count-up Endscore + Puls | 🧪 intern | `MulhouseTripScore.tsx` (`FinalScene`) | 1 s Hochzählen, danach statischer Hold ≥ 4 s |
-| Szenen-Captions mit Emojis | 📋 | — | Pilot NaturOparC (Standard §6) |
+| `PlayfulPhrase` — Schlüsselsatz (Playful-Stil) | ✅ | `src/components/playful/PlayfulPhrase.tsx` | Props `frame` (aktueller Frame der Szene), `words[{text, at}]`, `accent{text, at}`, `exitFrom`, `size` (Standard 136), `style` (Position/Drehung). Outfit 700, Ivory + `extrudeShadow`, Wörter steigen mit `CURVE.enter` ein (−36/+16 px), Akzentzeichen Orange mit `CURVE.settle`. Beispiel: `<PlayfulPhrase frame={frame} words={[{text:'Los',at:10},{text:'geht’s',at:14}]} accent={{text:'!',at:19}} exitFrom={50} style={{position:'absolute',left:560,top:800}} />`. Regeln: PRODUCTION_STANDARDS §12 |
+| Szenen-Captions mit Emojis | 📋 | — | ersetzt durch den Playful-Stil: Schlüsselsatz + Illustration ohne Gesichter (§12) |
 
 ## 5. Informationskarten und transparente Overlays
 
@@ -119,11 +125,14 @@ Dunkler und heller Kartenstil, Ländergrenzen, vendorter MapLibre-Worker (`publi
 ## 6. Emojis und Illustrationen
 - ✅ Emoji als Text im Layout (`📍` vor dem Ort in `RouteCheck`; Systemfont-Emoji, rendert in Remotion).
 - 🧪 SVG-Bausteine in `MulhouseTripScore.tsx`: `StarIcon`, `RatingStar` (Teil-Füllung), `StarRow`, `CarSilhouette`.
-- 📋 Humorvolle Emoji-Animation / Szenen-Captions / Illustrationen — nichts vorhanden; neu als eigene konfigurierbare Komponente (`src/lib` bzw. `src/<komponente>/`) bauen.
+- ✅ Playful-Illustrationen: `ShoePrint` (`src/components/playful/ShoePrint.tsx`, Props `width`, `right`, `opacity`; gedrückt zweifarbig, Profil in Ivory; Drehung/Verkürzung von außen per `transform`). Weitere Motive (Pfote, Welle, Note, Blase) entstehen pro Szene nach den Regeln in PRODUCTION_STANDARDS §12.3 und werden bei Wiederverwendung hier ergänzt.
+- 📋 Emoji-Animationen: im Playful-Stil bewusst nicht vorgesehen (§12: keine Gesichter/Cartoonfiguren).
 
 ## 7. Visuelle Effekte
 - ✅ `RouteDraw` — `src/components/RouteDraw.tsx`: Route zeichnet sich auf (SVG `pathLength=1` + `strokeDashoffset`) mit Casing; Props `points` (Pixelkoordinaten), `start`/`end` (Frames), `color`, `casingColor`, `width` (3), `casingExtra` (2,2); eigener Vollbild-`<svg>`; funktioniert mit beliebigen Pixelpunkten, nicht nur Karten.
 - ✅ `MarkerPulse` — `src/components/MarkerPulse.tsx`: Punkt mit Spring-Einblendung, Halo-Ring und optionalem Puls-Ring (34 Frames); Props `x`, `y`, `at`, `color`, `radius` (18), `haloGap`, `haloOpacity`, `haloWidth`, `pulse`, `fadeInFrames`, `springDelay`. Ruhiger Herkunftsmarker: `pulse={false} fadeInFrames={10} springDelay={4} haloGap={8} haloOpacity={0.4} haloWidth={1.5}`.
+- ✅ `SteppingDots` — `src/components/playful/SteppingDots.tsx`: Punktreihe entlang einer Kubik-Bézierkurve (`path{a,b,c,d}`), Props `frame`, `startAt`, `exitFrom`, `count` (4), `gap` (2,5 Frames), `radius` (10 px, jeder Punkt −1,2 px), `color` (Orange). Pop mit `CURVE.settle`, Abgang gestaffelt.
+- ✅ `DustPuff` — `src/components/playful/DustPuff.tsx`: Props `size`, `opacity`, `color` (Kies); radialer Verlauf, keine Kontur; Größe/Deckkraft/Drift pro Schritt in der Szene animieren (Vorbild `ParkingStartV6`).
 - ✅ Kamera-Push-in (≈ 4 % Zoom, kein Pan, `easeOutCubic`, `timing.establishSeconds`) — an die MapLibre-Karte gebunden, Teil von `RouteCheck.tsx` (`cameraAt`); bewusst nicht als eigene Komponente (nicht ohne Karte nutzbar).
 - ✅ Lighten-Blend-Hintergrundangleich + feine Alpha-Maske (`TasanBrandIntro.tsx`); Fade-out des Intros (Opacity + Ton, an die Kling-Quelle gebunden) bewusst nicht ausgelagert.
 - 🧪 **Premium-Hintergrund** (driftende Verläufe, Auto-Silhouette; `Background` in `MulhouseTripScore.tsx`), Ken Burns (`kenBurnsScale`).
@@ -134,7 +143,7 @@ Dunkler und heller Kartenstil, Ländergrenzen, vendorter MapLibre-Worker (`publi
 - 📋 Weitere Übergänge (Wisch, Zoom, Wasserzeichen-Reveal) bei Bedarf.
 
 ## 9. Soundeffekte
-- Keine Komposition nutzt Soundeffekte. Nur das Intro trägt den Ton des Kling-Videos.
+- Remotion-Kompositionen tragen keinen Soundeffekt; das Intro trägt den Ton des Kling-Videos. Playful-Animationen bekommen ihren Ton separat als WAV: ✅ **Playful-Klangbaukasten** `scripts/playful/sfx_blocks.py` (`step`, `air`, `pluck`, `mix`, `write`; Pegel −14 dBFS, Regeln PRODUCTION_STANDARDS §12.8), Szenen-Skript z. B. `scripts/naturoparc/make-parking-sfx-v6.py` (Ereignisse in Frames, 30 fps).
 - 🧪 `public/brand/audio/*.wav` (8 Dateien `tasan-*.wav`) liegen aus früher Intro-Entwicklung im Repo, sind in keiner Komposition eingebunden und nicht freigegeben.
 - 📋 SFX-Bibliothek (Whoosh, Pop, Klick) — Ton bleibt Aufgabe des Nutzers; Claude analysiert kein Audio (`LEARNINGS.md` → Ton).
 
@@ -156,4 +165,14 @@ Offen (nur dokumentiert, erst bei Bedarf):
 2. `MulhouseRouteCheck` auf `RouteCheck` migrieren — nur mit bildgleicher Verifikation (Video 1 darf sich nicht ändern).
 3. `MulhouseTripScore` → konfigurierbares `TripScore` (Inhalt in `src/<slug>/trip-score.json`) mit herausgelöstem Beat-System, Sternen (`RatingStar`), Count-up und Foto-Beats; dabei `shared.ts` statt eigener Kopien nutzen; Voraussetzung: Video 2 braucht den Abschnitt (S8).
 4. Unbenutzte `public/brand/audio/*.wav` klären (löschen oder einbinden) und Test-Composition `MulhouseTest` in `Root.tsx` entfernen, wenn Video 1 nicht mehr angefasst wird.
-5. Neue Komponenten aus geplanten Funktionen (Szenen-Captions mit Emojis, Wasserzeichen-Reveal, Alpha-Export für CapCut) als eigenständige Komponenten in `src/components/` bauen und in die Toolbox eintragen.
+5. Neue Komponenten aus geplanten Funktionen (Wasserzeichen-Reveal; Alpha-Export für CapCut ist mit ProRes 4444 gelöst, siehe §12) als eigenständige Komponenten in `src/components/` bauen und in die Toolbox eintragen.
+
+## 12. TASAN Playful Documentary — Bausteine und Pilot
+
+Regeln, Farben, Typografie, Bewegung, Ton und Export: `docs/PRODUCTION_STANDARDS.md` §12 (einzige Quelle; hier nur Technik).
+- **Tokens und Kurven:** `src/components/playful/tokens.ts` (`PLAYFUL.color`, `PLAYFUL.type`, `CURVE.enter|settle|exit|sweep` als numerisch gelöste Bézierkurven, `prog`, `bell`, `extrudeShadow`). Neue Playful-Komponenten importieren nur von dort, keine eigenen Farbwerte.
+- **Komponenten:** `PlayfulPhrase`, `ShoePrint`, `SteppingDots`, `DustPuff` (siehe §4, §6, §7). Bewusst klein gehalten; eine Szene ist eine Komposition aus diesen Teilen plus Konfiguration im Szenen-File (Positionen, Frames).
+- **Pilot/Referenz:** `src/naturoparc/overlays/ParkingStartV6.tsx` (Komposition `NaturoparcParkingStartV6`, 1920×1080, 60 Frames @30 fps). **Eigener Einstieg** `src/naturoparc/overlays/index.ts` / `OverlaysRoot.tsx`, damit das gemeinsame `src/Root.tsx` unberührt bleibt (beim gemeinsamen Closeout dort eintragen). Vorschau über echtem Material: Komposition `NaturoparcParkingStartV6Preview` mit `--public-dir` (Proxy `seg9.mp4` + SFX, nicht committet). Archiv V1–V5: `src/naturoparc/overlays/archive/`, nur Vergleich.
+- **Render:** `npx remotion render src/naturoparc/overlays/index.ts NaturoparcParkingStartV6 <out>.mov --config=remotion.alpha.config.ts`, danach `ffmpeg -i in.mov -an -c:v copy out.mov`; Prüfung und Dateinamen: §12.11.
+- **Verifikation beim Auslagern (2026-11-29):** `ParkingStartV6` rendert nach dem Herauslösen der Komponenten pixelgleich (5 Frames) und der Ton bytegleich.
+- **Einschränkungen:** nur Schuhabdruck als Illustration; weitere Motive (Pfote, Welle, Noten, Blasen, Pfeile) werden bei der nächsten Szene nach §12.3 gebaut. Schrift lädt über `@remotion/google-fonts` (Internet beim Rendern).

@@ -39,3 +39,7 @@ analysis/*/editlist.csv
 analysis/*/events_summary.json
 
 public/_brandtest/
+
+# NaturOparC analysis frames from family footage (local only)
+analysis/naturoparc/marker_frames/
+analysis/naturoparc/creative_frames/

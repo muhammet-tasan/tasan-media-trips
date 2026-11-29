@@ -192,10 +192,55 @@ Gilt für jede Remotion-Szene, die als eigene MP4 in CapCut importiert wird (Rou
 | Kompatibilität | CapCut-Import getestet über Standardprofil (H.264/AAC, yuv420p, CFR) |
 
 - **Prüfen vor Abgabe:** `npx remotion ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,color_space,color_range,sample_rate -of default=nw=1 <mp4>`. Bestehende Dateien, die dem Standard entsprechen, nicht neu rendern.
-- **Transparente Overlays** (Alpha, Wasserzeichen/Captions) werden getrennt behandelt und nutzen diese Einstellungen nicht.
+- **Transparente Overlays** (Alpha, Wasserzeichen/Captions, spielerische Animationen) werden getrennt behandelt und nutzen diese Einstellungen nicht: ProRes 4444 mit Alpha, 1920×1080, 30 fps (Details und Prüfung: §12.11).
 - Design, Timing und Sounds ändern sich durch den Export-Standard nie; bei Neurender gegen die vorherige Version prüfen (Layout gleich, nur schärfer).
 
 
 ## 11. Route-Check-Designstandard (verbindlich)
 
 Jeder neue Route Check nutzt standardmäßig das Theme **`editorial`** («Editorial Travel Map», final abgenommen 2026-11-27): Inter, Waldgrün `#193B2B` für Titel/Ortsnamen/Icons, Graugrün `#526457` für Sekundärtext, Terrakotta `#C45E32` nur für Routen, Fahrzeiten und Zielmarker; Infoblock ohne Container/Milchglas, linksbündig bei 8 % der Breite, SVG-Linien-Icons statt Emojis, helle Textkontur statt Tafel, abgeschwächte Karte ohne Orts-Labels. Abweichung (`light`/`dark`) nur mit dokumentiertem Grund. Maße und Begründung: `docs/BROLL_GUIDELINES.md` §14; Komponente: `docs/REMOTION_LIBRARY.md` (RouteCheck, Icon). Export: §10.
+
+
+## 12. TASAN Playful Documentary Style (verbindlich, freigegeben 2026-11-29)
+
+Gilt für alle kurzen, spielerischen Animationen über echtem Videomaterial: Tier- und Situationsgags, Hinweise, kurze Texteinblendungen («Los geht's!», Wasserwellen, Noten, Pfotenspuren …). Referenz und Pilot: `NaturoparcParkingStartV6` (`src/naturoparc/overlays/ParkingStartV6.tsx`, Marker 27, 2,0 s). **Einzige Quelle** für Werte im Code: `src/components/playful/tokens.ts` (Farben, Typografie, Kurven), im Ton `scripts/playful/sfx_blocks.py`; diese Sektion nennt die Regeln. Konsistenz heißt eine Designfamilie, nicht identische Animationen: Humor, Motiv und Dynamik dürfen je Szene variieren, Palette, Schrift, Kurven, Pegel und Aufbau nicht.
+
+**Grundhaltung.** Hochwertige Reisedokumentation mit Augenzwinkern, für Familien und Erwachsene: verspielt, aber weder Benutzeroberfläche noch Kinderfernsehen. Keine Comic-Gesichter oder -Figuren, keine bunten Buchstaben, keine Aufkleber-Optik, keine Kartenanimation, keine Überschwinger über 3 %. Die Animation ergänzt das Bild und bleibt ihm untergeordnet.
+
+**1. Farbpalette und Verwendung** (Werte in `PLAYFUL.color`):
+| Rolle | Wert | Regel |
+|---|---|---|
+| Ivory | `#FFF4DE` | Text, Lichter, Profil |
+| Adventure Green | `#3D8C62` (Licht `#55A877`) | Hauptfarbe der Illustration |
+| Warm Orange | `#F4893A` | **ein** Akzent pro Animation (ein Zeichen und/oder kleine Formen, die sich reimen, z. B. «!» und Punkte) |
+| Deep Forest | `#1E4136` | fester Textschatten, Tiefe, Konturen |
+| Golden Yellow | `#F2C94C` | reserviert für Szenen, die es brauchen (Sonne, Funkeln, Tiere); auf hellem Kies zu blass |
+| Mist | `#69B7D6` | reserviert für Wasser/Himmel |
+| Kies | `#D9C9A8` | nur Staub bei Bodenkontakt |
+Höchstens drei sichtbare Farben je Animation (Grün/Ivory/Orange), Deep Forest zählt als Neutrale. Ivory allein ist auf hellem Untergrund zu schwach: immer mit dem festen Deep-Forest-Schatten (`extrudeShadow`), nie mit dunklem Lichtfleck oder Textbox. Auf sehr hellem Grund Deep-Forest-Text mit Ivory-Halo nur als begründete Ausnahme.
+
+**2. Typografie.** Outfit 700 (Schlüsselsatz 136 px bei 1080p, Laufweite −1,5, Zeilenhöhe 1, eine Zeile, 1–3 Wörter, Satzschreibweise mit typografischem Apostroph), kleinere Hinweise Outfit 600 (36–44 px). Schrifthöhe ca. 9 % der Bildhöhe, so bleibt sie auf dem Handy lesbar. Ivory + Deep-Forest-Extrude-Schatten (2/4/6 px fest + weicher Schatten 12 px), der Akzent nur auf einem Zeichen.
+
+**3. Illustrationsstil.** Flache, stilisierte Silhouetten aus der Welt der Szene (Schuhabdruck, Pfote, Welle, Note, Blase), kein Gesicht. Zweitonig «gedrückt»: Deep-Forest-Tiefe (um 1,2/2,2 Einheiten versetzt), Körper mit Verlauf Licht → Grün, Profil/Details als Ivory-Linien (1,8 Einheiten, 50 %), keine Außenkontur. Weicher Schatten `drop-shadow(0 2px 2px 30 %)`. Echtes Links/Rechts bei paarigen Formen. Verbindungselemente als gleichgroße Punkte (10 → 6,4 px) oder dünne zulaufende Linien (5–6 px), nie als dicke Dekoration.
+
+**4. Hierarchie, Proportionen, Abstände.** Ebene 1 Schlüsselsatz, Ebene 2 Illustration (kleiner, 38–44 px Breite bei Abdrücken, 90–250 px sonst), Ebene 3 Verbindung/Staub. Ein Hauptmotiv, ein Akzent. Abstand Illustration → Text ca. 1 Schrifthöhe, Rand links 8–10 % der Breite, unten mindestens 7 % Rand. Alles liegt auf einer Staging-Richtung (z. B. schräg nach oben rechts): Handlung (Schritte) → Spur (Punkte) → Aussage (Satz, 2° Steigung in dieselbe Richtung).
+
+**5. Platzierung und Integration in das Video.** Vor dem Bau die Kamerabewegung der Zielszene mit 5 Frames über die Dauer prüfen und einen **freien Bereich** wählen (Boden, Himmel), der nie Hauptmotive, Tiere, Gesichter oder Objekte verdeckt. Boden-Elemente bekommen Perspektive (Höhe × 0,86, Drehung in Laufrichtung), Staub in Bodenfarbe, Schatten fallen in die Schattenrichtung des Videos. Die Animation endet **vor** dem nächsten Schnitt oder bleibt bewusst über ihm; im Zweifel in das Segment einpassen (Pilot: 2,0 s in 2,03 s).
+
+**6. Dauer und Takt.** 1,5–2,0 s (Szenen mit mehreren Beats bis 2,4 s). Aufbau zügig (Elemente ab Frame 0–12, Schlüsselsatz ab Frame ~10), Satz **mindestens 0,8 s voll lesbar**, Abgang höchstens 0,4 s, gestaffelt (älteste Elemente zuerst). Schritte im Takt 6 Frames, Wörter 4 Frames versetzt, Akzent als Letztes. Zeiten in Frames bei 30 fps, bei Bedarf in Sekunden umrechnen.
+
+**7. Bewegungskurven und Best Practices** (`CURVE` in `tokens.ts`): `enter` (0,22 / 1 / 0,36 / 1) für alles, was erscheint; `settle` (0,34 / 1,25 / 0,64 / 1, ca. 3 % Überschwinger) nur für **einen** Akzent; `exit` (0,4 / 0 / 0,9 / 0,6); `sweep` (0,5 / 0 / 0,1 / 1) für Linien. Staging (eine Richtung), Anticipation nur wo eine Figur etwas «tut», Follow-through (Linie/Staub/Akzent landen nach), **Secondary Action** (Staub je Schritt), Motion Choreography (Reihenfolge Handlung → Spur → Aussage), keine Sprünge, kein Wackeln, keine generischen Fade-Ins als einziges Mittel. Jede Bewegung hat einen erkennbaren Grund aus der Szene.
+
+**8. Soundcharakter und Synchronisation** (`scripts/playful/sfx_blocks.py`). Synthetisiert (rechtefrei), weich, natürlich, kurz: 1,5–2,0 s, Spitze **−14 dBFS** (RMS ca. −33 dBFS), Inhalt überwiegend unter 3 kHz, keine Hupen/Pfiffe/Cartoon-Geräusche, nichts Repetitives. Höchstens **drei Elementtypen** je Animation: Boden-/Bewegungsgeräusch (`step`, je Treffer Pegel und Tonhöhe variieren), eine Luftbewegung (`air`), ein kleiner harmonischer Akzent (`pluck`, warmer Dur-Dreiklang). Jedes Ereignis liegt auf dem Frame der Animation (30 fps) wie im Szenen-Skript; im Schnitt als Bett unter Sprecher und Originalton, nie lauter. Ton wird nicht «analysiert», nur nach Pegel/Dauer geprüft; das Abhören macht der Nutzer.
+
+**9. Qualitätskriterien (vor jeder Abgabe prüfen).** Aussage in unter 1 s klar? Unterstützt es das Video statt abzulenken? Wirkt es auch für Erwachsene hochwertig? Text auf dem Handy (640×360-Test) und auf hellem wie dunklem Untergrund lesbar? Farben, Formen, Bewegung und Ton ein Ensemble? Elemente gleichzeitig ≤ 3? Hauptmotiv frei? Nicht länger als 2,4 s? Sprecher bleibt wichtiger? Sonst nachbessern, bevor präsentiert wird.
+
+**10. Typische Fehler (aus V1–V5, vermeiden).** Zu viele Elemente und gesättigte Primärfarben (V1); UI-Icon-Optik, einfache Fades ohne Figur (V2); Cartoon-Figuren mit Gesichtern, bunte Buchstaben, Aufkleber (V3); falsche Szenenbedeutung (Auto statt Rundgang zu Fuß, V3); altmodische Kursivserife, dominante Unterstreichung, zu große Elemente (V4); nüchterne Farben, zu schwacher Kontrast von Ivory auf Kies, dunkler Lichtfleck wirkt wie ein Schatten im Video, Gold auf Kies (V5/V6-Tests); Hupen und Knalle im Ton. Vor dem Rendern die **Bedeutung der Szene mit dem Nutzer klären** (was ist gerade passiert?).
+
+**11. Workflow, Export und Einbau.** (1) Marker/Idee, Szene mit mehreren aufeinanderfolgenden Frames und Kamerabewegung prüfen; (2) **billige statische Tests** (Stills über dem echten Frame, 4–8 Varianten von Palette/Textstil/Verbindung, Detailausschnitte + Handy-Größe) vergleichen und die überzeugendste wählen; (3) erst dann Sound bauen und Vorschau + Alpha rendern; (4) kritische Selbstprüfung (§12.9), (5) Freigabe, danach Dokumentation.
+- **Transparenter Export (Overlays):** `npx remotion render src/naturoparc/overlays/index.ts <CompositionId> <out>.mov --config=remotion.alpha.config.ts` → ProRes 4444 mit Alpha (`yuva444p12le`), **1920×1080** (Canvas des CapCut-Projekts, kein 4K), 30 fps, Dauer = Animationsdauer; die leere Tonspur des Renders entfernen (`ffmpeg -i in.mov -an -c:v copy out.mov`).
+- **Ton:** separate WAV, 48 kHz, Stereo, 16 Bit.
+- **Vorschau:** H.264 (`yuv420p`), 1920×1080, 30 fps, AAC 48 kHz, über dem **echten** Segment (Proxy per `--public-dir`, nie committet).
+- **Prüfung vor Abgabe:** `ffprobe` auf Codec/Auflösung/Bildrate/Pixelformat/Audio, Alpha-Check (Bild 0 ganz transparent, Bild mit Inhalt hat Alpha 0…255).
+- **Ablage und Namen:** `out/<slug>/overlays/final/<slug>-overlay-<nn>_<name>.mov|_sfx.wav|_preview.mp4` (`out/` wird nicht committet). Einbau in CapCut: Overlay auf eine Videospur über dem Segment, Beginn am dokumentierten Timecode, SFX auf eine Tonspur an denselben Timecode; Timecodes im Videoabschnitt von `PROJECT_STATUS.md` festhalten und nach Schnittänderungen neu abgleichen.
+- **Bausteine (Code):** `src/components/playful/` (`tokens.ts`, `ShoePrint`, `DustPuff`, `SteppingDots`, `PlayfulPhrase`), Sound `scripts/playful/sfx_blocks.py`; Katalog `docs/REMOTION_LIBRARY.md`; Arbeitsablauf als Skill `/my-playful-animation`; Lehren aus V1–V6 in `docs/LEARNINGS.md` → «Playful Animationen».

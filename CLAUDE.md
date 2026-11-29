@@ -6,6 +6,8 @@ This project creates YouTube trip videos combining DJI Pocket 3 footage, German 
 
 **Before any new Remotion work (B-roll, intro, caption, effect, scene):** check the library first — `/my-remotion-library` / `docs/REMOTION_LIBRARY.md` (reuse, combine or extend existing components; new ones are separate, configurable, project-agnostic components, see `docs/PRODUCTION_STANDARDS.md` §9). After the user approves a component, register it in the catalog (automatic, §9 checklist).
 
+**Before any playful animation (animal gag, hint, short text over footage):** read `docs/PRODUCTION_STANDARDS.md` §12 (TASAN Playful Documentary Style, approved 2026-11-29) and work via `/my-playful-animation`; reuse `src/components/playful/` and `scripts/playful/sfx_blocks.py`, no own colours/curves/sound recipes.
+
 **Before starting any new B-roll:** read `docs/BROLL_GUIDELINES.md` and check for an existing relevant reference implementation (e.g. `src/mulhouse-automobile-museum/MulhouseRouteCheck.tsx` for geographic Route Check graphics) before writing any code. This is mandatory, not optional — it exists to avoid repeating the many visual/timing iterations the first Route Check needed.
 
 **Before reviewing a rough cut or giving any editorial advice (not just B-rolls):** read `docs/PRODUCTION_STANDARDS.md` (§7 defines the review workflow). It is the binding editorial standard for channel positioning, family-footage/privacy rules, the hook, storytelling/editing structure, and the reusable-infographics catalog — applies by default to every future video; project-specific exceptions must be documented, not silently taken.
@@ -32,7 +34,7 @@ Shared infrastructure (`public/geo/`, `public/maplibre/`) stays where it is, not
 - **docs/BROLL_GUIDELINES.md** – Mandatory reusable B-roll design/timing/hierarchy standards; consult before any new B-roll
 - **docs/PRODUCTION_PROCESS.md** – The fixed production process (stages S0–S12, who does what, how each stage is recognized as done); `/my-next-task` navigates by it; applies to every video
 - **docs/LEARNINGS.md** – Cross-video learnings, tips and tricks; extended at every closeout and retro (S12), read before each stage
-- **docs/PRODUCTION_STANDARDS.md** – Mandatory channel/editorial standards (positioning, family/privacy, branding concept, hook, storytelling structure, infographics catalog); consult before planning or cutting any video
+- **docs/PRODUCTION_STANDARDS.md** – Mandatory channel/editorial standards (positioning, family/privacy, branding concept, hook, storytelling structure, infographics catalog, §12 Playful Documentary Style for short animations); consult before planning or cutting any video
 - **docs/FOOTAGE_ANALYSIS.md** – Supporting footage-sighting tool (metadata/thumbnails/gallery for raw DJI clips; §10: finding overlooked scenes); consult before extending `scripts/footage-analysis/`
 - **PROJECT_STATUS.md → `## Video Assets (portable)`** – per-video mapping slug → CapCut folder name/raw/export/draft (names only, no absolute paths); `scripts/video_assets.py` resolves the machine-specific paths (env `TASAN_CAPCUT_ROOT`, optional gitignored `.claude/local.json`). Add a row for every new video. Tests: `python3 scripts/test-video-assets.py`
 - **docs/CAPCUT_DRAFT_RESEARCH.md** – PARKED research on generating CapCut projects; preserved knowledge only, do not build on it. Reading a CapCut draft read-only for review is fine

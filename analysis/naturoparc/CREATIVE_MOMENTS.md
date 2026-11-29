@@ -17,3 +17,5 @@ Aus der Sichtung des gespeicherten Entwurfs `1124` (Stand 2026-11-27, Timeline-T
 | im Rohmaterial (nicht im Schnitt) | Schwarze Schwäne mit roten Schnäbeln wühlen am Boden (`DJI_20260906221707_0051_D.MP4` 00:00:01:00 – 00:00:02:15) | „Rote Schnäbel!“ |
 
 **Schwein kratzt sich am Gegenstand — nicht gefunden:** Im Originalclip `DJI_20260906222051_0053_D.MP4` (komplett, bis 00:00:42:00) und im Entwurf kratzt sich das Schwein nirgends erkennbar; es wühlt bei 00:00:40:15 – 00:00:42:00 im Originalclip (nah und groß). Raw-Clips 0007, 0046–0050 und 0055 liegen nicht im Raw-Ordner und konnten nicht gesichtet werden — der Moment liegt möglicherweise dort. Bitte Clipnamen und Zeit nennen, dann wird er hier ergänzt.
+
+> Aktuelle, priorisierte Animationsideen mit Frames (Stand 2026-11-28): `CREATIVE_ANIMATIONS.md`. Die Timecodes in dieser Tabelle stammen vom älteren Schnittstand (vor dem Hook) und sind dort ersetzt.
