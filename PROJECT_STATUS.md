@@ -368,6 +368,11 @@ Local-only tool for sighting raw DJI Osmo Pocket 3 footage before building a Cap
 ## Shared Tooling: Remotion Library
 - `docs/REMOTION_LIBRARY.md` = catalog of all own Remotion components (status ✅/🧪/📋, paths, config, limits, refactoring list); entry skill `/my-remotion-library`. Binding rule (`PRODUCTION_STANDARDS` §9): check the library first, build new things as separate configurable components, register every user-approved component in the catalog before committing. Standalone components in `src/components/` (TextReveal, AnimatedTitle, GlassPanel/DarkPanel, RouteDraw, MarkerPulse, split out of `RouteCheck` 2026-11-27, render-identical); `/my-remotion-library` shows only the simple "Toolbox" overview by default. Established 2026-11-27.
 
+## Shared Workstream: TASAN Brand Intro (logo)
+- **Process:** `docs/PRODUCTION_STANDARDS.md` §13 (phases with user approval; global skill `/my-motion-design`). Earlier iterations (Signatur, Frost, Crystal 3D/V5/V6, Route, 2D studies A/B/C, `TasanBrandIntroV2`) are kept unchanged as comparison only; none is approved. User prefers the original `TasanBrandIntro` (Kling typography, S → ASA → TASAN build, sound) as the basis.
+- **Phase (2026-11-30):** 2 — Styleframes. Studio folder `TASAN-Styleframes`: `TasanStyleframe-A-Transparent`, `-B-Dezent`, `-C-Schwarz` (`src/brand/styleframes/TasanStyleframe.tsx`; original wordmark `public/brand/wordmark-original/` lifted pixel-identically from the Kling video by `scripts/brand/extract-intro-letters.py`). Props: variant, preview background (hell/dunkel/natur/transparenz), logo size, intensity, extent, softness, underline.
+- **Waiting for:** user's visual approval of the static design (which variant/values). **Next (roadmap, only after approval, one phase at a time):** build-up & brand personality → motion/rhythm of the full logo → flight → landing/optional transformation → watermark → sound from the original sonic logo → integration & export.
+
 ## Shared Tooling: Notifications
 
 Optional mobile push notifications (ntfy.sh, topic `tasan-trips`) now **global** (all projects), controlled by the skill `/my-notification once|on|off|status`. Full mechanism, usage, and limits documented in `docs/NOTIFICATIONS.md` — this section only tracks status.

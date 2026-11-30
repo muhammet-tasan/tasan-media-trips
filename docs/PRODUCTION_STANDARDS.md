@@ -55,6 +55,8 @@ Neue Designidee:
 
 Designanforderungen: minimalistisch, hochwertig, ruhige moderne Animation, keine übertriebenen Effekte, keine langen Logo-Sequenzen, möglichst kein schwarzer Hintergrund/harter Cut, wiederverwendbar für zukünftige Videos.
 
+**Entwicklung (seit 2026-11-30) nur nach §13** (phasenweise mit Freigaben). Grundlage ist die originale Wortmarke aus `TasanBrandIntro`; Stand und nächster Schritt: `PROJECT_STATUS.md` → TASAN Brand Intro.
+
 ## 4. Hook-Standard
 
 Richtwert: ca. 6–10 Sekunden. Darf bei begründetem redaktionellem Bedarf abweichen.
@@ -244,3 +246,23 @@ Höchstens drei sichtbare Farben je Animation (Grün/Ivory/Orange), Deep Forest 
 - **Prüfung vor Abgabe:** `ffprobe` auf Codec/Auflösung/Bildrate/Pixelformat/Audio, Alpha-Check (Bild 0 ganz transparent, Bild mit Inhalt hat Alpha 0…255).
 - **Ablage und Namen:** `out/<slug>/overlays/final/<slug>-overlay-<nn>_<name>.mov|_sfx.wav|_preview.mp4` (`out/` wird nicht committet). Einbau in CapCut: Overlay auf eine Videospur über dem Segment, Beginn am dokumentierten Timecode, SFX auf eine Tonspur an denselben Timecode; Timecodes im Videoabschnitt von `PROJECT_STATUS.md` festhalten und nach Schnittänderungen neu abgleichen.
 - **Bausteine (Code):** `src/components/playful/` (`tokens.ts`, `ShoePrint`, `DustPuff`, `SteppingDots`, `PlayfulPhrase`), Sound `scripts/playful/sfx_blocks.py`; Katalog `docs/REMOTION_LIBRARY.md`; Arbeitsablauf als Skill `/my-playful-animation`; Lehren aus V1–V6 in `docs/LEARNINGS.md` → «Playful Animationen».
+
+## 13. Motion-Design-Prozess für anspruchsvolle Animationen (verbindlich, seit 2026-11-30)
+
+Gilt für Logo, Intro, Marken-Animation, neue Bildsprache und alles, was der Nutzer schon einmal verworfen hat. Einfache, etablierte Animationen (freigegebene Komponente mit neuem Inhalt, kleine Timing-/Textänderung, Playful-Overlays nach §12) dürfen verkürzt werden: wiederverwenden, im Studio anpassen, Einzelbilder prüfen.
+
+**Warum die Logo-Entwicklung bis 2026-11-30 gescheitert ist:** Animation, Logo-Design, 3D-Material, Licht und Sound wurden gleichzeitig entwickelt; Anforderungen blieben abstrakt („hochwertig, cineastisch“) ohne konkrete Referenz; nicht freigegebene Gestaltung wurde direkt animiert und mehrfach komplett gerendert (4K, Alpha, Ton); verworfene Umsetzungen wurden weiter gepatcht statt zur letzten Freigabe zurückzukehren; neue Logos/Symbole entstanden mitten in der Animationsarbeit; technische Effekte (Glas, Motion Blur, Partikel) wurden mit Gestaltungsqualität verwechselt. Ergebnis: viele Iterationen, hoher Tokenverbrauch, kein überzeugendes Ergebnis. **Eine technisch funktionierende Animation ist nicht automatisch gut gestaltet — Markenidentität und visuelle Qualität haben Vorrang vor technischer Komplexität.**
+
+**Phasen mit Freigabe des Nutzers nach jeder relevanten Phase** (Details, Checklisten: globaler Skill `/my-motion-design`):
+1. Konzept & Referenzen (Ziel, Wirkung in konkreten Eigenschaften, konkrete Bildreferenzen) · 2. **Styleframes** (statisch; Design muss ohne Bewegung überzeugen; auf hellem, dunklem, detailreichem Material + Transparenzansicht) · 3. Storyboard (Schlüsselzustände, Reihenfolge) · 4. Animatic (einfache Bewegung, echtes Timing, vorhandener Ton als Taktgeber) · 5. Motion Design (eine Eigenschaft pro Iteration; Anticipation/Overshoot/Follow-through nur mit gestalterischem Grund) · 6. Sound (bestehende Markenklänge; Claude prüft nur technisch — Datei, Länge, Synchronität, keine Übersteuerung —, das Hören und Urteilen bleibt beim Nutzer, vgl. LEARNINGS → Ton) · 7. Integration & QS · 8. Finaler Export (Exportstandard §10) — erst nach allen Freigaben.
+
+**Arbeitsregeln:**
+- **Remotion Studio ist die Entwicklungs- und Review-Umgebung.** Terminal 1: `npm start` (= `remotion studio`, Standard-URL `http://localhost:3000`), Terminal 2: `claude`. Läuft schon ein Studio, kein zweites starten (`npx remotion studio` gibt dann nur die URL aus). Composition direkt öffnen: `http://localhost:3000/<CompositionId>`. Änderungen erscheinen per Hot Reload; der Nutzer bedient die Timeline selbst.
+- **Einstellbare Parameter** als Zod-`schema` an der Composition (offizieller Weg; `zod` 4.4.3 = die von Remotion 4.0.519 genutzte Version). Nur die Parameter der aktuellen Phase. **Achtung:** Props, die im Studio-Seitenpanel geändert werden, schreibt das Studio als neue `defaultProps` in `src/Root.tsx` zurück — für reine Versuche danach zurücksetzen oder bewusst behalten.
+- Pro Iteration **eine** gestalterische Eigenschaft oder **eine** Phase; freigegebene Teile bleiben unverändert; Vergleich als kleine Studie, nicht als mehrere Komplettanimationen. Nach Ablehnung zurück zur letzten Freigabe.
+- Keine neuen Logos/Symbole während der Animationsarbeit; keine 3D-Materialien, Glas, Licht vor freigegebenem 2D-Design und Timing.
+- **Prüfen billig → teuer:** Typecheck → Einzelbild (`npx remotion still … --frame=N --scale=0.5`) → Bildbereich in reduzierter Auflösung → MP4-Vorschau nur bei Bedarf außerhalb des Studios, reduziert. **Kein 4K vor der finalen Freigabe.** Technische und gestalterische Prüfung getrennt berichten.
+- Vorschauhintergrund (Footage/Schachbrett) ist eine eigene, per Prop wählbare Ebene und nie Teil des Exports. Weiche Effekte laufen innerhalb ihres Elements auf 0 aus (kein Crop-Rechteck, kein `overflow: hidden` an weichen Kanten).
+- **Tokens sparen:** nur die für die Phase nötigen Dateien lesen, keine Projektgeschichte neu analysieren, dokumentierte Erkenntnisse nicht erneut recherchieren, keine Refactorings/Frameworks ohne Bedarf, kurzer Fortschrittsstand (Phase, Freigaben, nächster Schritt) in `PROJECT_STATUS.md`, damit eine frische Session direkt weitermacht.
+
+**Zusammenspiel der Skills:** offizielle Remotion-Skills (`/remotion-best-practices` als Router, u. a. `/remotion-markup`, `/remotion-interactivity`, `/remotion-render`, `/remotion-studio`; projektlokal in `.agents/skills/`, Version 4.0.548) = *wie* Remotion-Code geschrieben wird · globaler Skill `/my-motion-design` (`~/.claude/skills/`) = *in welcher Reihenfolge, mit welchen Freigaben und Prüfungen* gestaltet wird · Projekt-Skills (`/my-remotion-library`, `/my-playful-animation`) = TASAN-Bausteine und -Standards. Die Bibliothek (§9) nimmt nur freigegebene, wiederverwendbare Komponenten auf — Studien und Styleframes nicht.

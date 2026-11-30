@@ -6,6 +6,8 @@ This project creates YouTube trip videos combining DJI Pocket 3 footage, German 
 
 **Before any new Remotion work (B-roll, intro, caption, effect, scene):** check the library first — `/my-remotion-library` / `docs/REMOTION_LIBRARY.md` (reuse, combine or extend existing components; new ones are separate, configurable, project-agnostic components, see `docs/PRODUCTION_STANDARDS.md` §9). After the user approves a component, register it in the catalog (automatic, §9 checklist).
 
+**Before any demanding animation (logo, intro, brand motion, new visual language):** follow `docs/PRODUCTION_STANDARDS.md` §13 via the global skill `/my-motion-design` — phases with user approval (styleframes before motion), Remotion Studio as the review environment (Terminal 1 `npm start`, Terminal 2 `claude`), stills instead of renders. Official Remotion skills (`/remotion-best-practices`, project-local in `.agents/skills/`) cover how to write the code.
+
 **Before any playful animation (animal gag, hint, short text over footage):** read `docs/PRODUCTION_STANDARDS.md` §12 (TASAN Playful Documentary Style, approved 2026-11-29) and work via `/my-playful-animation`; reuse `src/components/playful/` and `scripts/playful/sfx_blocks.py`, no own colours/curves/sound recipes.
 
 **Before starting any new B-roll:** read `docs/BROLL_GUIDELINES.md` and check for an existing relevant reference implementation (e.g. `src/mulhouse-automobile-museum/MulhouseRouteCheck.tsx` for geographic Route Check graphics) before writing any code. This is mandatory, not optional — it exists to avoid repeating the many visual/timing iterations the first Route Check needed.

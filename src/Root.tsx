@@ -1,10 +1,11 @@
 import React from 'react';
-import { Composition } from 'remotion';
+import { Composition, Folder, Still } from 'remotion';
 import { MulhouseRouteCheck } from './mulhouse-automobile-museum/MulhouseRouteCheck';
 import { MulhouseTripScore, MULHOUSE_TRIP_SCORE_DURATION } from './mulhouse-automobile-museum/MulhouseTripScore';
 import { NaturoparcRouteCheck, NaturoparcRouteCheckNoPlate, NaturoparcRouteCheckEditorial, NATUROPARC_ROUTE_CHECK_CONFIG } from './naturoparc/NaturoparcRouteCheck';
 import { routeCheckTimeline } from './route-check/RouteCheck';
 import { TasanBrandIntro, INTRO_DURATION } from './brand/TasanBrandIntro';
+import { TasanStyleframe, styleframeSchema } from './brand/styleframes/TasanStyleframe';
 import { TasanLogo, TasanWatermark, TASAN_LOGO_DURATION } from './brand/TasanLogo';
 import { TasanLogoPreview, TasanLogoMatrix, TasanLogoV2Preview, TasanLogoCompare, PREVIEW_DURATION } from './brand/TasanLogoPreview';
 import { TasanSignatureLogo, TasanSignatureWatermark, SIG_DURATION } from './brand/TasanSignatureLogo';
@@ -101,6 +102,12 @@ export const Root: React.FC = () => {
 				width={3840}
 				height={2160}
 			/>
+			{/* TASAN brand intro, phase 2: static styleframes (original wordmark, background variants A/B/C) - not approved */}
+			<Folder name="TASAN-Styleframes">
+				<Still id="TasanStyleframe-A-Transparent" component={TasanStyleframe} schema={styleframeSchema} width={1920} height={1080} defaultProps={{ variante: 'A', hintergrund: 'natur', logoGroesse: 0.53, unterlinie: true, intensitaet: 0, ausdehnung: 1, weichheit: 0.8 }} />
+				<Still id="TasanStyleframe-B-Dezent" component={TasanStyleframe} schema={styleframeSchema} width={1920} height={1080} defaultProps={{ variante: 'B', hintergrund: 'natur', logoGroesse: 0.53, unterlinie: true, intensitaet: 0.35, ausdehnung: 1.1, weichheit: 0.85 }} />
+				<Still id="TasanStyleframe-C-Schwarz" component={TasanStyleframe} schema={styleframeSchema} width={1920} height={1080} defaultProps={{ variante: 'C', hintergrund: 'natur', logoGroesse: 0.53, unterlinie: true, intensitaet: 0.95, ausdehnung: 1.55, weichheit: 0.7 }} />
+			</Folder>
 		</>
 	);
 };

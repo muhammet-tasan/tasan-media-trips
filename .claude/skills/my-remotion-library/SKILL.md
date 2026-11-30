@@ -26,6 +26,7 @@ Creative toolbox for video production, not a code inventory. The **technical ref
 
 ## Rules
 - Library first: never write a new component before the reuse check; never silently duplicate an existing one.
+- Demanding animations (logo, intro, brand motion, new visual language): build in phases with user approval per `docs/PRODUCTION_STANDARDS.md` §13 / global skill `/my-motion-design`; for Remotion code follow the official `/remotion-best-practices` skills. Studies and styleframes never enter the catalog.
 - Never change an approved animation visually unless the user asks; refactorings must render identically (compare against the previous render).
 - Never analyze audio; sound effects/mixing are the user's job (`LEARNINGS.md` → Ton).
 - Keep the catalog current: new/changed component → Toolbox table + technical entry in the same commit; fix stale entries when found (trust the code).

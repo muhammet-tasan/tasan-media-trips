@@ -51,6 +51,8 @@ Google-Review-Abschnitt (Top-5-Kommentare + Fazit des Autors, S8), Cost Check, P
 - **Beispiel:** `npx remotion render src/index.ts TasanBrandIntro out/brand/TasanBrandIntro.mp4`
 - **Doku:** Kommentarkopf der Datei (Messungen des Rings), `LEARNINGS.md` → Branding.
 
+> **Neuentwicklung Logo/Intro (seit 2026-11-30):** läuft nach PRODUCTION_STANDARDS §13 in Phasen; aktuell Styleframes (`src/brand/styleframes/`, Ordner `TASAN-Styleframes` im Studio). Studien, Styleframes und die nicht freigegebenen Varianten unten sind **keine** Bibliotheksbausteine und erscheinen nicht in der Toolbox.
+
 ### 🧪 TasanLogo — animiertes Wort-Logo → Eck-Wasserzeichen (Konzeptphase, NICHT freigegeben)
 Ersetzt nach Freigabe das separate `TasanBrandIntro` (PRODUCTION_STANDARDS §3). Bis zur Entscheidung bleibt das alte Intro unverändert.
 - **Pfad:** `src/brand/TasanLogo.tsx` (Komponente `TasanLogo`, `TasanWatermark`), Vorschau-Kompositionen `src/brand/TasanLogoPreview.tsx` (`TasanLogoPreview`, `TasanLogoMatrix`).
