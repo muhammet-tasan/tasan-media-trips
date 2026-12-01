@@ -6,6 +6,7 @@ import { NaturoparcRouteCheck, NaturoparcRouteCheckNoPlate, NaturoparcRouteCheck
 import { routeCheckTimeline } from './route-check/RouteCheck';
 import { TasanBrandIntro, INTRO_DURATION } from './brand/TasanBrandIntro';
 import { TasanStyleframe, styleframeSchema } from './brand/styleframes/TasanStyleframe';
+import { TasanStoryboard, storyboardSchema, STORYBOARD_FRAMES } from './brand/storyboard/TasanStoryboard';
 import { TasanLogo, TasanWatermark, TASAN_LOGO_DURATION } from './brand/TasanLogo';
 import { TasanLogoPreview, TasanLogoMatrix, TasanLogoV2Preview, TasanLogoCompare, PREVIEW_DURATION } from './brand/TasanLogoPreview';
 import { TasanSignatureLogo, TasanSignatureWatermark, SIG_DURATION } from './brand/TasanSignatureLogo';
@@ -105,8 +106,12 @@ export const Root: React.FC = () => {
 			{/* TASAN brand intro, phase 2: static styleframes (original wordmark, background variants A/B/C) - not approved */}
 			<Folder name="TASAN-Styleframes">
 				<Still id="TasanStyleframe-A-Transparent" component={TasanStyleframe} schema={styleframeSchema} width={1920} height={1080} defaultProps={{ variante: 'A', hintergrund: 'natur', logoGroesse: 0.53, unterlinie: true, intensitaet: 0, ausdehnung: 1, weichheit: 0.8 }} />
-				<Still id="TasanStyleframe-B-Dezent" component={TasanStyleframe} schema={styleframeSchema} width={1920} height={1080} defaultProps={{ variante: 'B', hintergrund: 'natur', logoGroesse: 0.53, unterlinie: true, intensitaet: 0.35, ausdehnung: 1.1, weichheit: 0.85 }} />
+				<Still id="TasanStyleframe-B-Dezent" component={TasanStyleframe} schema={styleframeSchema} width={1920} height={1080} defaultProps={{"variante":"B" as const,"hintergrund":"natur" as const,"logoGroesse":0.32,"unterlinie":false,"intensitaet":0.37,"ausdehnung":1.65,"weichheit":0.88}} />
 				<Still id="TasanStyleframe-C-Schwarz" component={TasanStyleframe} schema={styleframeSchema} width={1920} height={1080} defaultProps={{ variante: 'C', hintergrund: 'natur', logoGroesse: 0.53, unterlinie: true, intensitaet: 0.95, ausdehnung: 1.55, weichheit: 0.7 }} />
+			</Folder>
+			{/* TASAN brand intro, phase 3: storyboard (discrete key states, A = original baseline, B = route) - not approved */}
+			<Folder name="TASAN-Storyboard">
+				<Composition id="TasanStoryboard" component={TasanStoryboard} schema={storyboardSchema} durationInFrames={STORYBOARD_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ fassung: 'B · Route', hintergrund: 'natur', notizen: true, originalTon: false }} />
 			</Folder>
 		</>
 	);

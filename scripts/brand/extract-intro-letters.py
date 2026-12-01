@@ -84,3 +84,17 @@ for name, alpha in (('tasan-wordmark-line', np.maximum(a_let, a_line)), ('tasan-
     img = np.concatenate([np.broadcast_to(COL, a.shape + (3,)), a[..., None] * 255], axis=2)
     Image.fromarray(np.clip(img + 0.5, 0, 255).astype(np.uint8), 'RGBA').save(WM / f'{name}.png')
     print(name, a.shape[1], 'x', a.shape[0])
+
+# single letters (same pixels as above) + the A dot as its own shape, for storyboard / animatic states
+LET = WM / 'letters'
+LET.mkdir(exist_ok=True)
+for name in ('T', 'A1', 'S', 'A2', 'N', 'line'):
+    Image.open(OUT / f'{name}.png').save(LET / f'{name}.png')
+b = boxes['A1']
+win = a_let[b['y'] + 78:b['y'] + 106, b['x'] + 66:b['x'] + 94]  # window around the dot inside the first A
+ys, xs = np.where(win > 0.02)
+dy0, dy1, dx0, dx1 = ys.min() - 2, ys.max() + 2, xs.min() - 2, xs.max() + 2
+dot = win[dy0:dy1 + 1, dx0:dx1 + 1]
+img = np.concatenate([np.broadcast_to(COL, dot.shape + (3,)), dot[..., None] * 255], axis=2)
+Image.fromarray(np.clip(img + 0.5, 0, 255).astype(np.uint8), 'RGBA').save(LET / 'dot.png')
+print('dot', json.dumps({'x': int(b['x'] + 66 + dx0), 'y': int(b['y'] + 78 + dy0), 'w': int(dot.shape[1]), 'h': int(dot.shape[0])}))

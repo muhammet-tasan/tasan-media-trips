@@ -24,16 +24,16 @@ export const styleframeSchema = z.object({
 });
 export type StyleframeProps = z.infer<typeof styleframeSchema>;
 
-const PLATE: Record<Exclude<StyleframeProps['hintergrund'], 'transparenz'>, string> = {
+export const PLATE: Record<Exclude<StyleframeProps['hintergrund'], 'transparenz'>, string> = {
 	hell: '_brandtest/bright.jpg',
 	dunkel: '_brandtest/dark.jpg',
 	natur: '_brandtest/busy.jpg',
 };
 // source size of the wordmark files (px); the original sits at 1025 px width in a 1920 px frame
-const WM = { w: 1025, hLine: 237, hLetters: 132 };
+export const WM = { w: 1025, hLine: 237, hLetters: 132 };
 
 /** alpha profile: constant core, then smootherstep down to exactly 0 (zero slope at both ends -> no visible edge) */
-const falloffStops = (intensity: number, softness: number) => {
+export const falloffStops = (intensity: number, softness: number) => {
 	const core = 1 - softness;
 	const stops: string[] = [];
 	const N = 28;
@@ -47,7 +47,7 @@ const falloffStops = (intensity: number, softness: number) => {
 	return stops.join(', ');
 };
 
-const Checkerboard: React.FC = () => (
+export const Checkerboard: React.FC = () => (
 	<AbsoluteFill
 		style={{
 			backgroundColor: '#cfcfcf',
