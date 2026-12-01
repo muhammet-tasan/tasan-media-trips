@@ -30,9 +30,14 @@ export const formationSchema = z.object({
 	tnDauer: z.number().int().min(10).max(40).step(1).describe('T/N: Dauer pro Buchstabe (Frames)'),
 	tnVersatz: z.number().int().min(-8).max(8).step(1).describe('T/N: Zeitversatz des N gegenüber dem T (Frames)'),
 	tnTiefe: z.number().min(0).max(1).step(0.05).describe('T/N: optische Tiefe (Fokuszug aus Unschärfe + Grösse) und weiche Maskenkante'),
+	// phase "S entsteht" (0 – 1.1 s; independent of the approved phases)
+	sImpuls: z.number().int().min(0).max(20).step(1).describe('S: Frame des ersten Impulses (Mittelbalken)'),
+	sDauer: z.number().int().min(8).max(28).step(1).describe('S: Dauer der Entfaltung beider Hälften (Frames, endet bei Frame 31)'),
+	sBewegung: z.number().min(0).max(1).step(0.05).describe('S: Bewegungsintensität des Impulses (horizontale Streckung)'),
+	sTiefe: z.number().min(0).max(1).step(0.05).describe('S: optische Tiefe (Unschärfe des Impulses, weiche Kante der Entfaltung)'),
 });
 type Props = z.infer<typeof formationSchema>;
-export const FORMATION_FRAMES = 120;
+export const FORMATION_FRAMES = 150;
 const T0 = 33; // 1.1 s
 
 // ---------------------------------------------------------------- geometry (source px of the Kling frame)
@@ -166,6 +171,60 @@ const DotLanding: React.FC<{ box: typeof BOX.dot; k: number; tiefe: number }> = 
 	);
 };
 
+// ---------------------------------------------------------------- phase "S entsteht"
+// Point symmetry: the middle bar (symmetry axis) appears first as a horizontal streak out of depth, then both halves
+// unroll from its ends in opposite directions and end exactly at the outward-pointing terminals - where the approved
+// S → ASA bars continue in the same direction.
+const S_MID = { x0: 40, x1: 100, y: 64 }; // middle bar centre line in S-png px (arcs join at x 40 / 100)
+// both halves start 16 px INSIDE the opaque middle bar, so their soft start edge never shows as a seam at the joint
+const S_HALF_UP = 'M56 64 L40 64 A26 25 0 0 1 40 14 L128 14'; // left end → upper arc → top bar → top-right terminal
+const S_HALF_DOWN = 'M84 64 L100 64 A23 26.5 0 0 1 100 117 L8 117'; // right end → lower arc → bottom bar → bottom-left terminal
+const S_DONE = T0 - 2; // unrolling always ends here, so the approved phase starts from the complete S
+const IMPULSE = 12; // frames of the first impulse
+const IMP_EASE = Easing.bezier(0.16, 1, 0.3, 1); // sharp attack, long settle
+const UNROLL_EASE = Easing.bezier(0.45, 0, 0.2, 1);
+
+const SFormation: React.FC<{ f: number; impuls: number; dauer: number; bewegung: number; tiefe: number; scale: number }> = ({ f, impuls, dauer, bewegung, tiefe, scale }) => {
+	const b = BOX.S;
+	const k = clamp01((f - impuls) / IMPULSE);
+	if (k <= 0) return null;
+	const e = IMP_EASE(k);
+	const armStart = Math.max(S_DONE - dauer, impuls + 4);
+	const q = UNROLL_EASE(clamp01((f - armStart) / Math.max(1, S_DONE - armStart)));
+	const streak = 1 + 3 * bewegung * (1 - e);
+	const bx = 10 * tiefe * (1 - e);
+	const by = 1.5 * tiefe * (1 - e);
+	return (
+		<svg style={{ position: 'absolute', left: b.x - ORIGIN.x, top: b.y - ORIGIN.y, width: b.w, height: b.h, overflow: 'visible', transform: `scale(${scale})` }} viewBox={`0 0 ${b.w} ${b.h}`}>
+			<defs>
+				<filter id="s-imp" x="-150%" y="-150%" width="400%" height="400%">
+					<feGaussianBlur stdDeviation={`${Math.max(0.001, bx)} ${Math.max(0.001, by)}`} />
+				</filter>
+				<filter id="s-arm-f" x="-20%" y="-20%" width="140%" height="140%">
+					<feGaussianBlur stdDeviation={Math.max(0.001, 2.5 * tiefe)} />
+				</filter>
+				<mask id="s-mid" maskUnits="userSpaceOnUse" x={-20} y={-20} width={b.w + 40} height={b.h + 40}>
+					<rect x={S_MID.x0} y={S_MID.y - 12} width={S_MID.x1 - S_MID.x0} height={24} fill="#fff" />
+				</mask>
+				<mask id="s-arms" maskUnits="userSpaceOnUse" x={-20} y={-20} width={b.w + 40} height={b.h + 40}>
+					{q > 0 && (
+						<g filter={q >= 1 ? undefined : 'url(#s-arm-f)'}>
+							<path d={S_HALF_UP} pathLength={1} fill="none" stroke="#fff" strokeWidth={30} strokeDasharray={`${q} 1`} />
+							<path d={S_HALF_DOWN} pathLength={1} fill="none" stroke="#fff" strokeWidth={30} strokeDasharray={`${q} 1`} />
+						</g>
+					)}
+				</mask>
+			</defs>
+			{/* first impulse: the middle bar as a horizontal streak out of depth, contracting into place */}
+			<g opacity={interpolate(k, [0, 0.12], [0, 1], { extrapolateRight: 'clamp' })} filter={e < 0.999 ? 'url(#s-imp)' : undefined} transform={`translate(70 64) scale(${streak} 1) translate(-70 -64)`}>
+				<image href={img('S')} width={b.w} height={b.h} mask="url(#s-mid)" />
+			</g>
+			{/* both halves unroll from the bar ends, point-symmetrically */}
+			<image href={img('S')} width={b.w} height={b.h} mask="url(#s-arms)" />
+		</svg>
+	);
+};
+
 // ---------------------------------------------------------------- phase ASA → TASAN
 // A part = region of the letter (png px) revealed by a plane moving from `from` along `dir` (unit) over `len` px.
 type Part = { region: P[]; from: P; dir: P; len: number };
@@ -219,7 +278,7 @@ const MaskedLetter: React.FC<{ id: 'T' | 'N'; parts: { pt: Part; r: number }[]; 
 };
 
 // ---------------------------------------------------------------- main
-export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe }) => {
+export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe }) => {
 	const f = useCurrentFrame();
 	const { width, height } = useVideoConfig();
 	const logoW = AP.logoGroesse * width;
@@ -268,7 +327,11 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 		const dotLand2 = clamp01((f - (T0 + versatzA2 + dauer * 0.82)) / 8);
 		content = (
 			<>
-				<Img src={img('S')} style={{ ...at(BOX.S), transform: `scale(${1 - 0.018 * tiefe * sImp})` }} />
+				{f < S_DONE || f < sImpuls + IMPULSE ? (
+					<SFormation f={f} impuls={sImpuls} dauer={sDauer} bewegung={sBewegung} tiefe={sTiefe} scale={1 - 0.018 * tiefe * sImp} />
+				) : (
+					<Img src={img('S')} style={{ ...at(BOX.S), transform: `scale(${1 - 0.018 * tiefe * sImp})` }} />
+				)}
 				<MovingBar id="bar1" x0={BAR1.x0} x1={BAR1.x1} y={BAR1.y} head={Math.min(p1, LEN1)} tail={Math.min(tail1, LEN1)} blur={unschaerfe * 0.35 * v1} />
 				<MovingBar id="bar2" x0={BAR2.x0} x1={BAR2.x1} y={BAR2.y} head={Math.min(p2, LEN2)} tail={Math.min(tail2, LEN2)} blur={unschaerfe * 0.35 * v2} />
 				<MaskedA id="A1" legR={clamp01((p1 - LEN1) / LEG)} legL={clamp01((p1 - LEN1 - LEG) / LEG)} fromTopL fromTopR={false} feather={unschaerfe * 3} dotDone={dotLand1 >= 1} />

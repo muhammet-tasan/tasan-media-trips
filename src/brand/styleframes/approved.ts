@@ -13,10 +13,19 @@ export const APPROVED_STYLEFRAME = {
 	weichheit: 0.88,
 } as const;
 
-/** Motion study TasanCinematicFormation, phase S → ASA — APPROVED by the user 2026-12-01 (baseline for later phases). */
-export const APPROVED_FORMATION_S_ASA = {
-	dauer: 24,
+/**
+ * Motion study TasanCinematicFormation — APPROVED letter formation (user, 2026-12-01; S → ASA duration changed by the
+ * user from 24 to 32 frames on purpose). Also the inline defaultProps of the composition. Change only with consent.
+ */
+export const APPROVED_FORMATION = {
+	// S → ASA (starts at frame 33 = 1.1 s)
+	dauer: 32,
 	versatzA2: 5,
 	unschaerfe: 1,
 	tiefe: 1,
+	// ASA → TASAN
+	tnStart: 75,
+	tnDauer: 36,
+	tnVersatz: 4,
+	tnTiefe: 1,
 } as const;
