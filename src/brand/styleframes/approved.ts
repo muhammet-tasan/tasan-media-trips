@@ -38,4 +38,11 @@ export const APPROVED_FORMATION = {
 	kAnnaeherung: 1,
 	kPerspektive: 1,
 	kAuslauf: 115,
+	// light choreography (approved 2026-12-01)
+	licht: true,
+	lIntensitaet: 1.5,
+	lFarbe: 'neutral',
+	lAkzent: 1.5,
+	lAkzentFrame: 108,
+	lAuslauf: 24,
 } as const;
