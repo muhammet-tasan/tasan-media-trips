@@ -25,7 +25,12 @@ export const APPROVED_FORMATION = {
 	tiefe: 1,
 	// ASA → TASAN
 	tnStart: 75,
-	tnDauer: 36,
+	tnDauer: 24, // reduced by the user from 36 on purpose
 	tnVersatz: 4,
 	tnTiefe: 1,
+	// S entsteht
+	sImpuls: 8,
+	sDauer: 24,
+	sBewegung: 1,
+	sTiefe: 1,
 } as const;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
 import { KLING_VIDEO_FILE } from '../TasanBrandIntro';
 import { APPROVED_STYLEFRAME as AP } from '../styleframes/approved';
@@ -19,7 +19,7 @@ import { Checkerboard, PLATE, WM, falloffStops } from '../styleframes/TasanStyle
 
 export const formationSchema = z.object({
 	fassung: z.enum(['Motion Study', 'Einfach (Storyboard)']).describe('Motion Study oder bisherige einfache Transformation zum Vergleich'),
-	hintergrund: z.enum(['hell', 'dunkel', 'natur', 'transparenz']).describe('Vorschauhintergrund (nicht Teil des Designs)'),
+	hintergrund: z.enum(['hell', 'dunkel', 'natur', 'natur-video', 'transparenz']).describe('Vorschauhintergrund (nicht Teil des Designs; natur-video = bewegtes Laub)'),
 	dauer: z.number().int().min(12).max(48).step(1).describe('Dauer der Transformation pro A (Frames)'),
 	versatzA2: z.number().int().min(-8).max(8).step(1).describe('Zeitversatz des zweiten A gegenüber dem ersten (Frames)'),
 	unschaerfe: z.number().min(0).max(1).step(0.05).describe('Unschärfe: Bewegungsunschärfe der Balken + weiche Maskenkante'),
@@ -366,17 +366,27 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 		<>
 			<AbsoluteFill style={{ backgroundColor: '#000' }}>
 				{/* preview background — not part of the design */}
-				{hintergrund === 'transparenz' ? <Checkerboard /> : <Img src={staticFile(PLATE[hintergrund])} style={{ width, height, objectFit: 'cover' }} />}
+				{hintergrund === 'transparenz' ? <Checkerboard /> : hintergrund === 'natur-video' ? <OffthreadVideo src={staticFile('_brandtest/busy.mp4')} muted style={{ width, height, objectFit: 'cover' }} /> : <Img src={staticFile(PLATE[hintergrund])} style={{ width, height, objectFit: 'cover' }} />}
 				{/* approved darkening */}
 				<AbsoluteFill style={{ background: `radial-gradient(ellipse ${rx}px ${ry}px at ${width / 2}px ${height / 2}px, ${falloffStops(AP.intensitaet, AP.weichheit)})` }} />
-				{fassung === 'Motion Study' && f >= tnStart + Math.max(0, tnVersatz) + tnDauer + 4 && f >= T0 + Math.max(0, versatzA2) + dauer + 8 ? (
-					// complete: rendered exactly like the approved styleframe (same file, same sizing) -> pixel-identical end state
-					<Img src={staticFile('brand/wordmark-original/tasan-wordmark.png')} style={{ position: 'absolute', left: width / 2 - logoW / 2, top: height / 2 - logoH / 2, width: logoW, height: logoH }} />
-				) : (
-					<div style={{ position: 'absolute', left: width / 2 - logoW / 2, top: height / 2 - logoH / 2, width: WM.w, height: WM.hLetters, transform: `scale(${s})`, transformOrigin: '0 0' }}>
-						{content}
-					</div>
-				)}
+				{(() => {
+					// switch to the approved styleframe rendering (same file, same sizing -> pixel-identical end state);
+					// cross-faded over XF frames, because both renderings resample edges slightly differently (hard switch = visible tick)
+					const XF = 8;
+					const sw = Math.max(tnStart + Math.max(0, tnVersatz) + tnDauer + 4, T0 + Math.max(0, versatzA2) + dauer + 8);
+					const k = fassung === 'Motion Study' ? clamp01((f - sw) / XF) : 0;
+					const box = { position: 'absolute' as const, left: width / 2 - logoW / 2, top: height / 2 - logoH / 2 };
+					return (
+						<>
+							{k < 1 && (
+								<div style={{ ...box, width: WM.w, height: WM.hLetters, transform: `scale(${s})`, transformOrigin: '0 0', opacity: 1 - k }}>
+									{content}
+								</div>
+							)}
+							{k > 0 && <Img src={staticFile('brand/wordmark-original/tasan-wordmark.png')} style={{ ...box, width: logoW, height: logoH, opacity: k }} />}
+						</>
+					);
+				})()}
 				{originalTon && <Audio src={staticFile(KLING_VIDEO_FILE)} />}
 			</AbsoluteFill>
 		</>

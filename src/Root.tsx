@@ -114,7 +114,7 @@ export const Root: React.FC = () => {
 			<Folder name="TASAN-Storyboard">
 				<Composition id="TasanStoryboard" component={TasanStoryboard} schema={storyboardSchema} durationInFrames={STORYBOARD_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ fassung: 'B · Route', hintergrund: 'natur', notizen: true, originalTon: false }} />
 				{/* motion study step 1: S → ASA only (isolated checkpoint) - not approved */}
-				<Composition id="TasanCinematicFormation" component={TasanCinematicFormation} schema={formationSchema} durationInFrames={FORMATION_FRAMES} fps={30} width={1920} height={1080} defaultProps={{"fassung":"Motion Study" as const,"hintergrund":"natur" as const,"dauer":32,"versatzA2":5,"unschaerfe":1,"tiefe":1,"originalTon":true,"tnStart":75,"tnDauer":36,"tnVersatz":4,"tnTiefe":1,"sImpuls":8,"sDauer":17,"sBewegung":0.7,"sTiefe":1}} />
+				<Composition id="TasanCinematicFormation" component={TasanCinematicFormation} schema={formationSchema} durationInFrames={FORMATION_FRAMES} fps={30} width={1920} height={1080} defaultProps={{"fassung":"Motion Study" as const,"hintergrund":"natur" as const,"dauer":32,"versatzA2":5,"unschaerfe":1,"tiefe":1,"originalTon":true,"tnStart":75,"tnDauer":24,"tnVersatz":4,"tnTiefe":1,"sImpuls":8,"sDauer":24,"sBewegung":1,"sTiefe":1}} />
 			</Folder>
 		</>
 	);
