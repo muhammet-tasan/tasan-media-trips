@@ -40,6 +40,13 @@ export const formationSchema = z.object({
 	kAnnaeherung: z.number().min(0).max(1).step(0.05).describe('Kamera: Stärke des Push-in (1 = Start bei 0,92 der Grösse)'),
 	kPerspektive: z.number().min(0).max(1).step(0.05).describe('Kamera: Stärke der Perspektivbewegung (1 = 2,5° Neigung zu Beginn)'),
 	kAuslauf: z.number().int().min(60).max(149).step(1).describe('Kamera: Frame, an dem die Bewegung exakt auf 1,0 / 0° ausläuft'),
+	// light choreography (independent layer, screen-blended; off = approved baseline)
+	licht: z.boolean().describe('Lichtinszenierung an/aus (aus = freigegebene Baseline)'),
+	lIntensitaet: z.number().min(0).max(1.5).step(0.05).describe('Licht: Intensität der Lichtpunkte während der Formation'),
+	lFarbe: z.enum(['kühl', 'neutral', 'warm']).describe('Licht: Farbe (kühl = wie das Original-Intro)'),
+	lAkzent: z.number().min(0).max(1.5).step(0.05).describe('Licht: Stärke des abschliessenden Lichtakzents'),
+	lAkzentFrame: z.number().int().min(90).max(130).step(1).describe('Licht: Frame des Akzent-Höhepunkts (Ton-Akzent 3,600 s = Frame 108)'),
+	lAuslauf: z.number().int().min(8).max(40).step(1).describe('Licht: Dauer des Auslaufens nach dem Akzent (Frames)'),
 });
 type Props = z.infer<typeof formationSchema>;
 export const FORMATION_FRAMES = 150;
@@ -282,8 +289,225 @@ const MaskedLetter: React.FC<{ id: 'T' | 'N'; parts: { pt: Part; r: number }[]; 
 	);
 };
 
+// ---------------------------------------------------------------- light choreography
+// Audio cues of the original sound (band-split spectral-flux onsets, 5 ms hop, measured 2026-12-01; f = frame @30):
+//   f11 (0.36–0.38 s low+mid) · f17–18 (0.57/0.615 s strongest low) · f22.6 (0.755 s strongest mid) · f39.6 (1.32 s mid)
+//   f44–73 low rumble · f96–106 low/mid build-up · f108.0 (3.600 s, high band only, strongest accent)
+// Light rides the head of whatever stroke is being formed (the original's travelling light, now along the letters);
+// it starts and ends at the centre of the S. Fixed cue frames, no audio-reactive analysis.
+const LIGHT: Record<'kühl' | 'neutral' | 'warm', { core: string; glow: [number, number, number] }> = {
+	kühl: { core: '255,255,255', glow: [150, 200, 255] },
+	neutral: { core: '255,255,255', glow: [255, 248, 236] },
+	warm: { core: '255,250,240', glow: [255, 205, 150] },
+};
+const CUE = { impulse: 11, accent: 108 };
+
+/** S half centre lines (same geometry as S_HALF_UP / S_HALF_DOWN), sampled by arc length */
+const halfSampler = (up: boolean) => {
+	const pts: P[] = [];
+	const line = (a: P, b: P) => {
+		for (let i = 0; i < 24; i++) pts.push({ x: a.x + ((b.x - a.x) * i) / 24, y: a.y + ((b.y - a.y) * i) / 24 });
+	};
+	const arc = (c: P, rx: number, ry: number, a0: number, a1: number) => {
+		for (let i = 0; i < 48; i++) {
+			const a = a0 + ((a1 - a0) * i) / 48;
+			pts.push({ x: c.x + rx * Math.cos(a), y: c.y + ry * Math.sin(a) });
+		}
+	};
+	if (up) {
+		line({ x: 56, y: 64 }, { x: 40, y: 64 });
+		arc({ x: 40, y: 39 }, 26, 25, Math.PI / 2, 1.5 * Math.PI);
+		line({ x: 40, y: 14 }, { x: 128, y: 14 });
+		pts.push({ x: 128, y: 14 });
+	} else {
+		line({ x: 84, y: 64 }, { x: 100, y: 64 });
+		arc({ x: 100, y: 90.5 }, 23, 26.5, -Math.PI / 2, Math.PI / 2);
+		line({ x: 100, y: 117 }, { x: 8, y: 117 });
+		pts.push({ x: 8, y: 117 });
+	}
+	const cum = [0];
+	for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+	const total = cum[cum.length - 1];
+	return (q: number): P => {
+		const t = clamp01(q) * total;
+		let i = cum.findIndex((c) => c >= t);
+		if (i <= 0) i = 1;
+		const k = (t - cum[i - 1]) / (cum[i] - cum[i - 1] || 1);
+		return { x: BOX.S.x + pts[i - 1].x + (pts[i].x - pts[i - 1].x) * k, y: BOX.S.y + pts[i - 1].y + (pts[i].y - pts[i - 1].y) * k };
+	};
+};
+const S_UP_AT = halfSampler(true);
+const S_DOWN_AT = halfSampler(false);
+const lerpP = (a: P, b: P, t: number): P => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+const inA = (id: 'A1' | 'A2', q: P): P => ({ x: BOX[id].x + q.x, y: BOX[id].y + q.y });
+const bump = (t: number) => (t <= 0 || t >= 1 ? 0 : Math.pow(Math.sin(Math.PI * t), 0.5));
+
+type LightProps = {
+	f: number;
+	intensity: number;
+	color: keyof typeof LIGHT;
+	accent: number;
+	accentFrame: number;
+	fade: number;
+	// approved motion parameters, only read to know where the stroke heads are
+	sImpuls: number;
+	sDauer: number;
+	dauer: number;
+	versatzA2: number;
+	tnStart: number;
+	tnDauer: number;
+	tnVersatz: number;
+};
+
+/** returns null when nothing is lit, so the approved picture stays untouched */
+const LightLayer: React.FC<LightProps> = (lp) => {
+	const { f, intensity, color, accent, accentFrame, fade } = lp;
+	const L = LIGHT[color];
+	const [gr, gg, gb] = L.glow;
+	const glints: { x: number; y: number; a: number; r: number; sx?: number }[] = [];
+	const add = (p: P, a: number, r = 72, sx = 1) => {
+		if (a > 0.004) glints.push({ x: p.x, y: p.y, a, r, sx });
+	};
+
+	// 1 first impulse: flash at the centre of the S middle bar (cue f11), horizontal like the streak
+	const sCentre = { x: BOX.S.x + 70, y: BOX.S.y + 64 };
+	const flash = f < CUE.impulse ? interpolate(f, [lp.sImpuls, CUE.impulse], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad) }) : interpolate(f, [CUE.impulse, CUE.impulse + 12], [1, 0], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+	add(sCentre, 1.0 * flash * intensity, 85, 2.8);
+
+	// 2 S halves unrolling (cues f17–23): one light on each head, point-symmetric
+	const armStart = Math.max(S_DONE - lp.sDauer, lp.sImpuls + 4);
+	const q = UNROLL_EASE(clamp01((f - armStart) / Math.max(1, S_DONE - armStart)));
+	const cueS = 0.75 + 0.25 * interpolate(f, [14, 18, 24, 28], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+	add(S_UP_AT(q), 0.85 * bump(q) * cueS * intensity);
+	add(S_DOWN_AT(q), 0.85 * bump(q) * cueS * intensity);
+
+	// 3 A strokes (cue f40): light on the pen heads
+	const total1 = LEN1 + 2 * LEG;
+	const total2 = LEN2 + TENT + LEG;
+	const p1 = PEN(clamp01((f - T0) / lp.dauer)) * total1;
+	const p2 = PEN(clamp01((f - T0 - lp.versatzA2) / lp.dauer)) * total2;
+	const head1 = p1 < LEN1 ? { x: BAR1.x0 - p1, y: BAR1.y } : p1 < LEN1 + LEG ? inA('A1', lerpP(FOOT_R, APEX, (p1 - LEN1) / LEG)) : inA('A1', lerpP(APEX, FOOT_L, (p1 - LEN1 - LEG) / LEG));
+	add(head1, 0.8 * bump(p1 / total1) * intensity);
+	if (p2 < LEN2) add({ x: BAR2.x0 + p2, y: BAR2.y }, 0.8 * bump(p2 / total2) * intensity);
+	else {
+		add(inA('A2', lerpP(APEX, FOOT_L, clamp01((p2 - LEN2) / LEG))), 0.7 * bump(p2 / total2) * intensity);
+		add(inA('A2', lerpP(APEX, FOOT_R, clamp01((p2 - LEN2 - TENT) / LEG))), 0.7 * bump((p2 - TENT) / (total2 - TENT)) * intensity);
+	}
+
+	// 4 T and N (build-up f96–106 towards the accent): T bar head and N diagonal head, rising
+	const build = 1 + 0.6 * interpolate(f, [96, 106], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+	const uT = (f - lp.tnStart) / lp.tnDauer;
+	const rBar = Math.min(1, (BAR_EASE(clamp01(uT)) * 182) / 140);
+	add({ x: BOX.T.x + 140 - 146 * rBar, y: BOX.T.y + 14 }, 0.6 * bump(clamp01(uT) * 1.25) * build * intensity);
+	const uN = (f - lp.tnStart - lp.tnVersatz) / lp.tnDauer;
+	const rD = DIAG_EASE(clamp01(uN / 0.5));
+	const dStart = N_PARTS.diag.from;
+	add({ x: BOX.N.x + dStart.x + DIAG.x * 175 * rD, y: BOX.N.y + dStart.y + DIAG.y * 175 * rD }, 0.6 * bump(clamp01(uN / 0.6)) * build * intensity);
+
+	// 5 accent (cue f108): sweep over the word, peak exactly at the S centre on the accent frame, soft fade
+	const E =
+		f <= accentFrame
+			? interpolate(f, [accentFrame - 9, accentFrame], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad) })
+			: interpolate(f, [accentFrame, accentFrame + fade], [1, 0], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+	const A = E * accent;
+	if (glints.length === 0 && A <= 0.004) return null;
+	const xT = BOX.T.x + BOX.T.w / 2;
+	const xN = BOX.N.x + BOX.N.w / 2;
+	const sweepX = interpolate(f, [accentFrame - 10, accentFrame, accentFrame + 10], [xT, sCentre.x, xN], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin) });
+	const PAD = 90;
+	const wmW = WM.w;
+	const wmH = WM.hLetters;
+	const bandL = sweepX - ORIGIN.x + PAD;
+	const halo = (opacity: number, blur: number, band: boolean) => (
+		<div
+			style={{
+				position: 'absolute',
+				left: -PAD,
+				top: -PAD,
+				width: wmW + 2 * PAD,
+				height: wmH + 2 * PAD,
+				opacity,
+				...(band
+					? {
+							maskImage: `linear-gradient(90deg, transparent ${bandL - 260}px, #000 ${bandL - 60}px, #000 ${bandL + 60}px, transparent ${bandL + 260}px)`,
+							WebkitMaskImage: `linear-gradient(90deg, transparent ${bandL - 260}px, #000 ${bandL - 60}px, #000 ${bandL + 60}px, transparent ${bandL + 260}px)`,
+						}
+					: {}),
+			}}
+		>
+			<div style={{ position: 'absolute', left: 0, top: 0, width: wmW + 2 * PAD, height: wmH + 2 * PAD, filter: `blur(${blur}px)` }}>
+				<div
+					style={{
+						position: 'absolute',
+						left: PAD,
+						top: PAD,
+						width: wmW,
+						height: wmH,
+						background: `rgb(${gr},${gg},${gb})`,
+						maskImage: `url(${staticFile('brand/wordmark-original/tasan-wordmark.png')})`,
+						WebkitMaskImage: `url(${staticFile('brand/wordmark-original/tasan-wordmark.png')})`,
+						maskSize: '100% 100%',
+						WebkitMaskSize: '100% 100%',
+					}}
+				/>
+			</div>
+		</div>
+	);
+
+	return (
+		<>
+			{glints.map((g, i) => (
+				<div
+					key={i}
+					style={{
+						position: 'absolute',
+						left: g.x - ORIGIN.x - g.r * (g.sx ?? 1),
+						top: g.y - ORIGIN.y - g.r,
+						width: 2 * g.r * (g.sx ?? 1),
+						height: 2 * g.r,
+						opacity: Math.min(1, g.a),
+						background: `radial-gradient(ellipse 50% 50% at 50% 50%, rgba(${L.core},1) 0%, rgba(${L.core},0.95) 7%, rgba(${gr},${gg},${gb},0.62) 18%, rgba(${gr},${gg},${gb},0.24) 40%, rgba(${gr},${gg},${gb},0.07) 68%, rgba(${gr},${gg},${gb},0) 100%)`,
+					}}
+				/>
+			))}
+			{A > 0.004 && (
+				<>
+					{/* wide bloom behind the word, centred on the S */}
+					<div
+						style={{
+							position: 'absolute',
+							left: sCentre.x - ORIGIN.x - 850,
+							top: sCentre.y - ORIGIN.y - 240,
+							width: 1700,
+							height: 480,
+							opacity: Math.min(1, 0.9 * A),
+							background: `radial-gradient(ellipse 50% 50% at 50% 50%, rgba(${gr},${gg},${gb},0.62) 0%, rgba(${gr},${gg},${gb},0.32) 25%, rgba(${gr},${gg},${gb},0.1) 55%, rgba(${gr},${gg},${gb},0.025) 80%, rgba(${gr},${gg},${gb},0) 100%)`,
+						}}
+					/>
+					{/* light born from the letters: blurred letter halo, overall + a travelling band */}
+					{halo(Math.min(1, 0.6 * A), 18, false)}
+					{halo(Math.min(1, A), 9, true)}
+					{halo(Math.min(1, 0.8 * A), 3, true)}
+					{/* the accent itself: a glint in the centre of the S, where the light started */}
+					<div
+						style={{
+							position: 'absolute',
+							left: sCentre.x - ORIGIN.x - 280,
+							top: sCentre.y - ORIGIN.y - 110,
+							width: 560,
+							height: 220,
+							opacity: Math.min(1, Math.pow(A, 1.5)),
+							background: `radial-gradient(ellipse 50% 50% at 50% 50%, rgba(${L.core},1) 0%, rgba(${L.core},0.7) 8%, rgba(${gr},${gg},${gb},0.35) 24%, rgba(${gr},${gg},${gb},0.08) 55%, rgba(${gr},${gg},${gb},0) 100%)`,
+						}}
+					/>
+				</>
+			)}
+		</>
+	);
+};
+
 // ---------------------------------------------------------------- main
-export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf }) => {
+export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf, licht, lIntensitaet, lFarbe, lAkzent, lAkzentFrame, lAuslauf }) => {
 	const f = useCurrentFrame();
 	const { width, height } = useVideoConfig();
 	const logoW = AP.logoGroesse * width;
@@ -399,6 +623,21 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 						</>
 					);
 				})()}
+						</AbsoluteFill>
+					);
+				})()}
+				{/* light choreography: own layer, same camera transform as the wordmark, screen-blended onto picture + footage */}
+				{licht && fassung === 'Motion Study' && (() => {
+					const c = kamera ? Easing.bezier(0.3, 0, 0.12, 1)(clamp01(f / kAuslauf)) : 1;
+					const rest = 1 - c;
+					const camT = rest > 0 ? `perspective(1600px) rotateX(${(1.2 * kPerspektive * rest).toFixed(4)}deg) rotateY(${(-2.5 * kPerspektive * rest).toFixed(4)}deg) scale(${1 - 0.08 * kAnnaeherung * rest})` : undefined;
+					const layer = LightLayer({ f, intensity: lIntensitaet, color: lFarbe, accent: lAkzent, accentFrame: lAkzentFrame, fade: lAuslauf, sImpuls, sDauer, dauer, versatzA2, tnStart, tnDauer, tnVersatz });
+					if (!layer) return null;
+					return (
+						<AbsoluteFill style={{ transform: camT, transformOrigin: `${width / 2}px ${height / 2}px`, mixBlendMode: 'plus-lighter' }}>
+							<div style={{ position: 'absolute', left: width / 2 - logoW / 2, top: height / 2 - logoH / 2, width: WM.w, height: WM.hLetters, transform: `scale(${s})`, transformOrigin: '0 0' }}>
+								{layer}
+							</div>
 						</AbsoluteFill>
 					);
 				})()}

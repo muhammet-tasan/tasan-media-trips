@@ -33,4 +33,9 @@ export const APPROVED_FORMATION = {
 	sDauer: 24,
 	sBewegung: 1,
 	sTiefe: 1,
+	// cinematic camera (approved 2026-12-01)
+	kamera: true,
+	kAnnaeherung: 1,
+	kPerspektive: 1,
+	kAuslauf: 115,
 } as const;
