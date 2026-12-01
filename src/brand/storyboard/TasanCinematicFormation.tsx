@@ -2,7 +2,8 @@ import React from 'react';
 import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
 import { KLING_VIDEO_FILE } from '../TasanBrandIntro';
-import { APPROVED_STYLEFRAME as AP } from '../styleframes/approved';
+import { APPROVED_STYLEFRAME as AP, APPROVED_WATERMARK } from '../styleframes/approved';
+import { TasanWatermark, watermarkRect } from './TasanWatermarkStudy';
 import { Checkerboard, PLATE, WM, falloffStops } from '../styleframes/TasanStyleframe';
 
 /**
@@ -47,9 +48,17 @@ export const formationSchema = z.object({
 	lAkzent: z.number().min(0).max(1.5).step(0.05).describe('Licht: Stärke des abschliessenden Lichtakzents'),
 	lAkzentFrame: z.number().int().min(90).max(130).step(1).describe('Licht: Frame des Akzent-Höhepunkts (Ton-Akzent 3,600 s = Frame 108)'),
 	lAuslauf: z.number().int().min(8).max(40).step(1).describe('Licht: Dauer des Auslaufens nach dem Akzent (Frames)'),
+	// cinematic retreat to the approved watermark (off = approved animation unchanged)
+	flug: z.boolean().describe('Flug zum Wasserzeichen an/aus'),
+	flugStart: z.number().int().min(115).max(140).step(1).describe('Flug: Beginn (Frame; Logo ist ab 115 exakt der Styleframe)'),
+	flugDauer: z.number().int().min(30).max(90).step(1).describe('Flug: Dauer bis zum ruhenden Wasserzeichen (Frames)'),
+	ausholen: z.number().min(0).max(1).step(0.05).describe('Flug: Stärke der Ausholbewegung'),
+	bahn: z.number().min(0).max(1.5).step(0.05).describe('Flug: Ausprägung der Bewegungsbahn (0 = gerade)'),
+	flugTiefe: z.number().min(0).max(1).step(0.05).describe('Flug: räumliche Tiefe (Tiefenbogen, Neigung, Tiefenunschärfe)'),
+	flugUnschaerfe: z.number().min(0).max(1).step(0.05).describe('Flug: geschwindigkeitsabhängige Bewegungsunschärfe'),
 });
 type Props = z.infer<typeof formationSchema>;
-export const FORMATION_FRAMES = 150;
+export const FORMATION_FRAMES = 200;
 const T0 = 33; // 1.1 s
 
 // ---------------------------------------------------------------- geometry (source px of the Kling frame)
@@ -506,10 +515,144 @@ const LightLayer: React.FC<LightProps> = (lp) => {
 	);
 };
 
+// ---------------------------------------------------------------- cinematic retreat (flight to the approved watermark)
+// Phases at the defaults (flugStart 115, flugDauer 54), φ = (f − start) / dauer:
+//   preparation 115–122 (anticipation: down-right, slightly larger, slight tilt) · retreat 123–134 (scale leads, darkening dissolves)
+//   fast flight 135–148 (curved path up and round to the left, directional blur, depth arc: dips deeper than the target)
+//   approach 149–157 (decelerates, comes forward to target size, cross-fade to the watermark look) · landing 158–168
+//   (perspective settles after the position = follow-through) · from 169 exactly <TasanWatermark {...APPROVED_WATERMARK}/>.
+// Every channel has its own window and curve: scale, position, depth arc, tilt, blur, darkening, look.
+type FlightCfg = { start: number; dur: number; aus: number; bahn: number; tiefe: number; blur: number };
+const STROKE_SRC = 20; // letter stroke thickness in source px
+const POS_EASE = Easing.bezier(0.42, 0, 0.2, 1); // gentle acceleration, peak speed spread over the fast flight, long glide in
+const SC_EASE = Easing.bezier(0.5, 0, 0.18, 1);
+const sin2 = (t: number) => Math.pow(Math.sin(Math.PI * clamp01(t)), 2);
+const posProg = (phi: number) => POS_EASE(clamp01((phi - 0.2) / 0.6));
+const VMAX = (() => {
+	let m = 0;
+	for (let i = 0; i <= 400; i++) {
+		const p = i / 400;
+		m = Math.max(m, (posProg(p + 0.0025) - posProg(p - 0.0025)) / 0.005);
+	}
+	return m;
+})();
+const posVel = (phi: number) => (posProg(phi + 0.0025) - posProg(phi - 0.0025)) / 0.005 / VMAX; // 0..1
+
+const flightGeometry = (width: number, height: number, bahn: number) => {
+	const L0 = AP.logoGroesse * width;
+	const R = watermarkRect(width, height, APPROVED_WATERMARK);
+	const C = { x: width / 2, y: height / 2 };
+	const T = { x: R.left + R.width / 2, y: R.top + R.height / 2 };
+	// curved path: first mostly upwards (away), then a sweep to the left, gliding into the target from the right
+	const P = [C, { x: C.x - 0.04 * width * bahn, y: C.y - 0.26 * height * bahn }, { x: T.x + 0.2 * width * bahn, y: T.y + 0.035 * height * bahn }, T];
+	const at = (t: number) => {
+		const m = 1 - t;
+		return { x: m * m * m * P[0].x + 3 * m * m * t * P[1].x + 3 * m * t * t * P[2].x + t * t * t * P[3].x, y: m * m * m * P[0].y + 3 * m * m * t * P[1].y + 3 * m * t * t * P[2].y + t * t * t * P[3].y };
+	};
+	// arc-length table: the timing curve controls the speed, the path only the shape
+	const N = 200;
+	const pts = Array.from({ length: N + 1 }, (_, i) => at(i / N));
+	const cum = [0];
+	for (let i = 1; i <= N; i++) cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+	const total = cum[N] || 1;
+	const pathAt = (s: number): P => {
+		const target = clamp01(s) * total;
+		let i = cum.findIndex((c) => c >= target);
+		if (i <= 0) i = 1;
+		const k = (target - cum[i - 1]) / (cum[i] - cum[i - 1] || 1);
+		return { x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * k, y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * k };
+	};
+	return { L0, R, C, T, pathAt };
+};
+
+const flightState = (f: number, cfg: FlightCfg, width: number, height: number) => {
+	const g = flightGeometry(width, height, cfg.bahn);
+	const centreAt = (ff: number) => {
+		const phi = (ff - cfg.start) / cfg.dur;
+		const A = sin2(phi / 0.24); // anticipation bump, peak ~φ 0.12
+		const p = g.pathAt(posProg(phi));
+		return { x: p.x + 0.004 * width * cfg.aus * A, y: p.y + 0.006 * height * cfg.aus * A, phi, A };
+	};
+	const c = centreAt(f);
+	const phi = c.phi;
+	const zArc = sin2((phi - 0.35) / 0.5); // deeper than the target around φ 0.6, then comes forward
+	const logS = Math.log(1 + 0.025 * cfg.aus) * c.A + Math.log(g.R.width / g.L0) * SC_EASE(clamp01((phi - 0.14) / 0.66)) + Math.log(1 - 0.16 * cfg.tiefe) * zArc;
+	const w = g.L0 * Math.exp(logS);
+	const vl = posVel(phi - 0.05); // tilt follows the speed with a lag -> settles after arrival
+	const rotY = 2.5 * cfg.aus * c.A - 8 * cfg.tiefe * vl;
+	const rotX = -1.5 * cfg.aus * c.A + 5 * cfg.tiefe * vl;
+	const a = centreAt(f - 0.5);
+	const b = centreAt(f + 0.5);
+	const k = width / 1920;
+	const speed = Math.hypot(b.x - a.x, b.y - a.y);
+	return {
+		phi,
+		cx: c.x,
+		cy: c.y,
+		w,
+		rotX,
+		rotY,
+		g,
+		angle: Math.atan2(b.y - a.y, b.x - a.x),
+		// controlled blur: ~0.08 × px/frame, capped at 0.6 × the CURRENT stroke width so the shrinking logo stays readable
+		sigma: cfg.blur * Math.min(0.08 * speed, 0.6 * STROKE_SRC * (w / WM.w)),
+		defocus: 1.2 * k * cfg.tiefe * zArc,
+		darkOp: 1 - Easing.inOut(Easing.sin)(clamp01((phi - 0.15) / 0.3)),
+		wmMix: Easing.inOut(Easing.sin)(clamp01((phi - 0.63) / 0.15)),
+	};
+};
+type FlightSt = ReturnType<typeof flightState>;
+/** transform that maps the centred approved logo onto the current flight pose (for logo and light layer);
+ *  none at the very first frame, so the hand-over from the static logo is pixel-identical (a 3D identity transform resamples) */
+const flightLogoT = (st: FlightSt) =>
+	st.phi <= 0
+		? undefined
+		: `translate(${(st.cx - st.g.C.x).toFixed(3)}px, ${(st.cy - st.g.C.y).toFixed(3)}px) perspective(1400px) rotateX(${st.rotX.toFixed(4)}deg) rotateY(${st.rotY.toFixed(4)}deg) scale(${(st.w / st.g.L0).toFixed(5)})`;
+
+const FlightLogo: React.FC<{ st: FlightSt; width: number; height: number }> = ({ st, width, height }) => {
+	const { g } = st;
+	const logoH = g.L0 * (WM.hLetters / WM.w);
+	const wmT = `translate(${(st.cx - g.T.x).toFixed(3)}px, ${(st.cy - g.T.y).toFixed(3)}px) perspective(1400px) rotateX(${st.rotX.toFixed(4)}deg) rotateY(${st.rotY.toFixed(4)}deg) scale(${(st.w / g.R.width).toFixed(5)})`;
+	const layers = (
+		<>
+			{/* the flying logo stays fully opaque underneath while the (bolder) watermark look fades in on top: no opacity dip */}
+			{st.wmMix < 1 && (
+				<AbsoluteFill style={{ transform: flightLogoT(st), transformOrigin: `${g.C.x}px ${g.C.y}px` }}>
+					<Img src={staticFile('brand/wordmark-original/tasan-wordmark.png')} style={{ position: 'absolute', left: width / 2 - g.L0 / 2, top: height / 2 - logoH / 2, width: g.L0, height: logoH }} />
+				</AbsoluteFill>
+			)}
+			{st.wmMix > 0 && (
+				<AbsoluteFill style={{ transform: wmT, transformOrigin: `${g.T.x}px ${g.T.y}px`, opacity: st.wmMix }}>
+					<TasanWatermark {...APPROVED_WATERMARK} />
+				</AbsoluteFill>
+			)}
+		</>
+	);
+	const sx = Math.hypot(st.sigma, st.defocus);
+	if (sx < 0.3) return layers;
+	// directional motion blur (+ slight defocus): rotate into the motion direction, blur along x, rotate back
+	const origin = `${st.cx}px ${st.cy}px`;
+	return (
+		<AbsoluteFill style={{ transformOrigin: origin, transform: `rotate(${st.angle}rad)` }}>
+			<svg width={0} height={0} style={{ position: 'absolute' }}>
+				<filter id="flight-mb" x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="sRGB">
+					<feGaussianBlur stdDeviation={`${sx.toFixed(3)} ${Math.max(0.001, st.defocus).toFixed(3)}`} />
+				</filter>
+			</svg>
+			<AbsoluteFill style={{ filter: 'url(#flight-mb)' }}>
+				<AbsoluteFill style={{ transformOrigin: origin, transform: `rotate(${-st.angle}rad)` }}>{layers}</AbsoluteFill>
+			</AbsoluteFill>
+		</AbsoluteFill>
+	);
+};
+
 // ---------------------------------------------------------------- main
-export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf, licht, lIntensitaet, lFarbe, lAkzent, lAkzentFrame, lAuslauf }) => {
+export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf, licht, lIntensitaet, lFarbe, lAkzent, lAkzentFrame, lAuslauf, flug, flugStart, flugDauer, ausholen, bahn, flugTiefe, flugUnschaerfe }) => {
 	const f = useCurrentFrame();
 	const { width, height } = useVideoConfig();
+	const flightOn = flug && fassung === 'Motion Study' && f >= flugStart;
+	const fst = flightOn ? flightState(f, { start: flugStart, dur: flugDauer, aus: ausholen, bahn, tiefe: flugTiefe, blur: flugUnschaerfe }, width, height) : null;
+	const flightDone = fst !== null && fst.phi >= 1;
 	const logoW = AP.logoGroesse * width;
 	const s = logoW / WM.w;
 	const logoH = WM.hLetters * s;
@@ -597,9 +740,11 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 				{/* preview background — not part of the design */}
 				{hintergrund === 'transparenz' ? <Checkerboard /> : hintergrund === 'natur-video' ? <OffthreadVideo src={staticFile('_brandtest/busy.mp4')} muted style={{ width, height, objectFit: 'cover' }} /> : <Img src={staticFile(PLATE[hintergrund])} style={{ width, height, objectFit: 'cover' }} />}
 				{/* approved darkening */}
-				<AbsoluteFill style={{ background: `radial-gradient(ellipse ${rx}px ${ry}px at ${width / 2}px ${height / 2}px, ${falloffStops(AP.intensitaet, AP.weichheit)})` }} />
+				{(!fst || fst.darkOp > 0) && <AbsoluteFill style={{ background: `radial-gradient(ellipse ${rx}px ${ry}px at ${width / 2}px ${height / 2}px, ${falloffStops(AP.intensitaet, AP.weichheit)})`, opacity: fst && fst.darkOp < 1 ? fst.darkOp : undefined }} />}
+				{/* cinematic retreat: replaces the (static, styleframe-exact) centre logo from flugStart on */}
+				{fst && (flightDone ? <TasanWatermark {...APPROVED_WATERMARK} /> : <FlightLogo st={fst} width={width} height={height} />)}
 				{/* virtual camera: continuous push-in + slight perspective settle, one curve from the first impulse to kAuslauf */}
-				{(() => {
+				{!fst && (() => {
 					const c = kamera ? Easing.bezier(0.3, 0, 0.12, 1)(clamp01(f / kAuslauf)) : 1;
 					const rest = 1 - c;
 					const camT = rest > 0 ? `perspective(1600px) rotateX(${(1.2 * kPerspektive * rest).toFixed(4)}deg) rotateY(${(-2.5 * kPerspektive * rest).toFixed(4)}deg) scale(${1 - 0.08 * kAnnaeherung * rest})` : undefined;
@@ -633,8 +778,11 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 					const camT = rest > 0 ? `perspective(1600px) rotateX(${(1.2 * kPerspektive * rest).toFixed(4)}deg) rotateY(${(-2.5 * kPerspektive * rest).toFixed(4)}deg) scale(${1 - 0.08 * kAnnaeherung * rest})` : undefined;
 					const layer = LightLayer({ f, intensity: lIntensitaet, color: lFarbe, accent: lAkzent, accentFrame: lAkzentFrame, fade: lAuslauf, sImpuls, sDauer, dauer, versatzA2, tnStart, tnDauer, tnVersatz });
 					if (!layer) return null;
+					// the light travels with the logo once the flight has begun
+					const flightT = fst && !flightDone ? flightLogoT(fst) : undefined;
+					const lightT = flightT ? `${flightT}${camT ? ` ${camT}` : ''}` : camT;
 					return (
-						<AbsoluteFill style={{ transform: camT, transformOrigin: `${width / 2}px ${height / 2}px`, mixBlendMode: 'plus-lighter' }}>
+						<AbsoluteFill style={{ transform: lightT, transformOrigin: `${width / 2}px ${height / 2}px`, mixBlendMode: 'plus-lighter' }}>
 							<div style={{ position: 'absolute', left: width / 2 - logoW / 2, top: height / 2 - logoH / 2, width: WM.w, height: WM.hLetters, transform: `scale(${s})`, transformOrigin: '0 0' }}>
 								{layer}
 							</div>

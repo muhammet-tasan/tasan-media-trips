@@ -46,3 +46,14 @@ export const APPROVED_FORMATION = {
 	lAkzentFrame: 108,
 	lAuslauf: 24,
 } as const;
+
+/** Watermark target state (TasanWatermarkStudy / TasanWatermark) — APPROVED by the user 2026-12-01. Preview background not part of it. */
+export const APPROVED_WATERMARK = {
+	variante: 'A · Signature',
+	breite: 0.08,
+	deckkraft: 1,
+	randX: 0.02,
+	randY: 0.03,
+	strichstaerke: 0.35,
+	schatten: 0.5,
+} as const;

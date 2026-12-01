@@ -117,7 +117,7 @@ export const Root: React.FC = () => {
 				{/* motion study step 1: S → ASA only (isolated checkpoint) - not approved */}
 				<Composition id="TasanCinematicFormation" component={TasanCinematicFormation} schema={formationSchema} durationInFrames={FORMATION_FRAMES} fps={30} width={1920} height={1080} defaultProps={{"fassung":"Motion Study" as const,"hintergrund":"natur" as const,"dauer":32,"versatzA2":5,"unschaerfe":1,"tiefe":1,"originalTon":true,"tnStart":75,"tnDauer":24,"tnVersatz":4,"tnTiefe":1,"sImpuls":8,"sDauer":24,"sBewegung":1,"sTiefe":1,"kamera":true,"kAnnaeherung":1,"kPerspektive":1,"kAuslauf":115,"licht":true,"lIntensitaet":1.5,"lFarbe":"neutral" as const,"lAkzent":1.5,"lAkzentFrame":108,"lAuslauf":24}} />
 				{/* watermark target state for the flight (static study) - not approved */}
-				<Composition id="TasanWatermarkStudy" component={TasanWatermarkStudy} schema={watermarkSchema} durationInFrames={WATERMARK_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ variante: 'A · Signature', breite: 0.0775, deckkraft: 0.85, randX: 0.025, randY: 0.025, strichstaerke: 0.5, schatten: 0.6, hintergrund: 'natur-video' }} />
+				<Composition id="TasanWatermarkStudy" component={TasanWatermarkStudy} schema={watermarkSchema} durationInFrames={WATERMARK_FRAMES} fps={30} width={1920} height={1080} defaultProps={{"variante":"A · Signature" as const,"breite":0.08,"deckkraft":1,"randX":0.02,"randY":0.03,"strichstaerke":0.35,"schatten":0.5,"hintergrund":"dunkel" as const}} />
 			</Folder>
 		</>
 	);
