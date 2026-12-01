@@ -62,9 +62,13 @@ export const formationSchema = z.object({
 	ankUeberschwingen: z.number().min(0).max(0.6).step(0.05).describe('Ankunft: Überschwingen beim Öffnen (Anteil des Sammelns)'),
 	ankDauer: z.number().int().min(8).max(30).step(1).describe('Ankunft: Dauer pro Buchstabengruppe (Frames)'),
 	ankVersatz: z.number().int().min(0).max(8).step(1).describe('Ankunft: Versatz T/N gegenüber den A (Frames)'),
+	// sound additions for arrival + finish, derived from the original (scripts/brand/make-arrival-sound.py); original untouched
+	tonErgaenzung: z.boolean().describe('Ton: Ergänzungen für Ankunft + Abschluss an/aus (aus = nur Originalton)'),
+	tonLandung: z.number().min(0).max(1).step(0.05).describe('Ton: Lautstärke des Landeklangs (Echo des Original-Akzents, Einsatz auf der Ankunft f148,6)'),
+	tonAbschluss: z.number().min(0).max(1).step(0.05).describe('Ton: Lautstärke des Abschlussklangs (tonaler Ausklang des Originals, f165,6 → still f191)'),
 });
 type Props = z.infer<typeof formationSchema>;
-export const FORMATION_FRAMES = 200;
+export const FORMATION_FRAMES = 225; // signature finish still from f191 + ~1 s hold
 const T0 = 33; // 1.1 s
 
 // ---------------------------------------------------------------- geometry (source px of the Kling frame)
@@ -683,7 +687,7 @@ const arrivalDx = (f: number, A0: number, a: ArrivalCfg): number[] | undefined =
 };
 
 // ---------------------------------------------------------------- main
-export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf, licht, lIntensitaet, lFarbe, lAkzent, lAkzentFrame, lAuslauf, flug, flugStart, flugDauer, ausholen, bahn, flugTiefe, flugUnschaerfe, ankunft, ankSammeln, ankUeberschwingen, ankDauer, ankVersatz }) => {
+export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf, licht, lIntensitaet, lFarbe, lAkzent, lAkzentFrame, lAuslauf, flug, flugStart, flugDauer, ausholen, bahn, flugTiefe, flugUnschaerfe, ankunft, ankSammeln, ankUeberschwingen, ankDauer, ankVersatz, tonErgaenzung, tonLandung, tonAbschluss }) => {
 	const f = useCurrentFrame();
 	const { width, height } = useVideoConfig();
 	const flightOn = flug && fassung === 'Motion Study' && f >= flugStart;
@@ -846,6 +850,13 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 					);
 				})()}
 				{originalTon && <Audio src={staticFile(KLING_VIDEO_FILE)} />}
+				{/* stems are full composition length with sample-accurate placement (cue frames: see make-arrival-sound.py) */}
+				{originalTon && tonErgaenzung && flug && ankunft && fassung === 'Motion Study' && (
+					<>
+						<Audio src={staticFile('brand/audio/logo/tasan-arrival-landing.wav')} volume={tonLandung} />
+						<Audio src={staticFile('brand/audio/logo/tasan-arrival-finish.wav')} volume={tonAbschluss} />
+					</>
+				)}
 			</AbsoluteFill>
 		</>
 	);

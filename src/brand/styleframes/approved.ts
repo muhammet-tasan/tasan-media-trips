@@ -53,6 +53,12 @@ export const APPROVED_FORMATION = {
 	bahn: 0,
 	flugTiefe: 0.7,
 	flugUnschaerfe: 0.5,
+	// arrival + signature finish (approved 2026-12-01)
+	ankunft: true,
+	ankSammeln: 0.05,
+	ankUeberschwingen: 0.6,
+	ankDauer: 30,
+	ankVersatz: 8,
 } as const;
 
 /** Watermark target state (TasanWatermarkStudy / TasanWatermark) — APPROVED by the user 2026-12-01. Preview background not part of it. */
