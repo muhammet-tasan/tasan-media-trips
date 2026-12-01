@@ -66,6 +66,8 @@ export const formationSchema = z.object({
 	tonErgaenzung: z.boolean().describe('Ton: Ergänzungen für Ankunft + Abschluss an/aus (aus = nur Originalton)'),
 	tonLandung: z.number().min(0).max(1).step(0.05).describe('Ton: Lautstärke des Landeklangs (Echo des Original-Akzents, Einsatz auf der Ankunft f148,6)'),
 	landeklang: z.enum(['A · Soft Cinematic Impact', 'B · Warm Tonal Accent', 'C · Soft Air & Settle', 'Referenz (Echo)']).describe('Ton: Variante des Landeklangs (scripts/brand/make-landing-variants.py)'),
+	uebergabeStart: z.number().int().min(120).max(150).step(1).describe('Ton: Beginn des Ausblendens des Originaltons (Frame; Ankunft 148,6)'),
+	uebergabeDauer: z.number().int().min(4).max(30).step(1).describe('Ton: Dauer der Übergabe Original → Landeklang (Frames)'),
 	tonAbschluss: z.number().min(0).max(1).step(0.05).describe('Ton: Lautstärke des Abschlussklangs (tonaler Ausklang des Originals, f165,6 → still f191)'),
 });
 type Props = z.infer<typeof formationSchema>;
@@ -695,7 +697,7 @@ const LANDING_SOUND: Record<Props['landeklang'], string> = {
 };
 
 // ---------------------------------------------------------------- main
-export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf, licht, lIntensitaet, lFarbe, lAkzent, lAkzentFrame, lAuslauf, flug, flugStart, flugDauer, ausholen, bahn, flugTiefe, flugUnschaerfe, ankunft, ankSammeln, ankUeberschwingen, ankDauer, ankVersatz, tonErgaenzung, tonLandung, landeklang, tonAbschluss }) => {
+export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf, licht, lIntensitaet, lFarbe, lAkzent, lAkzentFrame, lAuslauf, flug, flugStart, flugDauer, ausholen, bahn, flugTiefe, flugUnschaerfe, ankunft, ankSammeln, ankUeberschwingen, ankDauer, ankVersatz, tonErgaenzung, tonLandung, landeklang, uebergabeStart, uebergabeDauer, tonAbschluss }) => {
 	const f = useCurrentFrame();
 	const { width, height } = useVideoConfig();
 	const flightOn = flug && fassung === 'Motion Study' && f >= flugStart;
@@ -857,12 +859,23 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 						</AbsoluteFill>
 					);
 				})()}
-				{originalTon && <Audio src={staticFile(KLING_VIDEO_FILE)} />}
+				{/* with additions: the original fades out during the approach (hand-over to the landing sound) and never returns */}
+				{originalTon && (
+					<Audio
+						src={staticFile(KLING_VIDEO_FILE)}
+						volume={(af) =>
+							tonErgaenzung && flug && ankunft && fassung === 'Motion Study'
+								? interpolate(af, [uebergabeStart, uebergabeStart + uebergabeDauer], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin) })
+								: 1
+						}
+					/>
+				)}
 				{/* stems are full composition length with sample-accurate placement (cue frames: see make-arrival-sound.py) */}
 				{originalTon && tonErgaenzung && flug && ankunft && fassung === 'Motion Study' && (
 					<>
 						<Audio src={staticFile(LANDING_SOUND[landeklang])} volume={tonLandung} />
-						<Audio src={staticFile('brand/audio/logo/tasan-arrival-finish.wav')} volume={tonAbschluss} />
+						{/* derived from the original's tail -> made the original seem to return; off by default */}
+						{tonAbschluss > 0 && <Audio src={staticFile('brand/audio/logo/tasan-arrival-finish.wav')} volume={tonAbschluss} />}
 					</>
 				)}
 			</AbsoluteFill>
