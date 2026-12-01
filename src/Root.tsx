@@ -114,7 +114,7 @@ export const Root: React.FC = () => {
 			<Folder name="TASAN-Storyboard">
 				<Composition id="TasanStoryboard" component={TasanStoryboard} schema={storyboardSchema} durationInFrames={STORYBOARD_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ fassung: 'B · Route', hintergrund: 'natur', notizen: true, originalTon: false }} />
 				{/* motion study step 1: S → ASA only (isolated checkpoint) - not approved */}
-				<Composition id="TasanCinematicFormation" component={TasanCinematicFormation} schema={formationSchema} durationInFrames={FORMATION_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ fassung: 'Motion Study', hintergrund: 'natur', dauer: 24, versatzA2: 3, unschaerfe: 0.5, tiefe: 0.6, originalTon: false }} />
+				<Composition id="TasanCinematicFormation" component={TasanCinematicFormation} schema={formationSchema} durationInFrames={FORMATION_FRAMES} fps={30} width={1920} height={1080} defaultProps={{"fassung":"Motion Study" as const,"hintergrund":"natur" as const,"dauer":24,"versatzA2":5,"unschaerfe":1,"tiefe":1,"originalTon":true,"tnStart":64,"tnDauer":20,"tnVersatz":3,"tnTiefe":1}} />
 			</Folder>
 		</>
 	);

@@ -71,20 +71,22 @@ export const TasanStyleframe: React.FC<StyleframeProps> = ({ variante, hintergru
 	const ry = ausdehnung * logoW * 0.3;
 
 	return (
-		<AbsoluteFill style={{ backgroundColor: '#000' }}>
-			{/* preview background — not part of the design */}
-			{hintergrund === 'transparenz' ? <Checkerboard /> : <Img src={staticFile(PLATE[hintergrund])} style={{ width, height, objectFit: 'cover' }} />}
-
-			{/* design layer */}
-			{showDark && <AbsoluteFill style={{ background: `radial-gradient(ellipse ${rx}px ${ry}px at ${cx}px ${cy}px, ${falloffStops(intensitaet, weichheit)})` }} />}
-			<Img
-				src={staticFile(`brand/wordmark-original/${unterlinie ? 'tasan-wordmark-line' : 'tasan-wordmark'}.png`)}
-				style={{ position: 'absolute', left: cx - logoW / 2, top: cy - logoH / 2, width: logoW, height: logoH }}
-			/>
-			<div style={{ position: 'absolute', left: 24 * k, bottom: 18 * k, fontFamily: 'sans-serif', fontSize: 22 * k, color: 'rgba(255,255,255,0.85)', textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
-				Styleframe {variante} · {hintergrund}
-			</div>
-		</AbsoluteFill>
+		<>
+			<AbsoluteFill style={{ backgroundColor: '#000' }}>
+				{/* preview background — not part of the design */}
+				{hintergrund === 'transparenz' ? <Checkerboard /> : <Img src={staticFile(PLATE[hintergrund])} style={{ width, height, objectFit: 'cover' }} />}
+			
+				{/* design layer */}
+				{showDark && <AbsoluteFill style={{ background: `radial-gradient(ellipse ${rx}px ${ry}px at ${cx}px ${cy}px, ${falloffStops(intensitaet, weichheit)})` }} />}
+				<Img
+					src={staticFile(`brand/wordmark-original/${unterlinie ? 'tasan-wordmark-line' : 'tasan-wordmark'}.png`)}
+					style={{ position: 'absolute', left: cx - logoW / 2, top: cy - logoH / 2, width: logoW, height: logoH }}
+				/>
+				<div style={{ position: 'absolute', left: 24 * k, bottom: 18 * k, fontFamily: 'sans-serif', fontSize: 22 * k, color: 'rgba(255,255,255,0.85)', textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
+					Styleframe {variante} · {hintergrund}
+				</div>
+			</AbsoluteFill>
+		</>
 	);
 };
 

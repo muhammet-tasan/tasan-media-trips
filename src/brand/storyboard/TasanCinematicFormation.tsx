@@ -25,9 +25,14 @@ export const formationSchema = z.object({
 	unschaerfe: z.number().min(0).max(1).step(0.05).describe('Unschärfe: Bewegungsunschärfe der Balken + weiche Maskenkante'),
 	tiefe: z.number().min(0).max(1).step(0.05).describe('Optische Tiefe: Landung der A-Punkte + kleine Gegenbewegung des S'),
 	originalTon: z.boolean().describe('Ton des Original-Intros als Timing-Referenz'),
+	// phase ASA → TASAN (independent of the approved S → ASA values above)
+	tnStart: z.number().int().min(50).max(90).step(1).describe('T/N: Start (Frame; Original-T/N ab ca. 66 = 2,2 s)'),
+	tnDauer: z.number().int().min(10).max(40).step(1).describe('T/N: Dauer pro Buchstabe (Frames)'),
+	tnVersatz: z.number().int().min(-8).max(8).step(1).describe('T/N: Zeitversatz des N gegenüber dem T (Frames)'),
+	tnTiefe: z.number().min(0).max(1).step(0.05).describe('T/N: optische Tiefe (Fokuszug aus Unschärfe + Grösse) und weiche Maskenkante'),
 });
 type Props = z.infer<typeof formationSchema>;
-export const FORMATION_FRAMES = 90;
+export const FORMATION_FRAMES = 120;
 const T0 = 33; // 1.1 s
 
 // ---------------------------------------------------------------- geometry (source px of the Kling frame)
@@ -37,6 +42,8 @@ const BOX = {
 	A1: { x: 654, y: 363, w: 159, h: 131 },
 	A2: { x: 1102, y: 363, w: 159, h: 131 },
 	dot: { x: 724, y: 445, w: 20, h: 21 },
+	T: { x: 445, y: 362, w: 138, h: 131 },
+	N: { x: 1336, y: 363, w: 134, h: 130 },
 };
 const DOT2 = { ...BOX.dot, x: BOX.dot.x + (BOX.A2.x - BOX.A1.x) };
 // inside an A png: apex, foot centres (measured from the alpha rows)
@@ -159,8 +166,60 @@ const DotLanding: React.FC<{ box: typeof BOX.dot; k: number; tiefe: number }> = 
 	);
 };
 
+// ---------------------------------------------------------------- phase ASA → TASAN
+// A part = region of the letter (png px) revealed by a plane moving from `from` along `dir` (unit) over `len` px.
+type Part = { region: P[]; from: P; dir: P; len: number };
+const rect = (x0: number, y0: number, x1: number, y1: number): P[] => [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }];
+const DIAG = unit({ x: 23.5, y: 8 }, { x: 109.5, y: 122 });
+const T_PARTS = {
+	bar: { region: rect(-6, -6, 144, 24.5), from: { x: 140, y: 14 }, dir: { x: -1, y: 0 }, len: 146 }, // cap-line bar runs outward (leftwards)
+	stem: { region: rect(48, 24.5, 90, 137), from: { x: 68, y: 18 }, dir: { x: 0, y: 1 }, len: 116 }, // drops like a plumb line
+};
+const N_PARTS = {
+	// band along the diagonal stroke only (centre x ≈ 52 + 1.03·(y − 50), ±21 px): a full-height rectangle would let the
+	// soft mask edge leak thin vertical slivers of the not-yet-revealed stems
+	diag: { region: [{ x: -26.7, y: -6 }, { x: 15.3, y: -6 }, { x: 161.6, y: 136 }, { x: 119.6, y: 136 }], from: { x: 23.5 - DIAG.x * 18, y: 8 - DIAG.y * 18 }, dir: DIAG, len: 175 },
+	left: { region: rect(-6, -6, 23.5, 136), from: { x: 13.5, y: -4 }, dir: { x: 0, y: 1 }, len: 138 }, // grows down from the diagonal's start
+	right: { region: rect(109.5, -6, 140, 136), from: { x: 120, y: 134 }, dir: { x: 0, y: -1 }, len: 138 }, // grows up from the diagonal's end
+};
+const reveal = (pt: Part, r: number) => (r <= 0 ? [] : clip(pt.region, pt.from, pt.dir, Math.min(1, r) * pt.len));
+const BAR_EASE = Easing.bezier(0.55, 0, 0.3, 1);
+const DIAG_EASE = Easing.bezier(0.7, 0, 0.25, 1); // shoots through, brakes late
+const STEM_EASE = Easing.bezier(0.2, 0, 0.1, 1); // fast start, long settle
+
+/** a letter revealed part by part, coming out of depth (focus pull); plain image once complete */
+const MaskedLetter: React.FC<{ id: 'T' | 'N'; parts: { pt: Part; r: number }[]; focus: number; depth: number }> = ({ id, parts, focus, depth }) => {
+	const b = BOX[id];
+	const pos = { position: 'absolute' as const, left: b.x - ORIGIN.x, top: b.y - ORIGIN.y, width: b.w, height: b.h };
+	if (parts.every((p) => p.r >= 1) && focus >= 1) return <Img src={img(id)} style={pos} />;
+	if (parts.every((p) => p.r <= 0)) return null;
+	const mid = `m-${id}`;
+	const e = 1 - focus;
+	return (
+		<svg
+			style={{ ...pos, overflow: 'visible', transform: `scale(${1 + 0.07 * depth * e})`, transformOrigin: '50% 60%', filter: e > 0.001 ? `blur(${4 * depth * e}px)` : undefined }}
+			viewBox={`0 0 ${b.w} ${b.h}`}
+		>
+			<defs>
+				<filter id={`${mid}-f`} x="-20%" y="-20%" width="140%" height="140%">
+					<feGaussianBlur stdDeviation={Math.max(0.001, 3 * depth)} />
+				</filter>
+				<mask id={mid} maskUnits="userSpaceOnUse" x={-20} y={-20} width={b.w + 40} height={b.h + 40}>
+					<g filter={parts.every((p) => p.r >= 1) ? undefined : `url(#${mid}-f)`}>
+						{parts.map((p, i) => {
+							const poly = reveal(p.pt, p.r);
+							return poly.length > 2 ? <polygon key={i} points={pts(poly)} fill="#fff" /> : null;
+						})}
+					</g>
+				</mask>
+			</defs>
+			<image href={img(id)} width={b.w} height={b.h} mask={`url(#${mid})`} />
+		</svg>
+	);
+};
+
 // ---------------------------------------------------------------- main
-export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon }) => {
+export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe }) => {
 	const f = useCurrentFrame();
 	const { width, height } = useVideoConfig();
 	const logoW = AP.logoGroesse * width;
@@ -182,6 +241,12 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 					return <Img key={id} src={img(id)} style={{ ...at(BOX[id]), opacity: k, transform: `translateX(${(sx - cx) * (1 - k)}px)` }} />;
 				})}
 				<Img src={img('S')} style={at(BOX.S)} />
+				{(['T', 'N'] as const).map((id) => {
+					const kk = Easing.out(Easing.cubic)(clamp01((f - tnStart - (id === 'N' ? tnVersatz : 0)) / tnDauer));
+					const from = id === 'T' ? BOX.A1 : BOX.A2;
+					const dx = from.x + from.w / 2 - (BOX[id].x + BOX[id].w / 2);
+					return kk > 0 ? <Img key={id} src={img(id)} style={{ ...at(BOX[id]), opacity: kk, transform: `translateX(${dx * (1 - kk)}px)` }} /> : null;
+				})}
 			</>
 		);
 	} else {
@@ -190,6 +255,8 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 		const total2 = LEN2 + TENT + LEG;
 		const p1 = PEN(clamp01((f - T0) / dauer)) * total1;
 		const p2 = PEN(clamp01((f - T0 - versatzA2) / dauer)) * total2;
+		const uT = (f - tnStart) / tnDauer;
+		const uN = (f - tnStart - tnVersatz) / tnDauer;
 		const tail1 = Math.max(0, p1 - 0.55 * LEN1);
 		const tail2 = Math.max(0, p2 - 0.55 * LEN2);
 		// bar speed (px/frame, source) for the directional blur
@@ -208,20 +275,47 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 				<MaskedA id="A2" legL={clamp01((p2 - LEN2) / LEG)} legR={clamp01((p2 - LEN2 - TENT) / LEG)} fromTopL fromTopR feather={unschaerfe * 3} dotDone={dotLand2 >= 1} />
 				<DotLanding box={BOX.dot} k={dotLand1} tiefe={tiefe} />
 				<DotLanding box={DOT2} k={dotLand2} tiefe={tiefe} />
+				{/* ASA → TASAN: T bar runs outward along the cap line, stem drops; N diagonal shoots through, stems grow in opposite directions */}
+				<MaskedLetter
+					id="T"
+					parts={[
+						{ pt: T_PARTS.bar, r: (BAR_EASE(clamp01(uT)) * 182) / 140 },
+						{ pt: T_PARTS.stem, r: clamp01((BAR_EASE(clamp01(uT)) * 182 - 72) / 110) },
+					]}
+					focus={Easing.out(Easing.cubic)(clamp01((f - tnStart) / (tnDauer + 4)))}
+					depth={tnTiefe}
+				/>
+				<MaskedLetter
+					id="N"
+					parts={[
+						{ pt: N_PARTS.diag, r: DIAG_EASE(clamp01(uN / 0.5)) },
+						{ pt: N_PARTS.left, r: STEM_EASE(clamp01((uN - 0.32) / 0.68)) },
+						{ pt: N_PARTS.right, r: STEM_EASE(clamp01((uN - 0.32) / 0.68)) },
+					]}
+					focus={Easing.out(Easing.cubic)(clamp01((f - tnStart - tnVersatz) / (tnDauer + 4)))}
+					depth={tnTiefe}
+				/>
 			</>
 		);
 	}
 
 	return (
-		<AbsoluteFill style={{ backgroundColor: '#000' }}>
-			{/* preview background — not part of the design */}
-			{hintergrund === 'transparenz' ? <Checkerboard /> : <Img src={staticFile(PLATE[hintergrund])} style={{ width, height, objectFit: 'cover' }} />}
-			{/* approved darkening */}
-			<AbsoluteFill style={{ background: `radial-gradient(ellipse ${rx}px ${ry}px at ${width / 2}px ${height / 2}px, ${falloffStops(AP.intensitaet, AP.weichheit)})` }} />
-			<div style={{ position: 'absolute', left: width / 2 - logoW / 2, top: height / 2 - logoH / 2, width: WM.w, height: WM.hLetters, transform: `scale(${s})`, transformOrigin: '0 0' }}>
-				{content}
-			</div>
-			{originalTon && <Audio src={staticFile(KLING_VIDEO_FILE)} />}
-		</AbsoluteFill>
+		<>
+			<AbsoluteFill style={{ backgroundColor: '#000' }}>
+				{/* preview background — not part of the design */}
+				{hintergrund === 'transparenz' ? <Checkerboard /> : <Img src={staticFile(PLATE[hintergrund])} style={{ width, height, objectFit: 'cover' }} />}
+				{/* approved darkening */}
+				<AbsoluteFill style={{ background: `radial-gradient(ellipse ${rx}px ${ry}px at ${width / 2}px ${height / 2}px, ${falloffStops(AP.intensitaet, AP.weichheit)})` }} />
+				{fassung === 'Motion Study' && f >= tnStart + Math.max(0, tnVersatz) + tnDauer + 4 && f >= T0 + Math.max(0, versatzA2) + dauer + 8 ? (
+					// complete: rendered exactly like the approved styleframe (same file, same sizing) -> pixel-identical end state
+					<Img src={staticFile('brand/wordmark-original/tasan-wordmark.png')} style={{ position: 'absolute', left: width / 2 - logoW / 2, top: height / 2 - logoH / 2, width: logoW, height: logoH }} />
+				) : (
+					<div style={{ position: 'absolute', left: width / 2 - logoW / 2, top: height / 2 - logoH / 2, width: WM.w, height: WM.hLetters, transform: `scale(${s})`, transformOrigin: '0 0' }}>
+						{content}
+					</div>
+				)}
+				{originalTon && <Audio src={staticFile(KLING_VIDEO_FILE)} />}
+			</AbsoluteFill>
+		</>
 	);
 };

@@ -12,3 +12,11 @@ export const APPROVED_STYLEFRAME = {
 	ausdehnung: 1.65,
 	weichheit: 0.88,
 } as const;
+
+/** Motion study TasanCinematicFormation, phase S → ASA — APPROVED by the user 2026-12-01 (baseline for later phases). */
+export const APPROVED_FORMATION_S_ASA = {
+	dauer: 24,
+	versatzA2: 5,
+	unschaerfe: 1,
+	tiefe: 1,
+} as const;
