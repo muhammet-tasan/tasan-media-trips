@@ -35,8 +35,24 @@ export const watermarkRect = (width: number, height: number, p: Pick<WatermarkPr
 const WORDMARK = 'brand/wordmark-original/tasan-wordmark.png';
 const STROKE = 20; // stroke thickness of the original letters in source px
 
-/** the watermark artwork (no preview background) — reusable by the flight */
-export const TasanWatermark: React.FC<Omit<WatermarkProps, 'hintergrund'>> = (p) => {
+// single letters of the original wordmark (source px of the Kling frame; wordmark file starts at 445/362)
+const LETTERS: { id: string; x: number; y: number; w: number; h: number }[] = [
+	{ id: 'T', x: 445, y: 362, w: 138, h: 131 },
+	{ id: 'A1', x: 654, y: 363, w: 159, h: 131 },
+	{ id: 'S', x: 891, y: 362, w: 137, h: 132 },
+	{ id: 'A2', x: 1102, y: 363, w: 159, h: 131 },
+	{ id: 'N', x: 1336, y: 363, w: 134, h: 130 },
+];
+/** horizontal centres of the letters relative to the S centre (source px) — for animations of single letters */
+export const WM_LETTER_CX = LETTERS.map((l) => l.x + l.w / 2 - (891 + 137 / 2));
+
+/**
+ * the watermark artwork (no preview background) — reusable by the flight.
+ * Optional `letterDx` (source px per letter T, A1, S, A2, N) moves single letters (arrival animation); without it the
+ * artwork is rendered exactly as approved. `uid` keeps SVG ids unique when two instances overlap (cross-fades).
+ */
+export const TasanWatermark: React.FC<Omit<WatermarkProps, 'hintergrund'> & { letterDx?: number[]; uid?: string }> = (p) => {
+	const u = p.uid ?? '';
 	const { width, height } = useVideoConfig();
 	const r = watermarkRect(width, height, p);
 	if (p.variante === 'Baseline') {
@@ -47,7 +63,8 @@ export const TasanWatermark: React.FC<Omit<WatermarkProps, 'hintergrund'>> = (p)
 	const dilate = 0.2 * STROKE * p.strichstaerke; // per side: +40 % stroke at 1
 	const shBlur = (1.4 * k) / sc; // soft separation shadow, ~1.4 px at 1080p
 	const shDy = (0.9 * k) / sc;
-	const P = Math.ceil(4 * shBlur + dilate + 4);
+	const extra = p.letterDx ? Math.ceil(Math.max(0, ...p.letterDx.map(Math.abs))) : 0;
+	const P = Math.ceil(4 * shBlur + dilate + 4) + extra;
 	const frosted = p.variante === 'B · Frosted';
 	return (
 		<svg
@@ -55,27 +72,33 @@ export const TasanWatermark: React.FC<Omit<WatermarkProps, 'hintergrund'>> = (p)
 			viewBox={`${-P} ${-P} ${WM.w + 2 * P} ${WM.hLetters + 2 * P}`}
 		>
 			<defs>
-				<filter id="wm-bold" x="-5%" y="-20%" width="110%" height="140%">
+				<filter id={`wm-bold${u}`} x="-5%" y="-20%" width="110%" height="140%">
 					<feMorphology operator="dilate" radius={Math.max(0.001, dilate)} />
 				</filter>
-				<mask id="wm-shape" maskUnits="userSpaceOnUse" x={-P} y={-P} width={WM.w + 2 * P} height={WM.hLetters + 2 * P}>
-					<image href={staticFile(WORDMARK)} width={WM.w} height={WM.hLetters} filter={dilate > 0.01 ? 'url(#wm-bold)' : undefined} />
+				<mask id={`wm-shape${u}`} maskUnits="userSpaceOnUse" x={-P} y={-P} width={WM.w + 2 * P} height={WM.hLetters + 2 * P}>
+					{p.letterDx ? (
+						LETTERS.map((l, i) => (
+							<image key={l.id} href={staticFile(`brand/wordmark-original/letters/${l.id}.png`)} x={l.x - 445 + p.letterDx![i]} y={l.y - 362} width={l.w} height={l.h} filter={dilate > 0.01 ? `url(#wm-bold${u})` : undefined} />
+						))
+					) : (
+						<image href={staticFile(WORDMARK)} width={WM.w} height={WM.hLetters} filter={dilate > 0.01 ? `url(#wm-bold${u})` : undefined} />
+					)}
 				</mask>
-				<filter id="wm-shadow" x="-10%" y="-60%" width="120%" height="220%">
+				<filter id={`wm-shadow${u}`} x="-10%" y="-60%" width="120%" height="220%">
 					<feGaussianBlur stdDeviation={shBlur} />
 				</filter>
-				<linearGradient id="wm-frost" x1="0" y1="0" x2="0" y2="1">
+				<linearGradient id={`wm-frost${u}`} x1="0" y1="0" x2="0" y2="1">
 					<stop offset="0" stopColor="#ffffff" />
 					<stop offset="0.5" stopColor="#eef1f4" />
 					<stop offset="1" stopColor="#c9d1d9" />
 				</linearGradient>
 			</defs>
 			{p.schatten > 0 && (
-				<g filter="url(#wm-shadow)" opacity={0.75 * p.schatten} transform={`translate(0 ${shDy})`}>
-					<rect x={-P} y={-P} width={WM.w + 2 * P} height={WM.hLetters + 2 * P} fill="#05080a" mask="url(#wm-shape)" />
+				<g filter={`url(#wm-shadow${u})`} opacity={0.75 * p.schatten} transform={`translate(0 ${shDy})`}>
+					<rect x={-P} y={-P} width={WM.w + 2 * P} height={WM.hLetters + 2 * P} fill="#05080a" mask={`url(#wm-shape${u})`} />
 				</g>
 			)}
-			<rect x={-P} y={-P} width={WM.w + 2 * P} height={WM.hLetters + 2 * P} fill={frosted ? 'url(#wm-frost)' : '#fbfcfd'} mask="url(#wm-shape)" />
+			<rect x={-P} y={-P} width={WM.w + 2 * P} height={WM.hLetters + 2 * P} fill={frosted ? `url(#wm-frost${u})` : '#fbfcfd'} mask={`url(#wm-shape${u})`} />
 		</svg>
 	);
 };

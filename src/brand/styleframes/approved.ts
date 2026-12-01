@@ -45,6 +45,14 @@ export const APPROVED_FORMATION = {
 	lAkzent: 1.5,
 	lAkzentFrame: 108,
 	lAuslauf: 24,
+	// cinematic retreat / flight (approved 2026-12-01)
+	flug: true,
+	flugStart: 115,
+	flugDauer: 42,
+	ausholen: 1,
+	bahn: 0,
+	flugTiefe: 0.7,
+	flugUnschaerfe: 0.5,
 } as const;
 
 /** Watermark target state (TasanWatermarkStudy / TasanWatermark) — APPROVED by the user 2026-12-01. Preview background not part of it. */

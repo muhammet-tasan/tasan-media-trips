@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, interpolate, staticFi
 import { z } from 'zod';
 import { KLING_VIDEO_FILE } from '../TasanBrandIntro';
 import { APPROVED_STYLEFRAME as AP, APPROVED_WATERMARK } from '../styleframes/approved';
-import { TasanWatermark, watermarkRect } from './TasanWatermarkStudy';
+import { TasanWatermark, WM_LETTER_CX, watermarkRect } from './TasanWatermarkStudy';
 import { Checkerboard, PLATE, WM, falloffStops } from '../styleframes/TasanStyleframe';
 
 /**
@@ -56,6 +56,12 @@ export const formationSchema = z.object({
 	bahn: z.number().min(0).max(1.5).step(0.05).describe('Flug: Ausprägung der Bewegungsbahn (0 = gerade)'),
 	flugTiefe: z.number().min(0).max(1).step(0.05).describe('Flug: räumliche Tiefe (Tiefenbogen, Neigung, Tiefenunschärfe)'),
 	flugUnschaerfe: z.number().min(0).max(1).step(0.05).describe('Flug: geschwindigkeitsabhängige Bewegungsunschärfe'),
+	// arrival + signature finish: the word gathers towards the S, then opens from the inside out (A first, then T/N)
+	ankunft: z.boolean().describe('Ankunft + Signature Finish an/aus (aus = freigegebener Flug)'),
+	ankSammeln: z.number().min(0).max(0.25).step(0.01).describe('Ankunft: wie weit sich das Wort zum S hin sammelt (Anteil des Buchstabenabstands)'),
+	ankUeberschwingen: z.number().min(0).max(0.6).step(0.05).describe('Ankunft: Überschwingen beim Öffnen (Anteil des Sammelns)'),
+	ankDauer: z.number().int().min(8).max(30).step(1).describe('Ankunft: Dauer pro Buchstabengruppe (Frames)'),
+	ankVersatz: z.number().int().min(0).max(8).step(1).describe('Ankunft: Versatz T/N gegenüber den A (Frames)'),
 });
 type Props = z.infer<typeof formationSchema>;
 export const FORMATION_FRAMES = 200;
@@ -609,7 +615,7 @@ const flightLogoT = (st: FlightSt) =>
 		? undefined
 		: `translate(${(st.cx - st.g.C.x).toFixed(3)}px, ${(st.cy - st.g.C.y).toFixed(3)}px) perspective(1400px) rotateX(${st.rotX.toFixed(4)}deg) rotateY(${st.rotY.toFixed(4)}deg) scale(${(st.w / st.g.L0).toFixed(5)})`;
 
-const FlightLogo: React.FC<{ st: FlightSt; width: number; height: number }> = ({ st, width, height }) => {
+const FlightLogo: React.FC<{ st: FlightSt; width: number; height: number; letterDx?: number[] }> = ({ st, width, height, letterDx }) => {
 	const { g } = st;
 	const logoH = g.L0 * (WM.hLetters / WM.w);
 	const wmT = `translate(${(st.cx - g.T.x).toFixed(3)}px, ${(st.cy - g.T.y).toFixed(3)}px) perspective(1400px) rotateX(${st.rotX.toFixed(4)}deg) rotateY(${st.rotY.toFixed(4)}deg) scale(${(st.w / g.R.width).toFixed(5)})`;
@@ -623,7 +629,7 @@ const FlightLogo: React.FC<{ st: FlightSt; width: number; height: number }> = ({
 			)}
 			{st.wmMix > 0 && (
 				<AbsoluteFill style={{ transform: wmT, transformOrigin: `${g.T.x}px ${g.T.y}px`, opacity: st.wmMix }}>
-					<TasanWatermark {...APPROVED_WATERMARK} />
+					<TasanWatermark {...APPROVED_WATERMARK} letterDx={letterDx} />
 				</AbsoluteFill>
 			)}
 		</>
@@ -646,12 +652,45 @@ const FlightLogo: React.FC<{ st: FlightSt; width: number; height: number }> = ({
 	);
 };
 
+// ---------------------------------------------------------------- arrival + signature finish
+// From the arrival frame (position reached, φ 0.8): every letter is pulled towards the S (follow-through of the
+// deceleration), then the word opens again from the inside out - A first, T/N `ankVersatz` later - with a controlled
+// overshoot past the rest position and a soft settle. Echoes the build order S → ASA → TASAN at watermark size.
+type ArrivalCfg = { on: boolean; gather: number; over: number; dur: number; offset: number };
+const GATHER_EASE = Easing.out(Easing.cubic);
+const OPEN_EASE = Easing.inOut(Easing.cubic);
+const SETTLE_EASE = Easing.inOut(Easing.sin);
+/** 0 → 1 (gathered) → −over → 0, over u ∈ [0, 1] */
+const gatherCurve = (u: number, over: number) => {
+	if (u <= 0 || u >= 1) return 0;
+	if (u < 0.3) return GATHER_EASE(u / 0.3);
+	if (u < 0.68) return 1 - (1 + over) * OPEN_EASE((u - 0.3) / 0.38);
+	return -over * (1 - SETTLE_EASE((u - 0.68) / 0.32));
+};
+const arrivalTiming = (flugStart: number, flugDauer: number, a: ArrivalCfg) => {
+	const A0 = flugStart + 0.8 * flugDauer; // position reached
+	const end = A0 + a.offset + a.dur;
+	return { A0, end, exactFrom: Math.ceil(end) + 4 };
+};
+/** per-letter offsets (source px) T, A1, S, A2, N — undefined when nothing moves */
+const arrivalDx = (f: number, A0: number, a: ArrivalCfg): number[] | undefined => {
+	if (!a.on || f <= A0) return undefined;
+	const g1 = gatherCurve((f - A0) / a.dur, a.over);
+	const g2 = gatherCurve((f - A0 - a.offset) / a.dur, a.over);
+	const gs = [g2, g1, 0, g1, g2];
+	if (gs.every((g) => Math.abs(g) < 1e-4)) return undefined;
+	return WM_LETTER_CX.map((cx, i) => -a.gather * cx * gs[i]);
+};
+
 // ---------------------------------------------------------------- main
-export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf, licht, lIntensitaet, lFarbe, lAkzent, lAkzentFrame, lAuslauf, flug, flugStart, flugDauer, ausholen, bahn, flugTiefe, flugUnschaerfe }) => {
+export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf, licht, lIntensitaet, lFarbe, lAkzent, lAkzentFrame, lAuslauf, flug, flugStart, flugDauer, ausholen, bahn, flugTiefe, flugUnschaerfe, ankunft, ankSammeln, ankUeberschwingen, ankDauer, ankVersatz }) => {
 	const f = useCurrentFrame();
 	const { width, height } = useVideoConfig();
 	const flightOn = flug && fassung === 'Motion Study' && f >= flugStart;
 	const fst = flightOn ? flightState(f, { start: flugStart, dur: flugDauer, aus: ausholen, bahn, tiefe: flugTiefe, blur: flugUnschaerfe }, width, height) : null;
+	const arr: ArrivalCfg = { on: ankunft, gather: ankSammeln, over: ankUeberschwingen, dur: ankDauer, offset: ankVersatz };
+	const arrT = arrivalTiming(flugStart, flugDauer, arr);
+	const letterDx = fst ? arrivalDx(f, arrT.A0, arr) : undefined;
 	const flightDone = fst !== null && fst.phi >= 1;
 	const logoW = AP.logoGroesse * width;
 	const s = logoW / WM.w;
@@ -742,7 +781,24 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 				{/* approved darkening */}
 				{(!fst || fst.darkOp > 0) && <AbsoluteFill style={{ background: `radial-gradient(ellipse ${rx}px ${ry}px at ${width / 2}px ${height / 2}px, ${falloffStops(AP.intensitaet, AP.weichheit)})`, opacity: fst && fst.darkOp < 1 ? fst.darkOp : undefined }} />}
 				{/* cinematic retreat: replaces the (static, styleframe-exact) centre logo from flugStart on */}
-				{fst && (flightDone ? <TasanWatermark {...APPROVED_WATERMARK} /> : <FlightLogo st={fst} width={width} height={height} />)}
+				{fst &&
+					(flightDone ? (
+						ankunft && f < arrT.exactFrom ? (
+							<>
+								{/* finish: letters version underneath (opaque), the exact approved watermark fades in on top over 4 frames */}
+								<TasanWatermark {...APPROVED_WATERMARK} letterDx={letterDx ?? [0, 0, 0, 0, 0]} uid="-arr" />
+								{f > Math.ceil(arrT.end) && (
+									<AbsoluteFill style={{ opacity: clamp01((f - Math.ceil(arrT.end)) / 4) }}>
+										<TasanWatermark {...APPROVED_WATERMARK} />
+									</AbsoluteFill>
+								)}
+							</>
+						) : (
+							<TasanWatermark {...APPROVED_WATERMARK} />
+						)
+					) : (
+						<FlightLogo st={fst} width={width} height={height} letterDx={letterDx} />
+					))}
 				{/* virtual camera: continuous push-in + slight perspective settle, one curve from the first impulse to kAuslauf */}
 				{!fst && (() => {
 					const c = kamera ? Easing.bezier(0.3, 0, 0.12, 1)(clamp01(f / kAuslauf)) : 1;
