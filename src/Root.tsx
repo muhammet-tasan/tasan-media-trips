@@ -7,6 +7,7 @@ import { routeCheckTimeline } from './route-check/RouteCheck';
 import { TasanBrandIntro, INTRO_DURATION } from './brand/TasanBrandIntro';
 import { TasanStyleframe, styleframeSchema } from './brand/styleframes/TasanStyleframe';
 import { TasanStoryboard, storyboardSchema, STORYBOARD_FRAMES } from './brand/storyboard/TasanStoryboard';
+import { TasanCinematicFormation, formationSchema, FORMATION_FRAMES } from './brand/storyboard/TasanCinematicFormation';
 import { TasanLogo, TasanWatermark, TASAN_LOGO_DURATION } from './brand/TasanLogo';
 import { TasanLogoPreview, TasanLogoMatrix, TasanLogoV2Preview, TasanLogoCompare, PREVIEW_DURATION } from './brand/TasanLogoPreview';
 import { TasanSignatureLogo, TasanSignatureWatermark, SIG_DURATION } from './brand/TasanSignatureLogo';
@@ -112,6 +113,8 @@ export const Root: React.FC = () => {
 			{/* TASAN brand intro, phase 3: storyboard (discrete key states, A = original baseline, B = route) - not approved */}
 			<Folder name="TASAN-Storyboard">
 				<Composition id="TasanStoryboard" component={TasanStoryboard} schema={storyboardSchema} durationInFrames={STORYBOARD_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ fassung: 'B · Route', hintergrund: 'natur', notizen: true, originalTon: false }} />
+				{/* motion study step 1: S → ASA only (isolated checkpoint) - not approved */}
+				<Composition id="TasanCinematicFormation" component={TasanCinematicFormation} schema={formationSchema} durationInFrames={FORMATION_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ fassung: 'Motion Study', hintergrund: 'natur', dauer: 24, versatzA2: 3, unschaerfe: 0.5, tiefe: 0.6, originalTon: false }} />
 			</Folder>
 		</>
 	);
