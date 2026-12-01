@@ -35,6 +35,11 @@ export const formationSchema = z.object({
 	sDauer: z.number().int().min(8).max(28).step(1).describe('S: Dauer der Entfaltung beider Hälften (Frames, endet bei Frame 31)'),
 	sBewegung: z.number().min(0).max(1).step(0.05).describe('S: Bewegungsintensität des Impulses (horizontale Streckung)'),
 	sTiefe: z.number().min(0).max(1).step(0.05).describe('S: optische Tiefe (Unschärfe des Impulses, weiche Kante der Entfaltung)'),
+	// cinematic camera: one parent transform for the whole wordmark (letter animations untouched)
+	kamera: z.boolean().describe('Cinematic Motion an/aus (aus = freigegebene Baseline)'),
+	kAnnaeherung: z.number().min(0).max(1).step(0.05).describe('Kamera: Stärke des Push-in (1 = Start bei 0,92 der Grösse)'),
+	kPerspektive: z.number().min(0).max(1).step(0.05).describe('Kamera: Stärke der Perspektivbewegung (1 = 2,5° Neigung zu Beginn)'),
+	kAuslauf: z.number().int().min(60).max(149).step(1).describe('Kamera: Frame, an dem die Bewegung exakt auf 1,0 / 0° ausläuft'),
 });
 type Props = z.infer<typeof formationSchema>;
 export const FORMATION_FRAMES = 150;
@@ -278,7 +283,7 @@ const MaskedLetter: React.FC<{ id: 'T' | 'N'; parts: { pt: Part; r: number }[]; 
 };
 
 // ---------------------------------------------------------------- main
-export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe }) => {
+export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf }) => {
 	const f = useCurrentFrame();
 	const { width, height } = useVideoConfig();
 	const logoW = AP.logoGroesse * width;
@@ -369,6 +374,13 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 				{hintergrund === 'transparenz' ? <Checkerboard /> : hintergrund === 'natur-video' ? <OffthreadVideo src={staticFile('_brandtest/busy.mp4')} muted style={{ width, height, objectFit: 'cover' }} /> : <Img src={staticFile(PLATE[hintergrund])} style={{ width, height, objectFit: 'cover' }} />}
 				{/* approved darkening */}
 				<AbsoluteFill style={{ background: `radial-gradient(ellipse ${rx}px ${ry}px at ${width / 2}px ${height / 2}px, ${falloffStops(AP.intensitaet, AP.weichheit)})` }} />
+				{/* virtual camera: continuous push-in + slight perspective settle, one curve from the first impulse to kAuslauf */}
+				{(() => {
+					const c = kamera ? Easing.bezier(0.3, 0, 0.12, 1)(clamp01(f / kAuslauf)) : 1;
+					const rest = 1 - c;
+					const camT = rest > 0 ? `perspective(1600px) rotateX(${(1.2 * kPerspektive * rest).toFixed(4)}deg) rotateY(${(-2.5 * kPerspektive * rest).toFixed(4)}deg) scale(${1 - 0.08 * kAnnaeherung * rest})` : undefined;
+					return (
+						<AbsoluteFill style={{ transform: camT, transformOrigin: `${width / 2}px ${height / 2}px` }}>
 				{(() => {
 					// switch to the approved styleframe rendering (same file, same sizing -> pixel-identical end state);
 					// cross-faded over XF frames, because both renderings resample edges slightly differently (hard switch = visible tick)
@@ -385,6 +397,9 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 							)}
 							{k > 0 && <Img src={staticFile('brand/wordmark-original/tasan-wordmark.png')} style={{ ...box, width: logoW, height: logoH, opacity: k }} />}
 						</>
+					);
+				})()}
+						</AbsoluteFill>
 					);
 				})()}
 				{originalTon && <Audio src={staticFile(KLING_VIDEO_FILE)} />}
