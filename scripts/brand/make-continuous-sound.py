@@ -8,6 +8,8 @@ Continuation:
   4.953 s      landing = a musical resolution, not an effect: the suspended 9th (A4) resolves onto the root (G4), and a warm
                low bloom of the root (G1 + G2) gives body — deliberately the dark/warm counterpart of the bright glint peak
   after        natural decay (high partials first), silent well before the composition ends (200 frames = 6.667 s)
+Level follows the picture: untouched until the flight start f115 (climax 3.60 s unchanged), then continuously −8 dB
+until the arrival, −15 dB right after the landing (the bloom is only a soft colour), then fading out, never rising again.
 Usage: python3 scripts/brand/make-continuous-sound.py <original.wav 48 kHz stereo> <out.wav>"""
 import sys
 import wave
@@ -65,7 +67,7 @@ cont += nz / np.abs(nz).max() * floor * np.exp(-np.maximum(0, t - LAND) / 0.6)
 # landing: warm low bloom of the root (G1 + G2), soft 60 ms attack
 tl = np.maximum(0, t - LAND)
 bloom_env = np.minimum(1, tl / 0.06) ** 2 * np.exp(-tl / 0.9) * (t >= LAND)
-cont += amps[97.5] * 1.4 * bloom_env * (np.sin(2 * np.pi * 48.75 * tl) + 0.8 * np.sin(2 * np.pi * 97.5 * tl + 0.5))
+cont += amps[97.5] * 0.6 * bloom_env * (np.sin(2 * np.pi * 48.75 * tl) + 0.8 * np.sin(2 * np.pi * 97.5 * tl + 0.5))
 # level match: the re-synthesis holds the tonal partials only -> scale it to the original's RMS in 4.40–4.90 s (no dip)
 ref = orig[int(4.40 * SR): int(4.90 * SR)].mean(axis=1)
 mine = cont[int(4.40 * SR): int(4.90 * SR)]
@@ -84,6 +86,16 @@ d = int(0.003 * SR)
 cont_st = np.stack([cont, np.concatenate([np.zeros(d), cont[:-d]]) * 0.9 + cont * 0.1], axis=1)
 out = out * g_o + cont_st * g_c
 
+# --- the sound follows the picture: from the flight start (f115, after the untouched climax at 3.60 s) the energy falls
+# continuously while the logo shrinks (0 → −8 dB until the arrival), drops once more on the landing (→ −15 dB within
+# 6 frames, the soft bloom is only a gentle colour inside this drop), then fades to silence by f186 — never rising again.
+fr = t * FPS
+db = np.where(fr < 115, 0.0,
+     np.where(fr < 148.6, -8.0 * (0.5 - 0.5 * np.cos(np.pi * (fr - 115) / 33.6)),
+     np.where(fr < 154.6, -8.0 - 7.0 * (0.5 - 0.5 * np.cos(np.pi * (fr - 148.6) / 6.0)), -15.0)))
+gain = 10 ** (db / 20) * np.where(fr < 154.6, 1.0, np.cos(np.clip((fr - 154.6) / (186 - 154.6), 0, 1) * np.pi / 2) ** 2)
+out *= gain[:, None]
+
 wo = wave.open(sys.argv[2], 'wb')
 wo.setnchannels(2)
 wo.setsampwidth(2)
@@ -99,4 +111,4 @@ def rms_db(a, b):
 
 print('measured chord amplitudes:', {f: round(20 * np.log10(a + 1e-12), 1) for f, a in amps.items()})
 print('RMS original 4.4–4.7 s %.1f dB | cross-fade 4.7–4.95 %.1f | landing 4.95–5.3 %.1f | 5.5–6.0 %.1f | 6.35–end %.1f' % (rms_db(4.4, 4.7), rms_db(4.7, 4.95), rms_db(4.95, 5.3), rms_db(5.5, 6.0), rms_db(6.35, N / SR)))
-print('peak %.1f dBFS, identical to the original until %.2f s: %s' % (20 * np.log10(np.abs(out).max()), XF0, bool(np.array_equal(out[: int(XF0 * SR)], orig[: int(XF0 * SR)]))))
+print('peak %.1f dBFS, identical to the original until the flight start (f115): %s' % (20 * np.log10(np.abs(out).max()), bool(np.allclose(out[: int(115 / FPS * SR)], orig[: int(115 / FPS * SR)], atol=1e-4))))
