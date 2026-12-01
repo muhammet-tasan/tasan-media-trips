@@ -37,7 +37,7 @@ Alle Kompositionen: Export-Standard `PRODUCTION_STANDARDS` §10 (4K UHD, 30 fps,
 - **Wiederverwendbare Teile (intern):** Beat-System, Sterne, Count-up, Hintergrund → siehe §4, §6, §7, §8 und Refactoring-Liste.
 
 ### 📋 Weitere Sequenzen (Katalog `PRODUCTION_STANDARDS` §6)
-Google-Review-Abschnitt (Top-5-Kommentare + Fazit des Autors, S8), Cost Check, Planning Check, Trip Check. Noch nicht gebaut — beim Bau als konfigurierbare Komponente mit `src/<slug>/<name>.json` anlegen.
+TASAN Review Check (Videoabschluss mit fünf Besucherfragen + Fazit, `PRODUCTION_STANDARDS` §14, S8; Inhalt NaturOparC in `analysis/naturoparc/REVIEW_CHECK.md`), Cost Check, Planning Check, Trip Check. Noch nicht gebaut — beim Bau als konfigurierbare Komponente mit `src/<slug>/<name>.json` anlegen.
 
 ## 2. Intro- und Outro-Szenen
 

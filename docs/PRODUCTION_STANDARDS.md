@@ -101,11 +101,11 @@ Der kanonische Katalog der Remotion-B-roll-Grafiktypen und ihre Design-/Timing-S
 - Cost Check
 - Planning Check
 - TASAN Trip Check
-- Google-Bewertungen
+- **TASAN Review Check** (Google-Bewertungen als wiederkehrender Videoabschluss, §14)
 - TASAN Trip Score
 - weitere nützliche Reiseziel-Infos nach Bedarf
 
-**Pilot NaturOparC (2026-11-26, bei Bewährung Standard):** Szenen-Captions mit Emojis/kurzen Texten/Illustrationen für Humor und Orientierung, TASAN-Intro zwischen Szenen mit anschließend wanderndem Logo-Wasserzeichen (§3), Google-Review-Abschnitt (Top-5-Kommentare) plus Fazit des Autors über der letzten langen Szene.
+**Pilot NaturOparC (2026-11-26, bei Bewährung Standard):** Szenen-Captions mit Emojis/kurzen Texten/Illustrationen für Humor und Orientierung (Feinschliff-Stufe S9), TASAN-Intro zwischen Szenen mit anschließend wanderndem Logo-Wasserzeichen (§3), Videoabschluss als TASAN Review Check plus Fazit des Autors (§14, seit 2026-12-01 Kanalformat).
 
 Nicht jede Grafik muss in jedem Video erscheinen — Auswahl nach tatsächlichem Informationswert.
 
@@ -247,22 +247,62 @@ Höchstens drei sichtbare Farben je Animation (Grün/Ivory/Orange), Deep Forest 
 - **Ablage und Namen:** `out/<slug>/overlays/final/<slug>-overlay-<nn>_<name>.mov|_sfx.wav|_preview.mp4` (`out/` wird nicht committet). Einbau in CapCut: Overlay auf eine Videospur über dem Segment, Beginn am dokumentierten Timecode, SFX auf eine Tonspur an denselben Timecode; Timecodes im Videoabschnitt von `PROJECT_STATUS.md` festhalten und nach Schnittänderungen neu abgleichen.
 - **Bausteine (Code):** `src/components/playful/` (`tokens.ts`, `ShoePrint`, `DustPuff`, `SteppingDots`, `PlayfulPhrase`), Sound `scripts/playful/sfx_blocks.py`; Katalog `docs/REMOTION_LIBRARY.md`; Arbeitsablauf als Skill `/my-playful-animation`; Lehren aus V1–V6 in `docs/LEARNINGS.md` → «Playful Animationen».
 
-## 13. Motion-Design-Prozess für anspruchsvolle Animationen (verbindlich, seit 2026-11-30)
+## 13. Remotion-Entwicklungsprozess (verbindlich für alle neuen Remotion-Effekte, Animationen und visuellen Komponenten; seit 2026-11-30, erweitert 2026-12-01)
 
-Gilt für Logo, Intro, Marken-Animation, neue Bildsprache und alles, was der Nutzer schon einmal verworfen hat. Einfache, etablierte Animationen (freigegebene Komponente mit neuem Inhalt, kleine Timing-/Textänderung, Playful-Overlays nach §12) dürfen verkürzt werden: wiederverwenden, im Studio anpassen, Einzelbilder prüfen.
+Entstanden bei der Entwicklung des TASAN-Markenintros; gilt seit 2026-12-01 für **jede** neue Remotion-Arbeit (Intro, Informationsgrafik, Review Check, Playful-Overlay, Effekt, Komponente). Der Ablauf soll Qualität **und** Effizienz verbessern — die Phasen werden je nach Aufwand zusammengefasst, nie mit Zeremonie aufgebläht.
+
+**Pfade nach Aufwand** (Einstufung zu Beginn in einem Satz nennen; im Zweifel eine kurze Frage):
+| Pfad | Wann | Phasen |
+|---|---|---|
+| **Kurz** | freigegebene Komponente mit neuem Inhalt, kleine Timing-/Text-/Farbänderung | Ziel in einem Satz → Änderung im Studio → Einzelbilder an den kritischen Frames → Freigabe → Export (1+2 zusammen, 3–5 entfallen, 6 nur bei Tonänderung) |
+| **Mittel** | neue Variante einer bestehenden Bildsprache, Playful-Overlay nach §12, neue Informationsgrafik mit vorhandenen Bausteinen | (1+2) Konzept mit Styleframe-Varianten über echtem Material → (3+4) Schlüsselzustände mit echtem Timing → 5 Motion → 6 Sound → (7+8) Integration und Export, je mit Freigabe |
+| **Voll** | Logo, Intro, Marken-Animation, neues Kanalformat (z. B. Review Check), neue Bildsprache, alles bereits Verworfene | alle acht Phasen einzeln mit Freigabe |
+
+**Verbindliche Prinzipien (alle Pfade):**
+- **Gestalterische Freigabe vor aufwendiger Implementierung** — kein Material, Licht, 3D, Motion Blur, Sound oder Render, bevor die Gestaltung (Styleframe) freigegeben ist.
+- **Freigegebene Einstellungen als Baseline speichern** — freigegebene Werte als benannte Konstante (Muster `src/brand/styleframes/approved.ts` → `APPROVED_*`) und als Composition-Defaults; neue Iterationen ändern sie nie stillschweigend, Vergleich immer gegen die Baseline (abschaltbare neue Ebene = Baseline bildgleich). Vom Studio zurückgeschriebene `defaultProps` nach Versuchen prüfen/zurücksetzen.
+- **Relevante Inspector-Parameter bereitstellen** — Zod-`schema` an der Composition, nur die Parameter der aktuellen Phase, sinnvolle min/max/step, je eine Beschreibung.
+- **Bestehende Komponenten und Assets wiederverwenden** — zuerst `/my-remotion-library` (§9), Markenassets (Wortmarke, Klänge, Tokens) unverändert nutzen.
+- **Gezielte Iterationen** — eine gestalterische Eigenschaft oder eine Phase pro Iteration; Varianten als kleine Studie nebeneinander, nicht als mehrere Komplettanimationen; nach Ablehnung zurück zur letzten Freigabe.
+- **Technische und gestalterische Qualitätsprüfung unterscheiden** und getrennt berichten (technisch: Renderfehler, Maße, Alpha, Synchronität, Pegel/Länge, abgeschnittene weiche Kanten; gestalterisch: Hierarchie, Lesbarkeit, Rhythmus, Markenpassung — als Einschätzung, Entscheidung beim Nutzer).
+- **Keine subjektive audiovisuelle Prüfung behaupten**, wenn keine tatsächliche Wiedergabe möglich war: Claude sieht Einzelbilder, nicht die laufende Animation, und hört keinen Ton — so formulieren („an Frame 108 geprüft“, „Pegel −14 dBFS gemessen; Abhören durch den Nutzer“).
+- **Finale hochauflösende Exporte erst nach Freigabe** — vorher Studio, Stills, reduzierte Vorschau.
+- **Tatsächlich wiederverwendbare Komponenten in die Bibliothek aufnehmen** (§9) — erst nach Freigabe; Studien und Styleframes nicht.
 
 **Warum die Logo-Entwicklung bis 2026-11-30 gescheitert ist:** Animation, Logo-Design, 3D-Material, Licht und Sound wurden gleichzeitig entwickelt; Anforderungen blieben abstrakt („hochwertig, cineastisch“) ohne konkrete Referenz; nicht freigegebene Gestaltung wurde direkt animiert und mehrfach komplett gerendert (4K, Alpha, Ton); verworfene Umsetzungen wurden weiter gepatcht statt zur letzten Freigabe zurückzukehren; neue Logos/Symbole entstanden mitten in der Animationsarbeit; technische Effekte (Glas, Motion Blur, Partikel) wurden mit Gestaltungsqualität verwechselt. Ergebnis: viele Iterationen, hoher Tokenverbrauch, kein überzeugendes Ergebnis. **Eine technisch funktionierende Animation ist nicht automatisch gut gestaltet — Markenidentität und visuelle Qualität haben Vorrang vor technischer Komplexität.**
 
 **Phasen mit Freigabe des Nutzers nach jeder relevanten Phase** (Details, Checklisten: globaler Skill `/my-motion-design`):
-1. Konzept & Referenzen (Ziel, Wirkung in konkreten Eigenschaften, konkrete Bildreferenzen) · 2. **Styleframes** (statisch; Design muss ohne Bewegung überzeugen; auf hellem, dunklem, detailreichem Material + Transparenzansicht) · 3. Storyboard (Schlüsselzustände, Reihenfolge) · 4. Animatic (einfache Bewegung, echtes Timing, vorhandener Ton als Taktgeber) · 5. Motion Design (eine Eigenschaft pro Iteration; Anticipation/Overshoot/Follow-through nur mit gestalterischem Grund) · 6. Sound (bestehende Markenklänge; Claude prüft nur technisch — Datei, Länge, Synchronität, keine Übersteuerung —, das Hören und Urteilen bleibt beim Nutzer, vgl. LEARNINGS → Ton) · 7. Integration & QS · 8. Finaler Export (Exportstandard §10) — erst nach allen Freigaben.
+1. Ziel und gestalterisches Konzept (Ziel, Wirkung in konkreten Eigenschaften, konkrete Bildreferenzen) · 2. **Styleframes** (statisch; Design muss ohne Bewegung überzeugen; auf hellem, dunklem, detailreichem Material + Transparenzansicht) · 3. Storyboard (Schlüsselzustände, Reihenfolge) · 4. Animatic (einfache Bewegung, echtes Timing, vorhandener Ton als Taktgeber) · 5. Motion Design (eine Eigenschaft pro Iteration; Anticipation/Overshoot/Follow-through nur mit gestalterischem Grund) · 6. Sounddesign (bestehende Markenklänge; Claude prüft nur technisch — Datei, Länge, Synchronität, keine Übersteuerung —, das Hören und Urteilen bleibt beim Nutzer, vgl. LEARNINGS → Ton) · 7. Integration (über hellem, dunklem, detailreichem echtem Material, Übergänge rein/raus, Einbau-Timecode) · 8. Export und Qualitätsprüfung (Exportstandard §10 bzw. §12.11, ffprobe/Alpha-Check) — erst nach allen Freigaben.
 
 **Arbeitsregeln:**
 - **Remotion Studio ist die Entwicklungs- und Review-Umgebung.** Terminal 1: `npm start` (= `remotion studio`, Standard-URL `http://localhost:3000`), Terminal 2: `claude`. Läuft schon ein Studio, kein zweites starten (`npx remotion studio` gibt dann nur die URL aus). Composition direkt öffnen: `http://localhost:3000/<CompositionId>`. Änderungen erscheinen per Hot Reload; der Nutzer bedient die Timeline selbst.
 - **Einstellbare Parameter** als Zod-`schema` an der Composition (offizieller Weg; `zod` 4.4.3 = die von Remotion 4.0.519 genutzte Version). Nur die Parameter der aktuellen Phase. **Achtung:** Props, die im Studio-Seitenpanel geändert werden, schreibt das Studio als neue `defaultProps` in `src/Root.tsx` zurück — für reine Versuche danach zurücksetzen oder bewusst behalten.
-- Pro Iteration **eine** gestalterische Eigenschaft oder **eine** Phase; freigegebene Teile bleiben unverändert; Vergleich als kleine Studie, nicht als mehrere Komplettanimationen. Nach Ablehnung zurück zur letzten Freigabe.
 - Keine neuen Logos/Symbole während der Animationsarbeit; keine 3D-Materialien, Glas, Licht vor freigegebenem 2D-Design und Timing.
-- **Prüfen billig → teuer:** Typecheck → Einzelbild (`npx remotion still … --frame=N --scale=0.5`) → Bildbereich in reduzierter Auflösung → MP4-Vorschau nur bei Bedarf außerhalb des Studios, reduziert. **Kein 4K vor der finalen Freigabe.** Technische und gestalterische Prüfung getrennt berichten.
+- **Prüfen billig → teuer:** Typecheck → Einzelbild (`npx remotion still … --frame=N --scale=0.5`) → Bildbereich in reduzierter Auflösung → MP4-Vorschau nur bei Bedarf außerhalb des Studios, reduziert. **Kein 4K vor der finalen Freigabe.**
 - Vorschauhintergrund (Footage/Schachbrett) ist eine eigene, per Prop wählbare Ebene und nie Teil des Exports. Weiche Effekte laufen innerhalb ihres Elements auf 0 aus (kein Crop-Rechteck, kein `overflow: hidden` an weichen Kanten).
 - **Tokens sparen:** nur die für die Phase nötigen Dateien lesen, keine Projektgeschichte neu analysieren, dokumentierte Erkenntnisse nicht erneut recherchieren, keine Refactorings/Frameworks ohne Bedarf, kurzer Fortschrittsstand (Phase, Freigaben, nächster Schritt) in `PROJECT_STATUS.md`, damit eine frische Session direkt weitermacht.
 
 **Zusammenspiel der Skills:** offizielle Remotion-Skills (`/remotion-best-practices` als Router, u. a. `/remotion-markup`, `/remotion-interactivity`, `/remotion-render`, `/remotion-studio`; projektlokal in `.agents/skills/`, Version 4.0.548) = *wie* Remotion-Code geschrieben wird · globaler Skill `/my-motion-design` (`~/.claude/skills/`) = *in welcher Reihenfolge, mit welchen Freigaben und Prüfungen* gestaltet wird · Projekt-Skills (`/my-remotion-library`, `/my-playful-animation`) = TASAN-Bausteine und -Standards. Die Bibliothek (§9) nimmt nur freigegebene, wiederverwendbare Komponenten auf — Studien und Styleframes nicht.
+
+## 14. TASAN Review Check — wiederkehrender Videoabschluss (verbindlich, seit 2026-12-01)
+
+Kurzer, einprägsamer Abschluss jedes Videos, der unsere eigenen Aufnahmen und Erfahrungen um die Perspektive anderer Besucher ergänzt und potenziellen Besuchern bei der Entscheidung hilft — **keine Aneinanderreihung von Google-Screenshots**. Prozessstufe S8 (`docs/PRODUCTION_PROCESS.md`); Pilot NaturOparC (`analysis/naturoparc/REVIEW_CHECK.md`).
+
+**14.1 Besucher- und Zielgruppenanalyse (am Anfang jedes Videos, Stufe S0, `analysis/<slug>/TRIP_INFO.md`).** Individuell recherchieren, keine starre Frageliste: Art des Ziels, Hauptthema des Videos, Zielgruppen, typische Erwartungen, häufige Unsicherheiten vor dem Besuch, entscheidungsrelevante Fragen, mögliche Enttäuschungen/Kritik, Besonderheiten. Perspektive: ein Mensch, der gerade überlegt, ob sich der Besuch lohnt (Museum mit Kindern: Langeweile? Eintritt teuer? Würde man wiederkommen? — Naturpark, Zoo, Freizeitpark: jeweils andere Fragen). Ergänzende Quellen (offizielle Website, Tourismusseiten) sind erlaubt, werden aber pro Aussage gekennzeichnet und nie unbemerkt mit Google-Rezensionen vermischt.
+
+**14.2 Google-Rezensionen erheben und analysieren.**
+- Korrekten Google-Maps-Eintrag bestimmen (Name, Adresse, Place-ID/Link, Website-Abgleich, Dubletten prüfen). Gesamtbewertung, Anzahl, Sterneverteilung und **Erhebungsdatum** festhalten.
+- Möglichst alle rechtmäßig und technisch zugänglichen Rezensionen auswerten: Sortierungen „Neueste“ (möglichst vollständig für die letzten 12 Monate), „Relevanteste“, „Niedrigste/Höchste“; positive, neutrale, negative; Sprachen; Familien; alte und neue (Veränderung über die Zeit). Zugang über die normale Ansicht im Browser des Nutzers, keine Massen-Exporte, keine Speicherung des Rezensionskorpus im Repo — nur Auswertung und ausgewählte Zitate.
+- **Transparenz:** Gesamtzahl, tatsächlich analysierte Anzahl (mit/ohne Text), Auswahlmethode, zeitliche Abdeckung, technische Grenzen (Übersetzungen, Ladegrenzen, Sortierfehler), mögliche Verzerrungen. Nie behaupten, alle Rezensionen analysiert zu haben, wenn es nicht nachweisbar ist.
+- Themenanalyse: wiederkehrende Themen und Kritik mit Größenordnung und Richtung, Widersprüche, Muster vs. Einzelfall, Veränderungen, Kernerkenntnis in einem Satz.
+
+**14.3 Fünf Besucherfragen und je eine Rezension.** Erst die fünf entscheidungsrelevantesten Fragen für *dieses* Ziel bestimmen, dann je Frage eine Rezension wählen — nicht nach Sternen, sondern nach Relevanz für die Zielgruppe, konkretem Informationsgehalt, Glaubwürdigkeit, Repräsentativität, Aktualität, Verständlichkeit, Unterschiedlichkeit zu den anderen und Eignung für eine kurze Karte. Berechtigte Kritik und gemischte Erfahrungen gehören hinein, wenn sie entscheidungsrelevant sind; keine künstliche Positiv/Negativ-Quote; Einzelerfahrung und Muster klar trennen. Dokumentation je Rezension: Frage · Originaltext · Kurzzitat · ggf. gekennzeichnete Übersetzung · Sterne · Datum · Quelle · Auswahlbegründung · Einordnung in die Gesamtanalyse · Kartentext. Reserve-Fragen notieren.
+
+**14.4 Aufbau (Orientierung ca. 30–40 s, keine starre Vorgabe).**
+- **A · Intro** (4–5 s): wiederkehrende Kennung „TASAN Review Check“, Google-Gesamtbewertung, Anzahl, dezent „Stand: Monat Jahr“.
+- **B · Fünf Besucherfragen** (je ca. 5 s): kurze Frage → Rezensionskarte mit Kurzzitat (wörtlich, ≤ ca. 15 Wörter, mindestens 3,5 s lesbar), Sterne der Rezension, Monat/Jahr, ggf. „übersetzt aus dem …“ → harmonischer Übergang.
+- **C · Persönliches Fazit** (8–12 s): eigene Erfahrung, für wen geeignet, lohnt es sich, ggf. wichtigste Einschränkung/Empfehlung. **Nie erfinden** — nur bestätigte Informationen, sonst gezielt beim Nutzer nachfragen.
+
+**14.5 Zitate, Quellen, Privatsphäre.** Nur kurze wörtliche Auszüge (Auslassungen mit „…“), keine erfundenen oder umformulierten Zitate, Bewertungen oder Quellen; sichtbare Quellenangabe (Google-Rezension, Monat/Jahr); keine Profilbilder, keine vollen Namen (höchstens „Vorname + Initial“ nach Entscheidung des Nutzers), keine Google-Screenshots, kein Google-Logo ohne Prüfung der Markenrichtlinien; Gesamtwert immer mit Erhebungsdatum. Offizielle Fakten (z. B. Preise) nur als sichtbar getrennte Zusatzzeile mit eigener Quelle.
+
+**14.6 Gestaltung und Umsetzung (nach inhaltlicher Freigabe, Prozess §13 Pfad „Voll“ beim ersten Mal, danach „Kurz“).** Hochwertiger Editorial-Travel-Documentary-Stil mit eigener TASAN-Identität: modern, sympathisch, professionell; bewegte eigene Aufnahmen als Hintergrund; elegant animierte Rezensionskarten; klare typografische Hierarchie; auf dem Handy lesbar; dezente räumliche Tiefe und kontrollierte Bewegungsunschärfe; einprägsame, nicht überladene Übergänge; konsistentes Sounddesign (eigene kurze Klangsignatur); **kein generischer UI- oder Präsentationsstil**. Die Komponente ist konfigurationsbasiert: Ziel, Gesamtbewertung, Anzahl, Datum, Fragen, Rezensionen (Zitat, Sterne, Datum, Übersetzungshinweis), Fazit und Hintergründe stehen in `src/<slug>/review-check.json` bzw. Props — neue Videos ohne Neuentwicklung. Nach Freigabe in `docs/REMOTION_LIBRARY.md` registrieren.

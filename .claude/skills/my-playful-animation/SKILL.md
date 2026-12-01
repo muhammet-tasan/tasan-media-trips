@@ -17,6 +17,7 @@ Workflow for one short, playful overlay animation on the active video. **The sty
 7. **After approval:** final files to `out/<slug>/overlays/final/` (names in §12.11), record timecode, file names and insertion time in the video's section of `PROJECT_STATUS.md`, register reusable parts in `docs/REMOTION_LIBRARY.md`, lessons in `docs/LEARNINGS.md`. Commit only your own changes (explicit paths) and push only when asked; respect parallel sessions (`CLAUDE.md`).
 
 ## Rules
+- **Polish stage S9** (`docs/PRODUCTION_PROCESS.md`): playful overlays come after the milestone "inhaltlich vollständige Fassung" (cut, narration, information graphics, Review Check + verdict in place). If content stages are still open, say so in one sentence and build only when the user explicitly wants it now. Development follows `docs/PRODUCTION_STANDARDS.md` §13, path "medium" (steps 3–7 above are that path).
 - One animation per request unless told otherwise; the user decides the order of markers.
 - Never touch the user's CapCut timeline or originals; never analyze audio (sound is judged by level/length/build only).
 - Visible faces in footage are allowed; the animation itself uses none.

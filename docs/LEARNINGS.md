@@ -1,6 +1,6 @@
 # TASAN MEDIA Trips — Learnings (alle Videos)
 
-Sammlung von Erkenntnissen, Tipps und Tricks, die in jedem Video dazukommen. Wird am Ende jeder Session (Closeout) und im Rückblick (Prozessstufe S12) ergänzt und vor jeder Prozessstufe gelesen (`/my-next-task`, `/my-review-roughcut`). Kurz halten: ein Eintrag = eine Erkenntnis, mit Quelle und der Stufe, auf die sie wirkt.
+Sammlung von Erkenntnissen, Tipps und Tricks, die in jedem Video dazukommen. Wird am Ende jeder Session (Closeout) und im Rückblick (Prozessstufe S13) ergänzt und vor jeder Prozessstufe gelesen (`/my-next-task`, `/my-review-roughcut`). Kurz halten: ein Eintrag = eine Erkenntnis, mit Quelle und der Stufe, auf die sie wirkt.
 
 Format: `- **Learning** — Warum/Wie. *(Quelle, Datum · Stufe)*`
 
@@ -64,7 +64,7 @@ Format: `- **Learning** — Warum/Wie. *(Quelle, Datum · Stufe)*`
 - **Familiäres Ausflugsvideo, kein Tiervideo:** ruhige Umgebungsszenen kürzen statt löschen; ein Hook darf Erlebnis/Aktivität (z. B. Brücken/Trittsteine) neben Tieren zeigen; Hook-Suche über das gesamte Material, nicht nur über Clips, die schon im Schnitt sind. *(2026-11-27 · S3/S6)*
 - **CapCut-Kombinationsclips verstecken die Quellclips** — für ein Review besser vorher auflösen. *(2026-11-26 · S2/S3)*
 
-## Playful Animationen (S6/S7)
+## Playful Animationen (S9 Feinschliff; bis 2026-12-01 S6/S7)
 Stil und Regeln: `docs/PRODUCTION_STANDARDS.md` §12 (aus sechs Iterationen V1–V6 der NaturOparC-Parkplatz-Animation). Damit ein neuer Gag nicht wieder sechs Runden braucht:
 - **Zuerst klären, was in der Szene gerade passiert ist** — V3 zeigte eine Autofahrt, dabei waren wir schon angekommen und gingen zu Fuß los (V3→V4). Vor dem Bau eine Frage zur Bedeutung stellen. *(NaturOparC, 2026-11-29)*
 - **V1 war zu aufdringlich** — bis zu 6 Elemente, gesättigte Primärfarben, 46 Konfettiteile, Hupe und Knall bei −3 dBFS. «Dezent» heißt nicht weniger kreativ, sondern wenige Elemente, ein Akzent, weicher Ton (−14 dBFS). *(V1→V2)*
@@ -86,12 +86,15 @@ Stil und Regeln: `docs/PRODUCTION_STANDARDS.md` §12 (aus sechs Iterationen V1�
 - **Weniger ist hochwertiger:** Beim Flug zum Wasserzeichen wählte der Nutzer die kürzere Bewegung (42 statt 54 Frames) mit gerader Bahn (bahn 0) und halbierter Bewegungsunschärfe statt der gekrümmten Bahn mit starken Effekten — komplexere Bahnen und stärkere Effekte sind nicht automatisch hochwertiger; mit der einfacheren Fassung beginnen und Effekte nur bei sichtbarem Mehrwert steigern. *(2026-12-01 · S7)*
 - **Abgeschnittener Glint im alten Intro = Crop-Rechteck** (20 px Feather, `overflow: hidden`), nicht das Licht selbst; weiche Abdunklung als vollflächiger Radialverlauf, der vor seinem Rand auf 0 läuft (Smootherstep-Stopps), zeigt weder Kante noch Banding. *(2026-11-30 · S7)*
 
-## Ton (S9)
+## Ton (S10; bis 2026-12-01 S9)
 - **Ton ist Sache des Nutzers:** Claude analysiert niemals Audio (Pegel, Lautheit, Geräusche, Musik, Sprache) und baut dafür keine Messungen in Skripte oder Reviews ein. *(Nutzerentscheidung, 2026-11-27 · alle Stufen)*
 - **Natürliches Umgebungsgeräusch gezielt nutzen**, Musik unter Sprache ducken, Platz für Sprecher lassen. *(Mulhouse · S9)*
 
 ## Recherche & Daten (S0/S8)
 - **Bewertungen immer mit Quelle und Datum** — Google/Tripadvisor getrennt ausweisen, nie vermischen. *(Mulhouse · S8)*
+- **Google-Rezensionen: Zugang über die normale Maps-Ansicht im Browser des Nutzers (Claude in Chrome)** — Rezensions-Tab, Liste per Scrollen laden; „Neueste“ deckt bei ~650 Einträgen etwa 12 Monate ab, „Relevanteste“ bevorzugt bei deutscher Oberfläche deutsche Texte, „Niedrigste Bewertung“ liefert nur ~180 Einträge und ist ab ~60 nicht mehr streng sortiert (ältere Kritik nur teilweise erreichbar). Nicht-deutsche Texte erscheinen maschinell übersetzt — für Zitate pro Rezension „Original ansehen“. Teilen-Links sind nicht im DOM auslesbar; Referenz = Initialen + Sterne + Datum + Textanfang. Ein JS-Aufruf darf ≤ 45 s laufen (sonst Timeout; in Etappen à ~20 Scrolls). Ca. ⅓ der neuesten Bewertungen hat keinen Text. *(NaturOparC, 2026-12-01 · S8)*
+- **Textbewertungen sind kritischer als reine Sterne** — Trend nur mit allen Bewertungen der Sortierung „Neueste“ vergleichen (NaturOparC: 470 neueste ≈ 4,46 = Gesamtwert), nie Text-Stichproben gegen den Gesamtwert stellen. Stichwortzählungen auf Übersetzungen sind nur Größenordnungen. *(NaturOparC, 2026-12-01 · S8)*
+- **Besucherfragen aus der Kritik ableiten, Zitate aus der Mitte wählen** — die entscheidungsrelevanten Fragen stecken in den wiederkehrenden Enttäuschungen (Preis, wenige Tiere, Dauer, Sprache), die aussagekräftigsten Zitate oft in 3–4-★-Rezensionen („schön, aber …“), nicht in polemischen 1-★- oder inhaltsleeren 5-★-Texten. Für ein deutschsprachiges Publikum ist „nur auf Französisch“ eine echte Entscheidungsinfo, die keine offizielle Quelle nennt. *(NaturOparC, 2026-12-01 · S0/S8)*
 
 ## Privatsphäre (alle Stufen)
 - **Gesichter sind nicht verboten** (fremde wie eigene, besonders von weitem oder kurz). Nur längere Nahaufnahmen der Familie vermeiden; Fokus auf Tätigkeit/Erlebnis. Nie als „nicht erlaubt“ begründen oder Szenen allein deswegen löschen/ersetzen. *(Nutzerklarstellung 2026-11-27 · PRODUCTION_STANDARDS §2 · S3/S11)*
@@ -102,6 +105,7 @@ Stil und Regeln: `docs/PRODUCTION_STANDARDS.md` §12 (aus sechs Iterationen V1�
 - **Ehrlich „nicht bestätigt“ sagen** (z. B. Tierart bei großer Entfernung) statt raten. *(NaturOparC · S1)*
 
 ## Werkzeuge & Prozess
+- **Inhalt vor Feinschliff** — in Video 2 entstanden Route Check, Markenintro und die erste Playful-Animation (6 Iterationen) früh, während Reise-Infos (kein `TRIP_INFO.md`), Erzählung und Videoabschluss fehlten; das Overlay hängt zudem an einem Timecode, der sich mit jeder Schnittänderung verschiebt. Seitdem: Meilenstein „inhaltlich vollständige Fassung“ vor S9 Feinschliff, Prioritätsregeln in `PRODUCTION_PROCESS.md`, S0 Besucheranalyse am Anfang. Was nicht vom Schnitt abhängt (Recherche, Route Check, Kanal-Bausteine), darf früh laufen. *(NaturOparC, 2026-12-01 · alle Stufen)*
 - **Arbeitsstil:** Analyse gründlich, aber intern; im Chat nur die eine Schnittanleitung als Tabelle (Timecode | Szene | Änderung | Dauer | Priorität), ohne Kürzel und Zeilenverweise, mit vollständigem Dateinamen + Start/Ende bei neuem Material. *(2026-11-27)*
 - **Projektgedächtnis:** Active-Video-Block + Registry + je Video ein Abschnitt; Skills lesen generisch und prüfen gegen Git; keine Videonamen in Skills/CLAUDE.md. *(2026-11-24)*
 - **Git-Historie kann „pausiert“ nicht von „fertig“ unterscheiden** — Status beim Nutzer erfragen. *(2026-11-24)*
