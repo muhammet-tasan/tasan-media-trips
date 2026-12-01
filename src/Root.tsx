@@ -8,6 +8,7 @@ import { TasanBrandIntro, INTRO_DURATION } from './brand/TasanBrandIntro';
 import { TasanStyleframe, styleframeSchema } from './brand/styleframes/TasanStyleframe';
 import { TasanStoryboard, storyboardSchema, STORYBOARD_FRAMES } from './brand/storyboard/TasanStoryboard';
 import { TasanCinematicFormation, formationSchema, FORMATION_FRAMES } from './brand/storyboard/TasanCinematicFormation';
+import { TasanWatermarkStudy, watermarkSchema, WATERMARK_FRAMES } from './brand/storyboard/TasanWatermarkStudy';
 import { TasanLogo, TasanWatermark, TASAN_LOGO_DURATION } from './brand/TasanLogo';
 import { TasanLogoPreview, TasanLogoMatrix, TasanLogoV2Preview, TasanLogoCompare, PREVIEW_DURATION } from './brand/TasanLogoPreview';
 import { TasanSignatureLogo, TasanSignatureWatermark, SIG_DURATION } from './brand/TasanSignatureLogo';
@@ -115,6 +116,8 @@ export const Root: React.FC = () => {
 				<Composition id="TasanStoryboard" component={TasanStoryboard} schema={storyboardSchema} durationInFrames={STORYBOARD_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ fassung: 'B · Route', hintergrund: 'natur', notizen: true, originalTon: false }} />
 				{/* motion study step 1: S → ASA only (isolated checkpoint) - not approved */}
 				<Composition id="TasanCinematicFormation" component={TasanCinematicFormation} schema={formationSchema} durationInFrames={FORMATION_FRAMES} fps={30} width={1920} height={1080} defaultProps={{"fassung":"Motion Study" as const,"hintergrund":"natur" as const,"dauer":32,"versatzA2":5,"unschaerfe":1,"tiefe":1,"originalTon":true,"tnStart":75,"tnDauer":24,"tnVersatz":4,"tnTiefe":1,"sImpuls":8,"sDauer":24,"sBewegung":1,"sTiefe":1,"kamera":true,"kAnnaeherung":1,"kPerspektive":1,"kAuslauf":115,"licht":true,"lIntensitaet":1.5,"lFarbe":"neutral" as const,"lAkzent":1.5,"lAkzentFrame":108,"lAuslauf":24}} />
+				{/* watermark target state for the flight (static study) - not approved */}
+				<Composition id="TasanWatermarkStudy" component={TasanWatermarkStudy} schema={watermarkSchema} durationInFrames={WATERMARK_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ breite: 0.05, deckkraft: 0.7, randX: 0.02, randY: 0.02, hintergrund: 'natur-video' }} />
 			</Folder>
 		</>
 	);
