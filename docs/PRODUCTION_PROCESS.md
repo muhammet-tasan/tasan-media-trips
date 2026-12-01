@@ -32,13 +32,13 @@ Erfahrung aus Video 2 (NaturOparC): Route Check, Markenintro und die erste Playf
 | S5 | **Voice-over aufnehmen & anlegen** | Nutzer | Voice-over liegt im Schnitt (Claude hört nicht hin) | Schnitt trägt die Erzählung |
 | S6 | **Grafik-Plan** (informative Grafiken: Route Check, Cost/Trip/Planning Check, Intro/Wasserzeichen, Platz für den Review Check) | Claude schlägt Liste mit Timecodes vor (Katalog `docs/REMOTION_LIBRARY.md`), Nutzer gibt frei | `analysis/<slug>/GRAFIKPLAN.md`, je Grafik: Typ, Timecode, Dauer, Inhalt, freigegeben ja/nein | freigegebene Spezifikationen |
 | S7 | **Informationsgrafiken bauen** (Remotion, Prozess §13) und in CapCut importieren | Claude baut, Nutzer importiert | gerenderte Dateien in `out/<slug>/`, im Schnitt platziert | fertige Informationsgrafiken |
-| S8 | **Videoabschluss: TASAN Review Check + persönliches Fazit** | Claude: Google-Rezensionsanalyse, Auswahl, Inhaltskonzept (§14) → Nutzer: Freigabe + eigenes Fazit → Claude: Umsetzung nach §13 | `analysis/<slug>/REVIEW_CHECK.md` freigegeben (inkl. Fazit), Render in `out/<slug>/`, im Schnitt | Abschlussabschnitt |
+| S8 | **Videoabschluss: TASAN Review Check + persönliches Fazit** | Claude `/my-review-check`: Rezensionsanalyse, Fragen, Voice-over, Szenen (§14) → Nutzer: Freigabe + eigenes Fazit → Claude: Konfiguration der Komponente (§13 kurzer Pfad) | `analysis/<slug>/REVIEW_CHECK.md` freigegeben (inkl. Fazit), Render in `out/<slug>/`, im Schnitt | Abschlussabschnitt |
 | — | **Meilenstein: inhaltlich vollständige Fassung** (S3–S8 erledigt) | Nutzer bestätigt | Feld *Process step* nennt den Meilenstein | Video wäre veröffentlichbar, nur ohne Feinschliff |
 | S9 | **Feinschliff** — individuelle Szenenanimationen (Playful Documentary Overlays §12, dekorative Captions, Gags), Übergänge | Claude baut nach `/my-playful-animation` bzw. §13, Nutzer wählt Reihenfolge und baut ein | Dateien in `out/<slug>/overlays/final/`, Timecodes im Status | verfeinertes Video |
 | S10 | **Ton** — Musik, Ducking, Lautheit (komplett Aufgabe des Nutzers; Claude analysiert **kein** Audio) | Nutzer in CapCut | Nutzer meldet „Ton fertig“ | gemischter Ton |
 | S11 | **Thumbnail, Titel, Beschreibung, Kapitel, Tags** | Claude schlägt 3 Varianten vor, Nutzer entscheidet | `analysis/<slug>/PUBLISH.md` | Veröffentlichungspaket |
 | S12 | **Finale Prüfung & Export** (Privatsphäre §2, Tempo, Untertitel, Quellenangaben im Review Check — Ton prüft der Nutzer) | Claude `/my-review-roughcut` (finale Runde), Nutzer exportiert/lädt hoch | Prüfliste abgehakt | veröffentlicht |
-| S13 | **Rückblick** | Claude + Nutzer | neue Einträge in `docs/LEARNINGS.md`, Prozess ggf. angepasst, Registry-Status `done` | Prozess wird besser |
+| S13 | **Rückblick** (`/my-retrospective`) | Claude + Nutzer | neue Einträge in `docs/LEARNINGS.md`, Prozess ggf. angepasst, Registry-Status `done` | Prozess wird besser |
 
 *Umnummerierung 2026-12-01:* Bewertungsteil heißt jetzt „Review Check + Fazit“ (S8), neu ist S9 Feinschliff; Ton/Publish/Finale Prüfung/Rückblick rücken auf S10–S13 (vorher S9–S12). Ältere Einträge in Learnings/Session-Log nutzen die alten Nummern.
 
@@ -59,7 +59,7 @@ In dieser Reihenfolge prüfen; die erste zutreffende Regel bestimmt die Empfehlu
 - **S6:** Katalog prüfen (PRODUCTION_STANDARDS §6): nur Grafiken mit echtem Informationswert; je Grafik Pre-Build-Spezifikation (BROLL §12). Playful-/Szenenanimationen gehören **nicht** in S6, sondern in S9.
 - **S7, S8-Umsetzung, S9:** jede neue Remotion-Arbeit nach dem verbindlichen Entwicklungsprozess PRODUCTION_STANDARDS §13 (`/my-motion-design` + offizielle Remotion-Skills; vorher `/my-remotion-library`). Phasen bei einfachen Aufgaben zusammenfassen (§13 Pfade).
 - **Route Check (Standard in jedem Video, S7, darf vorgezogen werden):** Eingaben aus S0; Bau mit `python3 scripts/new-route-check.py <slug> …`, Composition in `src/Root.tsx`, Endbild prüfen, Zeiten nach Sprechtext in `route-check.json` → `timing` + `holdSeconds`. Details: `docs/BROLL_GUIDELINES.md` §13.
-- **S8 Review Check:** Methode PRODUCTION_STANDARDS §14 (Google-Eintrag, Gesamtbewertung, Anzahl, Datum; möglichst viele zugängliche Rezensionen; Themenanalyse; fünf entscheidungsrelevante Fragen mit je einer Rezension; Dokumentation und Grenzen in `analysis/<slug>/REVIEW_CHECK.md`). **Erst Inhalt freigeben lassen, dann gestalten.** Persönliches Fazit nie erfinden — gezielt nachfragen. Die Recherche darf schon nach S0 laufen; der Einbau erfolgt nach dem stehenden Schnitt.
+- **S8 Review Check:** mit `/my-review-check` (Regeln PRODUCTION_STANDARDS §14; Ergebnis `analysis/<slug>/REVIEW_CHECK.md`). Voraussetzungen: S0 vorhanden (sonst im Skill nachholen), Google-Eintrag eindeutig. **Erst Inhalt freigeben lassen, dann konfigurieren** (freigegebene Komponente = kurzer Pfad; bis zur ersten Freigabe der Komponente: §13 voller Pfad). Persönliches Fazit nie erfinden — gezielt nachfragen. Die Recherche darf schon nach S0 laufen; Timing nach dem Voice-over, Einbau nach dem stehenden Schnitt.
 - **S9 Playful-Animationen:** Stil `docs/PRODUCTION_STANDARDS.md` §12, Ablauf `/my-playful-animation`; Quelle sind die Marker des Nutzers im gespeicherten Entwurf (`analysis/<slug>/MARKER_ANALYSIS.md`); eine Animation pro Auftrag in der Reihenfolge des Nutzers; Timecodes nach dem Einbau im Status festhalten.
 - **Immer:** Privatsphäre (§2) prüfen; unsichere Beobachtungen als „nicht bestätigt“ kennzeichnen.
 
@@ -69,6 +69,25 @@ In dieser Reihenfolge prüfen; die erste zutreffende Regel bestimmt die Empfehlu
 - Neues Video: Registry-Zeile + Asset-Zeile + Videoabschnitt anlegen (Closeout Schritt 0); `analysis/<slug>/` anlegen; **mit S0 beginnen** (Besucheranalyse), S1 optional; wurde schon geschnitten, S0 nachholen und bei S2/S3 einsteigen.
 - Neue Erkenntnisse → `docs/LEARNINGS.md` (Closeout Schritt „Learnings“), nicht nur in den Chat.
 
-## Verfeinerung
+## Kontinuierliche Verbesserung (verbindlich, seit 2026-12-02)
 
-Der Prozess ist bewusst ein Gerüst, das mit jedem Video besser wird: Im Rückblick (S13) wird entschieden, ob Stufen zusammengelegt, umsortiert oder automatisiert werden, und diese Datei sowie `docs/LEARNINGS.md` werden angepasst — ohne dass Skills umgeschrieben werden müssen.
+Jedes Video soll besser werden **und** das Produktionssystem mit ihm. Zwei feste Zeitpunkte:
+
+**1. Nach jeder relevanten Arbeitsphase** (Ende einer Stufe, einer Freigabe-Iteration oder einer Session; Teil von `/my-daily-project-closeout` Schritt 3): kurz prüfen — Was hat gut funktioniert? Welche Probleme, unnötig aufwendigen Schritte, wiederholten Anweisungen des Nutzers, vermeidbaren Fehler, fehlenden Informationen gab es? Was ließe sich automatisieren, welcher Skill/Parameter/Baustein hat geholfen oder gefehlt, welche Entscheidung gilt künftig? **Eindeutig sinnvolle, allgemein gültige Verbesserungen sofort an der zuständigen Stelle umsetzen** (Tabelle unten) — nicht nur in den Learnings sammeln. Unklare oder größere Ideen → Backlog in `docs/LEARNINGS.md` → „Offene Verbesserungen“.
+
+**2. Nach Fertigstellung jedes Videos** (Stufe S13): strukturierte Retrospektive mit `/my-retrospective` — Produktionsablauf, Inhalt, Zuschauerperspektive, Recherche, Dramaturgie, Schnitt, Voice-over, Sounddesign, Motion Design, Remotion, Technik, Zeitaufwand, Wiederverwendbarkeit, Automatisierung, Zusammenarbeit; später YouTube-Kennzahlen (Zuschauerbindung und Abbruchstellen, Klickrate, Wiedergabedauer, Reaktionen). Belegtes und Vermutetes immer getrennt kennzeichnen.
+
+**Wohin eine Verbesserung gehört** (eine Regel = eine zentrale Quelle):
+| Art | Ort |
+|---|---|
+| videospezifische Erfahrung | `analysis/<slug>/`, Videoabschnitt in `PROJECT_STATUS.md` |
+| allgemeine Qualitätsregel | `docs/PRODUCTION_STANDARDS.md` (bzw. `BROLL_GUIDELINES.md` für Grafik-Details) |
+| Reihenfolge / Priorität | dieses Dokument |
+| verbesserter Arbeitsablauf | der zuständige Skill (`.claude/skills/…`; allgemeine Methoden im globalen Skill, z. B. `/my-motion-design`) |
+| wiederkehrende Ergebnisstruktur | Template beim Skill (`.claude/skills/<skill>/templates/`) |
+| deterministische Technik | Skript in `scripts/` |
+| wiederverwendbare Animation | Komponente + Katalog `docs/REMOTION_LIBRARY.md` |
+| bessere Standardeinstellungen | Preset/Baseline (`APPROVED_*`/`*_ENTWURF_*` Konstanten), nie stillschweigend überschreiben |
+| Erkenntnis, Tipp, Problem | `docs/LEARNINGS.md`; offene Ideen dort unter „Offene Verbesserungen“ |
+
+**Erhalten statt verlieren:** Vor jeder Stufe die Learnings der Stufe lesen (`/my-next-task`); freigegebene Standards und Baselines nur mit dokumentiertem Grund ändern (Grund + Datum an der Stelle der Regel); Widersprüche zwischen Dokumenten und Skills beim Bemerken sofort auflösen (eine Quelle behalten, die andere verweist); veraltete Anweisungen löschen statt ergänzen; keine Skills/Dateien auf Vorrat — erst wenn ein Ablauf praktisch erprobt ist.

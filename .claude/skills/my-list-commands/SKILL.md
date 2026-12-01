@@ -9,7 +9,7 @@ Lists all available project management commands.
 
 ## Custom Commands for TASAN MEDIA Trips
 
-This project includes nine specialized commands to streamline workflow:
+This project includes eleven specialized commands to streamline workflow:
 
 1. **`/my-project-status`** — Active video first (phase, resume point, next steps), then other videos; verified against git history
 
@@ -33,5 +33,9 @@ This project includes nine specialized commands to streamline workflow:
 8. **`/my-remotion-library`** — Central entry to our own Remotion components: without arguments a categorized overview (available / internal / planned); with a task it finds and reuses existing components before anything new is built. Catalog: `docs/REMOTION_LIBRARY.md`.
 
 9. **`/my-playful-animation`** — Builds one short playful overlay animation (animal gag, hint, short text) over real footage in the approved TASAN Playful Documentary Style (`PRODUCTION_STANDARDS` §12): understand the scene from the marker, cheap static tests, render with sound, transparent export, documentation.
+
+10. **`/my-review-check`** — TASAN Review Check for the active video: visitor research, Google review analysis, five decision-relevant visitor questions with one review each, voice-over and scene plan; stops at your content approval (then configures the approved Remotion component).
+
+11. **`/my-retrospective`** — Structured retrospective after a video is finished (stage S13): what worked, what cost time, evidence vs. assumption (YouTube metrics when available), and every improvement routed to its owning doc/skill/template/script/component.
 
 These commands maintain PROJECT_STATUS.md as architectural memory, ensuring continuity across sessions and handoffs.

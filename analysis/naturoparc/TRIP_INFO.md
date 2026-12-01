@@ -56,4 +56,4 @@ Quellen sind pro Aussage gekennzeichnet: **[G]** Google-Rezensionen (Analyse in 
 
 - Besuchsdatum laut Kameradateien: **2026-09-06** (DJI-Dateinamen `DJI_20260906…`).
 - Im Material bestätigt **[A]**: Schildkröten, Koi-Fütterung, schwarze Schwäne, Ziege, Storchennest (ohne sichtbare Belegung), Fische im Aquarium-Tunnel, schwimmender Otter, Aussichtsplattform, französische Lernstationen.
-- **Persönliche Einschätzung des Nutzers: noch nicht erfasst** — wird für das Fazit gezielt erfragt (`REVIEW_CHECK.md` → Teil C).
+- **Persönliche Einschätzung des Nutzers: noch nicht erfasst** — wird für das Fazit gezielt erfragt (`REVIEW_CHECK.md` → §11).

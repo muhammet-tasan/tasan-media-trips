@@ -36,8 +36,15 @@ Alle Kompositionen: Export-Standard `PRODUCTION_STANDARDS` §10 (4K UHD, 30 fps,
 - **Standard-Design (final, 2026-11-27):** Theme `editorial` ist der Default: Inter, Waldgrün/Graugrün/Terrakotta, linksbündiger Infoblock bei 8 % Breite ohne Container, `Icon`-SVGs, abgeschwächte Karte ohne Orts-Beschriftungen. Details und Maße: `BROLL_GUIDELINES` §14; Referenz-Config `NATUROPARC_ROUTE_CHECK_EDITORIAL_CONFIG` (`src/naturoparc/NaturoparcRouteCheck.tsx`, Composition `NaturoparcRouteCheckEditorial`).
 - **Wiederverwendbare Teile (intern):** Beat-System, Sterne, Count-up, Hintergrund → siehe §4, §6, §7, §8 und Refactoring-Liste.
 
+### 🧪 ReviewCheck — TASAN Review Check (ENTWURF v1, NICHT freigegeben; nicht in der Toolbox)
+- **Was:** Videoabschluss: Intro (Format, Ziel, Google-Bewertung mit Datum) → N Besucherfragen (Frage in Inter, Rezension als Beleg in Newsreader-Serif, Sterne, Quelle, optionaler Erkenntnistext) über eigenem Footage mit Fokuswechsel → persönliches Fazit (Platzhalter-Kennzeichnung). Drei Richtungen per `stil.variante`: `feldnotiz` (Papier-Notiz, Hauptvariante), `kino` (ohne Karte, Letterbox), `glas` (Milchglas).
+- **Pfad:** `src/review-check/` (`ReviewCheck.tsx`, `schema.ts` Zod-Schema mit Gruppen inhalt/layout/hintergrund/stil/timing/ton, `presets.ts` mit `STYLE_PRESETS`, `REVIEW_CHECK_ENTWURF_V1`, `reviewCheckTimeline`); Video-Wrapper `src/naturoparc/ReviewCheckNaturoparc.tsx`, Inhalt `src/naturoparc/review-check.json`; Hintergründe `python3 scripts/review-check/make-proxies.py <slug>` → `public/_footage/<slug>/review-check/` (gitignored).
+- **Dauer:** `calculateMetadata` aus Timing + Anzahl Fragen (NaturOparC 1455 Frames = 48,5 s). 1920×1080, Export `--scale=2`.
+- **Grenzen:** Entwurf; Ton nur vorbereitet (Dateipfade/Lautstärken, standardmäßig aus); Farben als Hex-Text (Farbwähler `zColor` bräuchte `@remotion/zod-types` als direkte Abhängigkeit); Studio kann die berechneten `defaultProps` nicht zurückschreiben (Baseline geschützt).
+- Nach Freigabe: `APPROVED_REVIEW_CHECK_V1` anlegen, Toolbox-Zeile + Status ✅.
+
 ### 📋 Weitere Sequenzen (Katalog `PRODUCTION_STANDARDS` §6)
-TASAN Review Check (Videoabschluss mit fünf Besucherfragen + Fazit, `PRODUCTION_STANDARDS` §14, S8; Inhalt NaturOparC in `analysis/naturoparc/REVIEW_CHECK.md`), Cost Check, Planning Check, Trip Check. Noch nicht gebaut — beim Bau als konfigurierbare Komponente mit `src/<slug>/<name>.json` anlegen.
+Cost Check, Planning Check, Trip Check. Noch nicht gebaut — beim Bau als konfigurierbare Komponente mit `src/<slug>/<name>.json` anlegen.
 
 ## 2. Intro- und Outro-Szenen
 

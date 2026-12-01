@@ -4,6 +4,7 @@ import { MulhouseRouteCheck } from './mulhouse-automobile-museum/MulhouseRouteCh
 import { MulhouseTripScore, MULHOUSE_TRIP_SCORE_DURATION } from './mulhouse-automobile-museum/MulhouseTripScore';
 import { NaturoparcRouteCheck, NaturoparcRouteCheckNoPlate, NaturoparcRouteCheckEditorial, NATUROPARC_ROUTE_CHECK_CONFIG } from './naturoparc/NaturoparcRouteCheck';
 import { routeCheckTimeline } from './route-check/RouteCheck';
+import { ReviewCheckNaturoparcCompositions } from './naturoparc/ReviewCheckNaturoparc';
 import { TasanBrandIntro, INTRO_DURATION } from './brand/TasanBrandIntro';
 import { TasanStyleframe, styleframeSchema } from './brand/styleframes/TasanStyleframe';
 import { TasanStoryboard, storyboardSchema, STORYBOARD_FRAMES } from './brand/storyboard/TasanStoryboard';
@@ -72,6 +73,8 @@ export const Root: React.FC = () => {
 				width={1920}
 				height={1080}
 			/>
+			{/* TASAN Review Check (ENTWURF v1, not approved): generic src/review-check/, content src/naturoparc/review-check.json */}
+			<ReviewCheckNaturoparcCompositions />
 			<Composition
 				id="MulhouseTripScore"
 				component={MulhouseTripScore}

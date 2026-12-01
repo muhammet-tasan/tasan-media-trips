@@ -10,7 +10,9 @@ This project creates YouTube trip videos combining DJI Pocket 3 footage, German 
 
 **Content before polish:** `docs/PRODUCTION_PROCESS.md` (stages S0–S13 + priority rules, used by `/my-next-task`) — the content-complete version (cut, narration, information graphics, Review Check + verdict) comes before decorative scene animations (stage S9).
 
-**Before planning a video's ending / Google reviews:** `docs/PRODUCTION_STANDARDS.md` §14 (TASAN Review Check: visitor research in S0, review analysis, five visitor questions, content approval before design, never invent quotes or the user's verdict).
+**Before planning a video's ending / Google reviews:** run `/my-review-check`; rules in `docs/PRODUCTION_STANDARDS.md` §14 (TASAN Review Check: visitor research in S0, review analysis, five visitor questions, quotes only from the original, content approval before design, never invent quotes or the user's verdict). Generic component `src/review-check/` (ENTWURF v1, not approved), content per video in `src/<slug>/review-check.json`.
+
+**Continuous improvement (binding):** after every relevant phase apply clear improvements directly in their owning place, after every video `/my-retrospective` — rules and routing table in `docs/PRODUCTION_PROCESS.md` → "Kontinuierliche Verbesserung".
 
 **Before any playful animation (animal gag, hint, short text over footage — polish stage S9):** read `docs/PRODUCTION_STANDARDS.md` §12 (TASAN Playful Documentary Style, approved 2026-11-29) and work via `/my-playful-animation`; reuse `src/components/playful/` and `scripts/playful/sfx_blocks.py`, no own colours/curves/sound recipes.
 

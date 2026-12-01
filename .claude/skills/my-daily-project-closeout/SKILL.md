@@ -38,7 +38,8 @@ Add one entry to `## Session Log (all videos, newest first)` at the top, tagged 
 - Standards or patterns established
 - Lessons learned or gotchas discovered
 
-### 3. Standards Extraction
+### 3. Standards Extraction (= phase-level improvement check, `docs/PRODUCTION_PROCESS.md` → "Kontinuierliche Verbesserung")
+- **Improvement check:** what worked, what was unnecessarily laborious, which instructions did the user have to repeat, which errors would a better standard have prevented, what information was missing, what could be automated, which parameters/components helped? Apply clear, general improvements **now** in their owning place (routing table in the process doc: standards, process, skill, template, script, component, baseline); unclear ones → `docs/LEARNINGS.md` → "Offene Verbesserungen".
 - **Learnings:** add every new insight, tip or trick from this session to `docs/LEARNINGS.md` (format and category headings there; one line each, with source and process stage). Skip nothing that would save time next video.
 - **Remotion library:** a component built/changed this session and approved by the user → is it registered in `docs/REMOTION_LIBRARY.md` (status, path, config, limits)? If not, add it now (`PRODUCTION_STANDARDS` §9)
 - Document any successful patterns found
