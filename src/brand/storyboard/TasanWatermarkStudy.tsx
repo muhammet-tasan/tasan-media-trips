@@ -5,16 +5,22 @@ import { Checkerboard, PLATE, WM } from '../styleframes/TasanStyleframe';
 
 /**
  * TASAN watermark — static target state for the later flight (study, not approved).
- * The original wordmark (same file as the approved styleframe), top left, no background, no effects.
- * All values are RELATIVE (fractions of frame width / height), so the same props work at 720p, 1080p and 4K.
- * `watermarkRect()` is the single source of the target geometry and can be reused by the flight animation.
+ * The original wordmark (same file as the approved styleframe), top left, no background, no animation.
+ * All sizes are RELATIVE (fractions of frame width / height; shadow in px of a 1920 frame), so the same props work at
+ * 720p, 1080p and 4K. `watermarkRect()` is the single source of the target geometry for the later flight.
+ *   Baseline      = first study (plain image)
+ *   A · Signature = clear white, optically slightly bolder (alpha dilation of the original raster), very soft shadow
+ *   B · Frosted   = same, with a very subtle silver-white vertical shading (satin, no gloss)
  */
 
 export const watermarkSchema = z.object({
+	variante: z.enum(['Baseline', 'A · Signature', 'B · Frosted']).describe('Gestaltungsvariante'),
 	breite: z.number().min(0.02).max(0.15).step(0.0025).describe('Wasserzeichenbreite (Anteil der Bildbreite)'),
 	deckkraft: z.number().min(0.2).max(1).step(0.01).describe('Deckkraft'),
 	randX: z.number().min(0).max(0.08).step(0.0025).describe('Horizontaler Randabstand (Anteil der Bildbreite)'),
 	randY: z.number().min(0).max(0.08).step(0.0025).describe('Vertikaler Randabstand (Anteil der Bildhöhe)'),
+	strichstaerke: z.number().min(0).max(1).step(0.05).describe('Optische Strichstärke (A/B; 1 = Striche ca. +40 %)'),
+	schatten: z.number().min(0).max(1).step(0.05).describe('Schattenintensität (A/B; weicher Trennschatten)'),
 	hintergrund: z.enum(['natur-video', 'natur', 'hell', 'dunkel', 'transparenz']).describe('Vorschauhintergrund (nicht Teil des Designs)'),
 });
 export type WatermarkProps = z.infer<typeof watermarkSchema>;
@@ -26,21 +32,67 @@ export const watermarkRect = (width: number, height: number, p: Pick<WatermarkPr
 	return { left: p.randX * width, top: p.randY * height, width: w, height: w * (WM.hLetters / WM.w) };
 };
 
-export const TasanWatermarkStudy: React.FC<WatermarkProps> = (p) => {
+const WORDMARK = 'brand/wordmark-original/tasan-wordmark.png';
+const STROKE = 20; // stroke thickness of the original letters in source px
+
+/** the watermark artwork (no preview background) — reusable by the flight */
+export const TasanWatermark: React.FC<Omit<WatermarkProps, 'hintergrund'>> = (p) => {
 	const { width, height } = useVideoConfig();
 	const r = watermarkRect(width, height, p);
+	if (p.variante === 'Baseline') {
+		return <Img src={staticFile(WORDMARK)} style={{ position: 'absolute', ...r, opacity: p.deckkraft }} />;
+	}
+	const sc = r.width / WM.w; // source px -> screen px
+	const k = width / 1920;
+	const dilate = 0.2 * STROKE * p.strichstaerke; // per side: +40 % stroke at 1
+	const shBlur = (1.4 * k) / sc; // soft separation shadow, ~1.4 px at 1080p
+	const shDy = (0.9 * k) / sc;
+	const P = Math.ceil(4 * shBlur + dilate + 4);
+	const frosted = p.variante === 'B · Frosted';
+	return (
+		<svg
+			style={{ position: 'absolute', left: r.left - P * sc, top: r.top - P * sc, width: (WM.w + 2 * P) * sc, height: (WM.hLetters + 2 * P) * sc, opacity: p.deckkraft, overflow: 'visible' }}
+			viewBox={`${-P} ${-P} ${WM.w + 2 * P} ${WM.hLetters + 2 * P}`}
+		>
+			<defs>
+				<filter id="wm-bold" x="-5%" y="-20%" width="110%" height="140%">
+					<feMorphology operator="dilate" radius={Math.max(0.001, dilate)} />
+				</filter>
+				<mask id="wm-shape" maskUnits="userSpaceOnUse" x={-P} y={-P} width={WM.w + 2 * P} height={WM.hLetters + 2 * P}>
+					<image href={staticFile(WORDMARK)} width={WM.w} height={WM.hLetters} filter={dilate > 0.01 ? 'url(#wm-bold)' : undefined} />
+				</mask>
+				<filter id="wm-shadow" x="-10%" y="-60%" width="120%" height="220%">
+					<feGaussianBlur stdDeviation={shBlur} />
+				</filter>
+				<linearGradient id="wm-frost" x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0" stopColor="#ffffff" />
+					<stop offset="0.5" stopColor="#eef1f4" />
+					<stop offset="1" stopColor="#c9d1d9" />
+				</linearGradient>
+			</defs>
+			{p.schatten > 0 && (
+				<g filter="url(#wm-shadow)" opacity={0.75 * p.schatten} transform={`translate(0 ${shDy})`}>
+					<rect x={-P} y={-P} width={WM.w + 2 * P} height={WM.hLetters + 2 * P} fill="#05080a" mask="url(#wm-shape)" />
+				</g>
+			)}
+			<rect x={-P} y={-P} width={WM.w + 2 * P} height={WM.hLetters + 2 * P} fill={frosted ? 'url(#wm-frost)' : '#fbfcfd'} mask="url(#wm-shape)" />
+		</svg>
+	);
+};
+
+export const TasanWatermarkStudy: React.FC<WatermarkProps> = ({ hintergrund, ...p }) => {
+	const { width, height } = useVideoConfig();
 	return (
 		<AbsoluteFill style={{ backgroundColor: '#000' }}>
 			{/* preview background — not part of the design */}
-			{p.hintergrund === 'transparenz' ? (
+			{hintergrund === 'transparenz' ? (
 				<Checkerboard />
-			) : p.hintergrund === 'natur-video' ? (
+			) : hintergrund === 'natur-video' ? (
 				<OffthreadVideo src={staticFile('_brandtest/busy.mp4')} muted style={{ width, height, objectFit: 'cover' }} />
 			) : (
-				<Img src={staticFile(PLATE[p.hintergrund])} style={{ width, height, objectFit: 'cover' }} />
+				<Img src={staticFile(PLATE[hintergrund])} style={{ width, height, objectFit: 'cover' }} />
 			)}
-			{/* the watermark */}
-			<Img src={staticFile('brand/wordmark-original/tasan-wordmark.png')} style={{ position: 'absolute', ...r, opacity: p.deckkraft }} />
+			<TasanWatermark {...p} />
 		</AbsoluteFill>
 	);
 };
