@@ -64,10 +64,17 @@ for i, f in enumerate(CHORD):
 nz = np.fft.irfft(np.fft.rfft(rng.standard_normal(N)) / np.sqrt(1 + (np.fft.rfftfreq(N, 1 / SR) / 900) ** 4), n=N)
 floor = np.sqrt((orig[int(4.4 * SR): int(4.9 * SR)].mean(axis=1) ** 2).mean()) * 0.12
 cont += nz / np.abs(nz).max() * floor * np.exp(-np.maximum(0, t - LAND) / 0.6)
-# landing: warm low bloom of the root (G1 + G2), soft 60 ms attack
+# landing tone (user choice 2026-12-02: variant B "warm tonal accent"): soft felt mallet on G2 + G3 + D4 + G4, low-passed
 tl = np.maximum(0, t - LAND)
-bloom_env = np.minimum(1, tl / 0.06) ** 2 * np.exp(-tl / 0.9) * (t >= LAND)
-cont += amps[97.5] * 0.6 * bloom_env * (np.sin(2 * np.pi * 48.75 * tl) + 0.8 * np.sin(2 * np.pi * 97.5 * tl + 0.5))
+on = t >= LAND
+mallet = np.zeros(N)
+for fq, am, dc in ((98.0, 1.0, 1.1), (196.0, 0.55, 0.8), (293.66, 0.32, 0.6), (392.0, 0.12, 0.45)):
+    mallet += am * (np.sin(2 * np.pi * fq * tl) + 0.5 * np.sin(2 * np.pi * fq * 1.003 * tl + 1.1)) * np.minimum(1, tl / 0.018) ** 2 * np.exp(-np.maximum(0, tl - 0.018) / dc) * on
+spl = np.fft.rfftfreq(N, 1 / SR)
+contact = np.fft.irfft(np.fft.rfft(rng.standard_normal(N)) / np.sqrt(1 + (spl / 900) ** 4), n=N)
+mallet += 0.25 * contact / np.abs(contact).max() * np.minimum(1, tl / 0.004) ** 2 * np.exp(-tl / 0.025) * on
+mallet = np.fft.irfft(np.fft.rfft(mallet) / np.sqrt(1 + (spl / 1800) ** 4), n=N)
+cont += amps[97.5] * 1.1 * mallet / np.abs(mallet).max()
 # level match: the re-synthesis holds the tonal partials only -> scale it to the original's RMS in 4.40–4.90 s (no dip)
 ref = orig[int(4.40 * SR): int(4.90 * SR)].mean(axis=1)
 mine = cont[int(4.40 * SR): int(4.90 * SR)]
