@@ -854,7 +854,7 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 					);
 				})()}
 				{/* one track: the untouched original, or original + musical continuation (landing = resolution of the chord) */}
-				{originalTon && abhoeren === 'Komplettes Intro' && <Audio src={staticFile(tonspur === 'Original' ? KLING_VIDEO_FILE : tonspur === 'Original verlängert' ? 'brand/audio/logo/tasan-intro-extended.wav' : landeklang === 'Keiner' ? 'brand/audio/logo/tasan-intro-continuous.wav' : 'brand/audio/logo/tasan-intro-bed.wav')} volume={(f) => lautstaerke * Math.max(0, Math.min(1, 1 - (f / 30 - ausblendenAb) / Math.max(0.1, (tonspur === 'Original' ? 5.04 : (FORMATION_FRAMES - 1) / 30) - ausblendenAb)))} />}
+				{originalTon && abhoeren === 'Komplettes Intro' && <Audio src={staticFile(tonspur === 'Original' ? KLING_VIDEO_FILE : tonspur === 'Original verlängert' ? 'brand/audio/logo/tasan-intro-extended.wav' : landeklang === 'Keiner' ? 'brand/audio/logo/tasan-intro-continuous.wav' : 'brand/audio/logo/tasan-intro-bed.wav')} volume={(f) => { const p = Math.max(0, Math.min(1, (f / 30 - ausblendenAb) / Math.max(0.1, (tonspur === 'Original' ? 5.04 : (FORMATION_FRAMES - 1) / 30) - ausblendenAb))); return p >= 1 ? 0 : lautstaerke * Math.pow(10, -2 * p); /* linear in dB: 0 → −40 dB = heard as evenly getting quieter */ }} />}
 				{landeklang !== 'Keiner' && <Audio src={staticFile(`brand/audio/logo/tasan-landing2-${landeklang.toLowerCase()}.wav`)} volume={landeLautstaerke} />}
 			</AbsoluteFill>
 		</>
