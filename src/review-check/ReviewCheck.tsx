@@ -44,22 +44,22 @@ const Background: React.FC<{ ctx: Ctx; src: string; start: number; blur: number;
 	const { fps } = useVideoConfig();
 	const { p, pal, W, H } = ctx;
 	const hg = p.hintergrund;
+	// transparent = graphics only (current standard): no footage, no colour plate, no grade, no blur, no vignette
+	if (hg.modus === 'transparent') return null;
 	const push = hg.zoom + hg.bewegung * clamp01(f / Math.max(1, blockFrames));
 	const filter = `brightness(${hg.helligkeit * (warm ? 1.03 : 1)}) saturate(${hg.saettigung}) ${warm ? 'sepia(0.12)' : ''} ${blur > 0.05 ? `blur(${blur * ctx.u}px)` : ''}`;
 	// blur needs a little overscan so the soft edge never shows the canvas
 	const scale = push * (1 + Math.min(0.06, blur * 0.004));
 	const style: React.CSSProperties = { position: 'absolute', width: W, height: H, objectFit: 'cover', filter, scale: String(scale) };
-	// transparent = overlay export (ProRes 4444): no footage and no colour plate; vignette and legibility shade stay as alpha
-	const transparent = hg.modus === 'transparent';
-	const ok = !transparent && hg.modus !== 'farbe' && fileExists(src);
+	const ok = hg.modus !== 'farbe' && fileExists(src);
 	return (
-		<AbsoluteFill style={{ backgroundColor: transparent ? undefined : pal.flaeche, overflow: 'hidden' }}>
+		<AbsoluteFill style={{ backgroundColor: pal.flaeche, overflow: 'hidden' }}>
 			{ok && hg.modus === 'video' && /\.(mp4|mov|webm)$/i.test(src) ? (
 				<OffthreadVideo src={staticFile(src)} muted trimBefore={Math.round(start * fps)} style={style} />
 			) : ok ? (
 				<Img src={staticFile(src)} style={style} />
 			) : null}
-			{!ok && !transparent && hg.modus !== 'farbe' && p.entwurfsHinweis && (
+			{!ok && hg.modus !== 'farbe' && p.entwurfsHinweis && (
 				<div style={{ position: 'absolute', left: 24, bottom: 18, fontFamily: INTER, fontSize: 16, color: '#FF9A3C' }}>Hintergrund fehlt: {src || '—'} (python3 scripts/review-check/make-proxies.py &lt;slug&gt;)</div>
 			)}
 			{hg.vignette > 0 && (
@@ -72,7 +72,7 @@ const Background: React.FC<{ ctx: Ctx; src: string; start: number; blur: number;
 /** Legibility gradient behind text: from the question corner, never a box. */
 const Shade: React.FC<{ ctx: Ctx; side: 'links' | 'rechts'; top?: boolean; amount: number }> = ({ ctx, side, top, amount }) => {
 	const a = ctx.p.hintergrund.abdunklung * amount;
-	if (a <= 0) return null;
+	if (a <= 0 || ctx.p.hintergrund.modus === 'transparent') return null; // full-frame effect: CapCut's job in overlays
 	const v = top ? 'to bottom' : 'to top';
 	const h = side === 'links' ? 'to right' : 'to left';
 	return (
@@ -479,10 +479,10 @@ const PaperGrain: React.FC<{ amount: number; mottle: boolean }> = ({ amount, mot
 );
 
 // ---------------------------------------------------------------- C · personal verdict
-const VerdictBlock: React.FC<{ ctx: Ctx; len: number; ueb: number }> = ({ ctx, len, ueb }) => {
+// Reference drafts only — the Review Check itself has no verdict (§14.4).
+const VerdictBlock: React.FC<{ ctx: Ctx; v: NonNullable<ReviewCheckProps['inhalt']['fazit']>; len: number; ueb: number }> = ({ ctx, v, len, ueb }) => {
 	const f = useCurrentFrame();
 	const { p, pal, u, W, H, dur } = ctx;
-	const v = p.inhalt.fazit;
 	const fadeIn = ENTER(ramp(f, 0, ueb));
 	const blurIn = interpolate(f, [0, ueb], [12, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 	const fadeOut = p.timing.ausblenden > 0 ? ramp(f, len - Math.round(p.timing.ausblenden * 30), Math.round(p.timing.ausblenden * 30)) : 0;
@@ -535,20 +535,40 @@ export const ReviewCheck: React.FC<ReviewCheckProps> = (p) => {
 	const tl = reviewCheckTimeline(p, fps);
 	const fragen = p.inhalt.fragen.slice(0, tl.n);
 	const label = p.inhalt.darstellung === 'frage' ? 'Frage' : 'Abschnitt';
+	const teil = p.ausgabe.teil;
+	const k = Math.min(Math.max(1, p.ausgabe.abschnitt), tl.n) - 1;
+	const fazit = p.inhalt.fazit;
 	return (
 		<AbsoluteFill style={{ backgroundColor: p.hintergrund.modus === 'transparent' ? undefined : '#000' }}>
-			<Sequence name="A · Intro" durationInFrames={tl.intro + tl.ueb}>
-				<IntroBlock ctx={ctx} len={tl.intro} ueb={tl.ueb} />
-			</Sequence>
-			{fragen.map((q, i) => (
-				<Sequence key={i} name={`B · ${label} ${i + 1}`} from={tl.fragenStarts[i]} durationInFrames={tl.lens[i] + tl.ueb}>
-					<QuestionBlock ctx={ctx} q={q} i={i} n={tl.n} len={tl.lens[i]} ueb={tl.ueb} last={false} />
+			{teil === 'intro' && (
+				<Sequence name="A · Intro" durationInFrames={tl.total}>
+					<IntroBlock ctx={ctx} len={tl.intro} ueb={tl.ueb} />
 				</Sequence>
-			))}
-			<Sequence name="C · Fazit" from={tl.fazitStart} durationInFrames={tl.fazit}>
-				<VerdictBlock ctx={ctx} len={tl.fazit} ueb={tl.ueb} />
-			</Sequence>
-			<SoundLayer p={p} starts={tl.fragenStarts} />
+			)}
+			{teil === 'abschnitt' && (
+				// standalone module: starts with its own fade-in, ends when its exit animation has finished
+				<Sequence name={`B · ${label} ${k + 1}`} durationInFrames={tl.total}>
+					<QuestionBlock ctx={ctx} q={fragen[k]} i={k} n={tl.n} len={tl.lens[k]} ueb={tl.ueb} last />
+				</Sequence>
+			)}
+			{teil === 'gesamt' && (
+				<>
+					<Sequence name="A · Intro" durationInFrames={tl.intro + tl.ueb}>
+						<IntroBlock ctx={ctx} len={tl.intro} ueb={tl.ueb} />
+					</Sequence>
+					{fragen.map((q, i) => (
+						<Sequence key={i} name={`B · ${label} ${i + 1}`} from={tl.fragenStarts[i]} durationInFrames={tl.lens[i] + tl.ueb}>
+							<QuestionBlock ctx={ctx} q={q} i={i} n={tl.n} len={tl.lens[i]} ueb={tl.ueb} last={!fazit && i === tl.n - 1} />
+						</Sequence>
+					))}
+					{fazit && (
+						<Sequence name="C · Fazit (nur Referenz)" from={tl.fazitStart} durationInFrames={tl.fazit}>
+							<VerdictBlock ctx={ctx} v={fazit} len={tl.fazit} ueb={tl.ueb} />
+						</Sequence>
+					)}
+				</>
+			)}
+			<SoundLayer p={p} starts={teil === 'gesamt' ? tl.fragenStarts : []} />
 			{p.entwurfsHinweis && (
 				<div style={{ position: 'absolute', top: 18 * ctx.u, right: 22 * ctx.u, background: 'rgba(255,138,42,0.92)', color: '#1B1208', fontFamily: INTER, fontWeight: 700, fontSize: 15 * ctx.u, letterSpacing: '0.1em', padding: `${4 * ctx.u}px ${10 * ctx.u}px`, borderRadius: 4 * ctx.u }}>
 					{p.entwurfsText}

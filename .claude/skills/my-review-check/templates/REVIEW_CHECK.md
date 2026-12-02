@@ -1,7 +1,7 @@
 # <Ziel> — TASAN Review Check (Version <n>, Stand <JJJJ-MM-TT>)
 
 Methode: `docs/PRODUCTION_STANDARDS.md` §14 · Ablauf: `/my-review-check` · Besucheranalyse: `TRIP_INFO.md`.
-**Status:** <Inhalt zur Freigabe | Inhalt freigegeben am … | konfiguriert/exportiert>. Fazit: <Platzhalter | vom Nutzer am …>.
+**Status:** <Inhalt zur Freigabe | Inhalt freigegeben am … | konfiguriert/exportiert>. (Kein persönliches Fazit — ergänzt der Nutzer bei Bedarf in CapCut.)
 
 ## 1. Datengrundlage
 | Feld | Wert |
@@ -56,7 +56,7 @@ Werbe-Test: Könnte die Auswahl so als Werbung stehen? → …
 - **Google-Relevanz:** Rang n in „Relevanteste“ (Oberflächensprache) · Hilfreich n
 - **Begründung:** …
 - **Voice-over:** … (Einordnung, ~11–15 Wörter, liest nicht das Zitat, wiederholt nicht die Überschrift)
-- **Szene:** Rohclip + Start · Kartenseite (Motiv frei?)
+- **Szenenvorschlag für CapCut:** Rohclip + Start · Kartenseite (typisches Motiv frei?)
 **Reserven:** …
 
 ## 7. Ergänzende Erkenntnisse (ohne Karte)
@@ -69,7 +69,7 @@ Werbe-Test: Könnte die Auswahl so als Werbung stehen? → …
 
 ## 10. Verbleibende Recherchegrenzen
 
-## 11. Fragen an den Nutzer für das persönliche Fazit
+## 11. Offene Fragen an den Nutzer
 
 ## 12. Remotion
-Komposition, Konfiguration `src/<slug>/review-check.json`, Proxies, Status.
+Kompositionen (gesamt + Module), Konfiguration `src/<slug>/review-check.json`, Exporte (`scripts/review-check/export.py`), Status.

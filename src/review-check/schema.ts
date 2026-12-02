@@ -30,6 +30,10 @@ export const frageSchema = z.object({
 export const reviewCheckSchema = z.object({
 	entwurfsHinweis: z.boolean().describe('Kennzeichnung „ENTWURF“ oben rechts (vor dem Export ausschalten)'),
 	entwurfsText: z.string().describe('Text der Entwurfskennzeichnung'),
+	ausgabe: z.object({
+		teil: z.enum(['gesamt', 'intro', 'abschnitt']).describe('Was diese Komposition zeigt: gesamter Review Check · nur Intro · nur ein Abschnitt (modularer Export)'),
+		abschnitt: z.number().int().min(1).max(7).step(1).describe('Nummer des Abschnitts (bei teil = abschnitt)'),
+	}),
 	inhalt: z.object({
 		ziel: z.string().describe('Name des Ausflugsziels'),
 		ort: z.string().describe('Ort / Region (Unterzeile im Intro)'),
@@ -42,6 +46,8 @@ export const reviewCheckSchema = z.object({
 		darstellung: z.enum(['ueberschrift', 'frage', 'erkenntnis']).describe('Was über der Rezension steht: redaktionelle Überschrift · Besucherfrage · Erkenntnis als Satz'),
 		anzahlFragen: z.number().int().min(1).max(7).step(1).describe('Anzahl der Abschnitte/Rezensionen (in Reihenfolge)'),
 		fragen: z.array(frageSchema).describe('Abschnitte: Überschrift/Frage/Erkenntnis mit je einer Rezension als Beleg'),
+		// Not part of the Review Check (user decision 2026-12-02: a personal verdict is added in CapCut if wanted).
+		// Only the reference drafts v1–v3 still carry it; without `fazit` the composition ends after the last review.
 		fazit: z.object({
 			kennung: z.string().describe('Kennung, z. B. „Unser Fazit“'),
 			text: z.string().describe('Persönliches Fazit (nur bestätigte eigene Erfahrung!)'),
@@ -49,7 +55,7 @@ export const reviewCheckSchema = z.object({
 			platzhalter: z.boolean().describe('Fazit als Platzhalter kennzeichnen (orangefarbener Rahmen)'),
 			hintergrund: z.string().describe('Hintergrunddatei für das Fazit'),
 			hintergrundStart: z.number().min(0).max(60).step(0.1).describe('Startposition (Sekunden)'),
-		}),
+		}).optional().describe('Nur Referenzentwürfe — kein Bestandteil des Review Checks'),
 		introHintergrund: z.string().describe('Hintergrunddatei für das Intro'),
 		introHintergrundStart: z.number().min(0).max(60).step(0.1).describe('Startposition (Sekunden)'),
 	}),
@@ -78,7 +84,7 @@ export const reviewCheckSchema = z.object({
 		nameModus: z.enum(['vorname-weich', 'vorname-initial', 'initialen', 'weich', 'aus']).describe('Verfassername: Vorname + weichgezeichnete Nachnamen-Maske · Vorname + Initial · Initialen · ganz weichgezeichnet · aus'),
 	}),
 	hintergrund: z.object({
-		modus: z.enum(['video', 'bild', 'farbe', 'transparent']).describe('Hintergrund: eigenes Video, Bild, Farbfläche oder transparent (nur für den Overlay-Export als ProRes 4444; Footage, Farbkorrektur und Fokuswechsel liegen dann in CapCut)'),
+		modus: z.enum(['video', 'bild', 'farbe', 'transparent']).describe('Hintergrund: eigenes Video, Bild, Farbfläche oder transparent = nur Grafik, keine vollflächigen Effekte (kein Footage, keine Abdunklung, keine Vignette, keine Unschärfe) — Standard; Footage und Hintergrundeffekte macht CapCut)'),
 		helligkeit: z.number().min(0.4).max(1.3).step(0.01).describe('Helligkeit des Hintergrunds'),
 		saettigung: z.number().min(0).max(1.4).step(0.01).describe('Farbsättigung des Hintergrunds'),
 		abdunklung: z.number().min(0).max(1).step(0.01).describe('Lesbarkeits-Verlauf hinter Text (0 = aus)'),

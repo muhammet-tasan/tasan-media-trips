@@ -1,5 +1,5 @@
 {
-  "_hinweis": "TASAN Review Check NaturOparC — Inhalt v4 (redaktionelle Erkenntnisse statt Fragen), ENTWURF, inhaltlich noch nicht freigegeben. Quellen, Auswahl und Begründungen: analysis/naturoparc/REVIEW_CHECK.md §14. Zitate wörtlich (Deutsch) bzw. eigene, gekennzeichnete Übersetzung des Originals. Verfasser: öffentlicher Vorname laut Google-Profil + nur die Zeichenzahl des Nachnamens (der Nachname wird nie gespeichert oder gezeigt). Fazit = Platzhalter, nie erfinden.",
+  "_hinweis": "TASAN Review Check NaturOparC — Inhalt v4 (redaktionelle Erkenntnisse statt Fragen), ENTWURF, inhaltlich noch nicht freigegeben. Quellen, Auswahl und Begründungen: analysis/naturoparc/REVIEW_CHECK.md §14. Zitate wörtlich (Deutsch) bzw. eigene, gekennzeichnete Übersetzung des Originals. Verfasser: öffentlicher Vorname laut Google-Profil + nur die Zeichenzahl des Nachnamens (der Nachname wird nie gespeichert oder gezeigt). Kein persönliches Fazit (nicht Teil des Review Checks; bei Bedarf ergänzt es der Nutzer in CapCut).",
   "inhalt": {
     "ziel": "NaturOparC",
     "ort": "Hunawihr · Elsass",
@@ -103,25 +103,45 @@
         "voiceOverDauer": 0
       }
     ],
-    "fazit": {
-      "kennung": "Unser Fazit",
-      "text": "PLATZHALTER – euer persönliches Fazit folgt nach euren Antworten (Für wen? Lohnt es sich? Was hat den Kindern gefallen?).",
-      "empfehlung": "PLATZHALTER – kurze Empfehlung oder Einschränkung",
-      "platzhalter": true,
-      "hintergrund": "_footage/naturoparc/review-check/fazit-rueckweg.mp4",
-      "hintergrundStart": 0
-    },
     "introHintergrund": "_footage/naturoparc/review-check/intro-storchennest.mp4",
     "introHintergrundStart": 0
   },
   "proxies": {
-    "_hinweis": "Quelle für scripts/review-check/make-proxies.py: Rohclip-Nummer, Start im Rohclip (s), Länge (s). Proxies liegen in public/_footage/ (gitignored, nie committen).",
-    "intro-storchennest": { "clip": "0039", "start": 64, "dauer": 14 },
-    "q1-trittsteine": { "clip": "0052", "start": 6, "dauer": 14 },
-    "q2-schwaene": { "clip": "0041", "start": 11, "dauer": 14 },
-    "q3-otter": { "clip": "0037", "start": 1.5, "dauer": 12 },
-    "q4-schatten": { "clip": "0042", "start": 1, "dauer": 14 },
-    "q5-eingang": { "clip": "0002", "start": 0, "dauer": 14 },
-    "fazit-rueckweg": { "clip": "0056", "start": 12, "dauer": 14 }
+    "_hinweis": "Quelle für scripts/review-check/make-proxies.py: Rohclip-Nummer, Start im Rohclip (s), Länge (s). Proxies liegen in public/_footage/ (gitignored, nie committen). Nur noch für die Referenzentwürfe (EntwurfV1–V3); der aktuelle Review Check ist transparent, das Footage wählt der Nutzer in CapCut.",
+    "intro-storchennest": {
+      "clip": "0039",
+      "start": 64,
+      "dauer": 14
+    },
+    "q1-trittsteine": {
+      "clip": "0052",
+      "start": 6,
+      "dauer": 14
+    },
+    "q2-schwaene": {
+      "clip": "0041",
+      "start": 11,
+      "dauer": 14
+    },
+    "q3-otter": {
+      "clip": "0037",
+      "start": 1.5,
+      "dauer": 12
+    },
+    "q4-schatten": {
+      "clip": "0042",
+      "start": 1,
+      "dauer": 14
+    },
+    "q5-eingang": {
+      "clip": "0002",
+      "start": 0,
+      "dauer": 14
+    },
+    "fazit-rueckweg": {
+      "clip": "0056",
+      "start": 12,
+      "dauer": 14
+    }
   }
 }

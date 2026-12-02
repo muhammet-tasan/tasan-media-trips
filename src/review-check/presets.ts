@@ -47,6 +47,7 @@ const TON_AUS: ReviewCheckProps['ton'] = { aktiv: false, introSound: '', ueberga
 export const REVIEW_CHECK_ENTWURF_V1: Omit<ReviewCheckProps, 'inhalt'> = {
 	entwurfsHinweis: true,
 	entwurfsText: 'ENTWURF v1 · NICHT FREIGEGEBEN',
+	ausgabe: { teil: 'gesamt', abschnitt: 1 },
 	layout: {
 		variante: 'auto', kartenSeite: 'wechselnd', fragePosition: 'unten', kartenHoehe: 0.22, kartenBreite: 0.34, kartenSkalierung: 1,
 		innenabstand: 46, abstand: 18, textAusrichtung: 'links', frageGroesse: 70, zitatGroesse: 46, zeilenabstand: 1.22,
@@ -76,6 +77,7 @@ export const REVIEW_CHECK_ENTWURF_V1: Omit<ReviewCheckProps, 'inhalt'> = {
 export const REVIEW_CHECK_ENTWURF_V2: Omit<ReviewCheckProps, 'inhalt'> = {
 	entwurfsHinweis: true,
 	entwurfsText: 'ENTWURF v2 · NICHT FREIGEGEBEN',
+	ausgabe: { teil: 'gesamt', abschnitt: 1 },
 	layout: {
 		variante: 'auto', kartenSeite: 'wechselnd', fragePosition: 'unten', kartenHoehe: 0.14, kartenBreite: 0.33, kartenSkalierung: 1.18,
 		innenabstand: 42, abstand: 16, textAusrichtung: 'links', frageGroesse: 74, zitatGroesse: 43, zeilenabstand: 1.24,
@@ -106,6 +108,18 @@ export const REVIEW_CHECK_ENTWURF_V3: Omit<ReviewCheckProps, 'inhalt'> = {
 	timing: { ...REVIEW_CHECK_ENTWURF_V2.timing, haltezeitKorrektur: -1 },
 };
 
+/**
+ * ENTWURF v4 (2026-12-02) — the CURRENT Review Check: graphics only, transparent (user decision: backgrounds are chosen
+ * and placed in CapCut; Remotion delivers footage-independent, modular overlays). Identical to v3 in design and timing;
+ * `hintergrund.modus` 'transparent' drops footage, grade, focus blur, full-frame shade and vignette. No personal verdict
+ * (the content has no `fazit`): the sequence ends with the exit animation of the last review. NOT approved.
+ */
+export const REVIEW_CHECK_ENTWURF_V4: Omit<ReviewCheckProps, 'inhalt'> = {
+	...REVIEW_CHECK_ENTWURF_V3,
+	entwurfsText: 'ENTWURF v4 · TRANSPARENT · NICHT FREIGEGEBEN',
+	hintergrund: { ...REVIEW_CHECK_ENTWURF_V3.hintergrund, modus: 'transparent' },
+};
+
 /** Fills optional section fields so older content files (e.g. v1 content) keep working with the v2 schema. */
 export const normalizeFrage = (q: Partial<Frage> & Pick<Frage, 'zitat' | 'sterne'>): Frage => ({
 	ueberschrift: '', frage: '', erkenntnis: '', kennzeichnung: '', autor: '', autorVorname: '', autorNachnameLaenge: 0, datum: '',
@@ -122,8 +136,18 @@ export const haltezeit = (q: Frage, t: ReviewCheckProps['timing']) => {
 	return Math.max(2, base + t.haltezeitKorrektur);
 };
 
-/** Block timeline in frames: intro, one block per shown section (individual length), verdict. Each block overlaps the next by `uebergang`. */
-export const reviewCheckTimeline = (p: Pick<ReviewCheckProps, 'inhalt' | 'timing'>, fps = 30) => {
+/** Frames after a block's nominal end until its exit animation has finished (exit starts 10 frames before, lasts 14). */
+export const exitTail = (t: ReviewCheckProps['timing']) => {
+	const d = (frames: number) => Math.max(1, Math.round(frames / t.geschwindigkeit));
+	return Math.max(0, d(14) - d(10)) + 1;
+};
+
+/**
+ * Block timeline in frames: intro, one block per shown section (individual length), optional verdict (reference drafts
+ * only). Each block overlaps the next by `uebergang`. Without a verdict the sequence ends when the last review's exit
+ * animation has finished — no empty frames. `ausgabe` (intro / one section) gives the length of a standalone module.
+ */
+export const reviewCheckTimeline = (p: Pick<ReviewCheckProps, 'inhalt' | 'timing'> & Partial<Pick<ReviewCheckProps, 'ausgabe'>>, fps = 30) => {
 	const t = p.timing;
 	const n = Math.max(1, Math.min(p.inhalt.anzahlFragen, p.inhalt.fragen.length));
 	const intro = Math.round(t.intro * fps);
@@ -132,10 +156,16 @@ export const reviewCheckTimeline = (p: Pick<ReviewCheckProps, 'inhalt' | 'timing
 		const vo = q.voiceOverDauer > 0 ? Math.round((q.voiceOverDauer + 0.6) * fps) : 0;
 		return Math.max(card, vo);
 	});
-	const fazit = Math.round(t.fazit * fps);
+	const hasFazit = !!p.inhalt.fazit;
+	const fazit = hasFazit ? Math.round(t.fazit * fps) : 0;
 	const ueb = Math.round(t.uebergang * fps);
+	const tail = exitTail(t);
 	const fragenStarts: number[] = [];
 	let at = intro;
 	for (const len of lens) { fragenStarts.push(at); at += len; }
-	return { n, intro, lens, fazit, ueb, fragenStarts, fazitStart: at, total: at + fazit };
+	const gesamt = hasFazit ? at + fazit : at + tail;
+	const a = p.ausgabe;
+	const k = a ? Math.min(Math.max(1, a.abschnitt), n) - 1 : 0;
+	const total = !a || a.teil === 'gesamt' ? gesamt : a.teil === 'intro' ? intro + tail : lens[k] + tail;
+	return { n, intro, lens, fazit, hasFazit, ueb, tail, fragenStarts, fazitStart: at, gesamt, total };
 };

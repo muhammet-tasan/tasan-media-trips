@@ -151,6 +151,7 @@ Prinzipien: Voice-over sagt die **Erkenntnis**, die Karte zeigt den **Beleg** �
 - Ob es deutsche Zusatztexte im Park gibt, ist nicht geprüft; Öffnungsdaten 2027 nicht verifiziert.
 
 ## 11. Fragen an euch für das persönliche Fazit (nichts wird erfunden)
+**Entfällt (Nutzerentscheid 2026-12-02):** Der Review Check enthält kein persönliches Fazit; ein Fazit ergänzt der Nutzer bei Bedarf selbst in CapCut. Die Fragen bleiben nur als Notiz für den Hauptteil des Videos.
 1. Würdet ihr wieder hingehen — und mit wem?
 2. Was hat euren Kindern am besten gefallen (Tier, Station, Moment)? Gab es Langeweile?
 3. Wie lange wart ihr am 6. September dort? Habt ihr eine Fütterung/Vorführung gesehen?
@@ -379,3 +380,22 @@ Nutzer: Entwurf gefällt grundsätzlich; jede Rezension standardmäßig 1 s (30 
 Lesefenster = Haltezeit − ca. 0,75 s (Zitat einblenden, Ausblendung). Alle unter 20 Z/s (übliche Obergrenze für Untertitel), aber knapper als v2 (~16 Z/s); dazu kommt der Überschrift-Vorlauf von 1,3 s. Falls ein Zitat im Studio zu kurz wirkt: nur diesen Abschnitt über `dauer` verlängern.
 
 **Export vorbereitet, nicht ausgeführt:** `scripts/review-check/export.py` (`mp4` deckend mit Footage 4K · `alpha` transparentes Overlay ProRes 4444 · `alpha-test` · `check`). **Alpha-Test gerendert** (nur Abschnitt 1, Frames 150–364): `out/naturoparc/review-check/ReviewCheck-NaturOparC-Transparent_alpha-test.mov` — ProRes 4444 (Profil 4), `yuva444p12le`, 1920×1080, 30 fps, 7,17 s, ohne Ton, 642 MB; Alpha 0…255, Bild 120: 18 % deckend (Karte, Überschrift), 82 % weich (Schatten, Abdunklung, Vignette). Keine Farbraum-Kennzeichnung im ProRes. In CapCut zu prüfen: Hintergrund durchsichtig, Kartenkanten sauber, Schatten und Abdunklung ohne Rand/Stufen, Namensmaske weich, Kartenfarbe wie im Studio.
+
+### 14.11 Entwurf v4 — transparent, ohne Fazit, modular exportierbar (2026-12-02)
+Nutzer: Fazit vollständig entfernen; nur noch die transparente Version (Footage, Hintergrundeffekte, Voice-over, Musik, Abmischung in CapCut); Exporte optimieren; modular exportieren; Timing und Gestaltung unverändert.
+- **Fazit entfernt** — in der Komposition, nicht nur im Inhalt: `review-check.json` ohne `fazit`, die Zeitachse rechnet ohne Fazit; Ende = Ausblendung der letzten Rezension. Nur die Referenzen v1–v3 zeigen den alten Platzhalter.
+- **Transparent:** Preset `REVIEW_CHECK_ENTWURF_V4` (= v3 + `hintergrund.modus` „transparent“): kein Footage, keine Farbkorrektur, keine Unschärfe, kein Abdunklungsverlauf, keine Vignette. Geprüft: außerhalb von Karte, Überschrift, Fortschritt und Intro-Text Alpha exakt 0.
+- **Dauer (Studio `ReviewCheck-NaturOparC`): 1270 Frames = 42,33 s** (v3 mit Fazit: 52,17 s).
+
+| Teil | im Gesamtablauf | als Modul (inkl. sauberer Ausblendung) |
+|---|---|---|
+| Intro | 0–149 (5,00 s; Abschnitt 1 blendet ab Frame 150 über) | 155 Frames = 5,17 s |
+| 1 Am schönsten mit kleinen Kindern | 150–343 (194 Frames = 6,47 s) | 199 = 6,63 s |
+| 2 Heimische Tiere statt Exoten | 344–571 (228 = 7,60 s) | 233 = 7,77 s |
+| 3 Viel Schatten, auch im Hochsommer | 572–782 (211 = 7,03 s) | 216 = 7,20 s |
+| 4 Mit Kindern kein Kurzbesuch | 783–1043 (261 = 8,70 s) | 266 = 8,87 s |
+| 5 Beim Preis scheiden sich die Geister | 1044–1269 (221 + 5 Frames Ausblendung = 7,53 s) | 226 = 7,53 s |
+
+- **Szenen aus §14.3** sind nur noch Vorschläge für den Schnitt in CapCut.
+- **Export:** siehe `docs/REMOTION_LIBRARY.md` (Formatvergleich) und `scripts/review-check/export.py`; Testdateien: `out/naturoparc/review-check/naturoparc-review-check_00-intro_1080p.mov`, `…_01-am-schoensten-mit-kleinen-kindern_1080p.mov` (ProRes 4444, 8-Bit-Alpha, bt709) und `…/vergleich/…_1080p_vp9.webm`. CapCut-Test offen.
+- **Hinweis Lesbarkeit:** Ohne die frühere Abdunklung hängt die Lesbarkeit der weißen Überschrift auf hellem Footage vom Textschatten ab — in CapCut ggf. Clip abdunkeln oder dunkler wählen (gestalterische Frage für die Freigabe).
