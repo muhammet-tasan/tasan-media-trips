@@ -63,8 +63,8 @@ export const formationSchema = z.object({
 	ankDauer: z.number().int().min(8).max(30).step(1).describe('Ankunft: Dauer pro Buchstabengruppe (Frames)'),
 	ankVersatz: z.number().int().min(0).max(8).step(1).describe('Ankunft: Versatz T/N gegenüber den A (Frames)'),
 	// sound: the untouched original, or ONE continuous track (original + musical continuation, scripts/brand/make-continuous-sound.py)
-	tonspur: z.enum(['Original', 'Durchgehend (neu)']).describe('Tonspur: Originalton oder durchgehende neue Tonspur mit musikalischer Fortsetzung'),
-	ausblendenAb: z.number().min(0).max(6.5).step(0.1).describe('Ton wird ab dieser Sekunde linear leiser (bis Ende Originalton 5.04 s)'),
+	tonspur: z.enum(['Original', 'Original verlängert', 'Durchgehend (neu)']).describe('Tonspur: Originalton oder durchgehende neue Tonspur mit musikalischer Fortsetzung'),
+	ausblendenAb: z.number().min(0).max(6.5).step(0.1).describe('Ton wird ab dieser Sekunde linear leiser (bis Szenenende 6:19; bei reinem Original bis 5.04 s)'),
 	landeklang: z.enum(['Keiner', 'Organic', 'Cinematic', 'Futuristic']).describe('Landeklang (eigene Spur ab f148.6): Organic = Modal + Granular, Cinematic = Hall-Faltung + Sub, Futuristic = FM + Ping-Pong-Delay'),
 	landeLautstaerke: z.number().min(0).max(1).step(0.05).describe('Lautstärke des Landeklangs'),
 	abhoeren: z.enum(['Komplettes Intro', 'Nur Landeklang']).describe('Nur Landeklang = Grundton stumm, Landeklang isoliert anhören'),
@@ -854,7 +854,7 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 					);
 				})()}
 				{/* one track: the untouched original, or original + musical continuation (landing = resolution of the chord) */}
-				{originalTon && abhoeren === 'Komplettes Intro' && <Audio src={staticFile(tonspur === 'Original' ? KLING_VIDEO_FILE : landeklang === 'Keiner' ? 'brand/audio/logo/tasan-intro-continuous.wav' : 'brand/audio/logo/tasan-intro-bed.wav')} volume={(f) => lautstaerke * Math.max(0, Math.min(1, 1 - (f / 30 - ausblendenAb) / Math.max(0.1, 5.04 - ausblendenAb)))} />}
+				{originalTon && abhoeren === 'Komplettes Intro' && <Audio src={staticFile(tonspur === 'Original' ? KLING_VIDEO_FILE : tonspur === 'Original verlängert' ? 'brand/audio/logo/tasan-intro-extended.wav' : landeklang === 'Keiner' ? 'brand/audio/logo/tasan-intro-continuous.wav' : 'brand/audio/logo/tasan-intro-bed.wav')} volume={(f) => lautstaerke * Math.max(0, Math.min(1, 1 - (f / 30 - ausblendenAb) / Math.max(0.1, (tonspur === 'Original' ? 5.04 : (FORMATION_FRAMES - 1) / 30) - ausblendenAb)))} />}
 				{landeklang !== 'Keiner' && <Audio src={staticFile(`brand/audio/logo/tasan-landing2-${landeklang.toLowerCase()}.wav`)} volume={landeLautstaerke} />}
 			</AbsoluteFill>
 		</>

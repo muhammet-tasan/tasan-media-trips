@@ -20,6 +20,9 @@ SR, FPS, FRAMES = 48000, 30, 200
 N = int(round(FRAMES / FPS * SR))
 XF0, XF1 = 4.70, 4.95  # cross-fade window
 LAND = 148.6 / FPS  # arrival
+# --flat (user decision 2026-12-02): plain sustained continuation of the original chord - no resolution, no landing
+# tone, no decay, no level envelope; the composition fades it out linearly (prop ausblendenAb) to the scene end
+FLAT = len(sys.argv) > 3 and sys.argv[3] == '--flat'
 rng = np.random.default_rng(5)
 
 w = wave.open(sys.argv[1])
@@ -47,14 +50,14 @@ def partial(f, a, decay, phase):
     # two slightly detuned voices + slow drift = alive, not a test tone
     drift = 1 + 0.0015 * np.sin(2 * np.pi * 0.37 * t + phase)
     y = np.sin(2 * np.pi * f * np.cumsum(drift) / SR + phase) + 0.6 * np.sin(2 * np.pi * f * 1.0025 * t + 2 * phase)
-    return a / 1.6 * y * np.exp(-np.maximum(0, t - LAND) / decay)
+    return a / 1.6 * y * (1.0 if FLAT else np.exp(-np.maximum(0, t - LAND) / decay))
 
 
 cont = np.zeros(N)
 for i, f in enumerate(CHORD):
     a = amps[f]
     decay = 1.25 * (196 / max(f, 196)) ** 0.6  # higher partials die sooner
-    if f == 440.0:  # suspended 9th: resolves onto the root at the landing
+    if f == 440.0 and not FLAT:  # suspended 9th: resolves onto the root at the landing
         g = 1 - np.clip((t - LAND + 0.04) / 0.22, 0, 1) ** 2
         cont += partial(f, a, decay, i) * g
         cont += partial(392.5, a * 0.8, decay * 1.2, i + 5) * np.clip((t - LAND + 0.04) / 0.22, 0, 1) ** 2
@@ -63,7 +66,7 @@ for i, f in enumerate(CHORD):
 # soft noise floor like the original's (low-passed), fading with the chord
 nz = np.fft.irfft(np.fft.rfft(rng.standard_normal(N)) / np.sqrt(1 + (np.fft.rfftfreq(N, 1 / SR) / 900) ** 4), n=N)
 floor = np.sqrt((orig[int(4.4 * SR): int(4.9 * SR)].mean(axis=1) ** 2).mean()) * 0.12
-cont += nz / np.abs(nz).max() * floor * np.exp(-np.maximum(0, t - LAND) / 0.6)
+cont += nz / np.abs(nz).max() * floor * (1.0 if FLAT else np.exp(-np.maximum(0, t - LAND) / 0.6))
 # landing tone (user choice 2026-12-02: "cinematic soft"): a soft, deep cinematic touch-down — a low sub "whoomp" whose
 # pitch settles 70 -> 49 Hz (G1), slow 45 ms attack (no click), plus a dark, wide air tail (noise low-passed at 500 Hz)
 # that breathes out over ~1 s. Quiet: no new peak, it sits under the decaying chord.
@@ -75,14 +78,15 @@ spl = np.fft.rfftfreq(N, 1 / SR)
 tail = np.fft.irfft(np.fft.rfft(rng.standard_normal(N)) / np.sqrt(1 + (spl / 500) ** 4), n=N)
 tail = tail / np.abs(tail).max() * np.minimum(1, tl / 0.12) ** 2 * np.exp(-tl / 0.45) * on
 land = sub + 0.5 * tail
-if len(sys.argv) < 4 or sys.argv[3] != '--bed':  # --bed: no built-in landing tone (landing stems are separate since 2026-12-02)
+if len(sys.argv) < 4:  # --bed: no built-in landing tone (landing stems are separate since 2026-12-02)
     cont += amps[97.5] * 1.4 * land / np.abs(land).max()
 # level match: the re-synthesis holds the tonal partials only -> scale it to the original's RMS in 4.40–4.90 s (no dip)
 ref = orig[int(4.40 * SR): int(4.90 * SR)].mean(axis=1)
 mine = cont[int(4.40 * SR): int(4.90 * SR)]
 cont *= min(2.5, np.sqrt((ref ** 2).mean()) / (np.sqrt((mine ** 2).mean()) + 1e-12))
 # final fade so the track is truly silent at its end
-cont *= np.clip((6.35 - t) / 0.5, 0, 1) ** 2
+if not FLAT:
+    cont *= np.clip((6.35 - t) / 0.5, 0, 1) ** 2
 
 # --- assemble: original until the cross-fade, equal-power cross-fade, continuation (same in both channels + light width)
 out = np.zeros((N, 2))
@@ -103,7 +107,8 @@ db = np.where(fr < 115, 0.0,
      np.where(fr < 148.6, -8.0 * (0.5 - 0.5 * np.cos(np.pi * (fr - 115) / 33.6)),
      np.where(fr < 154.6, -8.0 - 7.0 * (0.5 - 0.5 * np.cos(np.pi * (fr - 148.6) / 6.0)), -15.0)))
 gain = 10 ** (db / 20) * np.where(fr < 154.6, 1.0, np.cos(np.clip((fr - 154.6) / (186 - 154.6), 0, 1) * np.pi / 2) ** 2)
-out *= gain[:, None]
+if not FLAT:
+    out *= gain[:, None]
 
 wo = wave.open(sys.argv[2], 'wb')
 wo.setnchannels(2)
