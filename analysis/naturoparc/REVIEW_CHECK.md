@@ -2,6 +2,7 @@
 
 Methode: `docs/PRODUCTION_STANDARDS.md` §14 · Ablauf: `/my-review-check` · Besucheranalyse: `TRIP_INFO.md`.
 **Status: Inhalt v2 + Remotion-Entwurf v1 zur gemeinsamen inhaltlichen und visuellen Freigabe.** Fazit = Platzhalter (Fragen in §11).
+**Neu (Runde 3, 2026-12-02): Auswahl-Vorschlag v3 nach Relevanz-Perspektive → §13.** Er ersetzt bei Freigabe die Rezensionen in §6 (Fragen bleiben); `src/naturoparc/review-check.json` und der Remotion-Entwurf sind bewusst noch unverändert.
 Version 1 (2026-12-01, im Grundsatz freigegeben) liegt in Git (`b1defd5`); v2 ersetzt Fragen und Rezensionen nach dem Feedback des Nutzers: Besucherperspektive schärfer, keine Tier-Aufzählung, Wetter als Kriterium, Sprache ohne eigene Karte.
 
 ## 1. Datengrundlage
@@ -162,3 +163,109 @@ Prinzipien: Voice-over sagt die **Erkenntnis**, die Karte zeigt den **Beleg** �
 
 ## 12. Remotion-Entwurf
 Studio: `http://localhost:3000/ReviewCheck-NaturOparC` (Varianten `…-Kino`, `…-Glas`), Ordner „Review-Check-Entwurf“. Komponente `src/review-check/` (generisch), Inhalt `src/naturoparc/review-check.json`, Hintergründe `python3 scripts/review-check/make-proxies.py naturoparc`. Status: ENTWURF v1, nicht freigegeben.
+
+## 13. Runde 3 — Relevanz-Perspektive und überarbeitete Auswahl (Vorschlag v3, 2026-12-02)
+
+Auftrag: Googles Standardsortierung „Relevanteste“ stärker berücksichtigen, fünf Perspektiven getrennt auswerten, die fünf informativsten Rezensionen unabhängig von den Sternen wählen. Methode jetzt verbindlich in `PRODUCTION_STANDARDS` §14.2/§14.3 und `/my-review-check`.
+
+### 13.1 Datengrundlage Runde 3
+Eintrag unverändert: **4,5 ★ · 5.835 Bewertungen** (5★ 3.660 · 4★ 1.526 · 3★ 418 · 2★ 131 · 1★ 100), erneut bestätigt am 2026-12-02.
+
+| Ebene | Anzahl |
+|---|---|
+| Geladen in Runde 3 (verschiedene) | 386 — Relevanteste 330, Niedrigste 130, Höchste 60 (Überschneidungen) |
+| Relevanteste vollständig gelesen | **Ränge 1–100** (Volltext), Ränge 101–330 nur per Stichwortsuche |
+| Niedrigste gelesen | erste 45 (Runde 1: alle 128 Texte mit 1–3 ★ aller Jahre) |
+| Höchste gelesen | erste 40 |
+| Hilfreich-Markierungen | 335 von 386 ohne Markierung, 35 × 1, Maximum 7 (2 ★, Mai 2022, FR) → **kein verwertbares Signal** bei diesem Ziel |
+| Neueste (12 Monate) | aus Runde 2 unverändert: 438 Bewertungen, 278 Texte, alle gelesen (§2) |
+
+### 13.2 Fünf Perspektiven — Befunde
+| Perspektive | Befund | Bedeutung für die Auswahl |
+|---|---|---|
+| **A · Relevanteste** (deutsche Oberfläche) | **sprachpersonalisiert:** Ränge 1–229 fast nur deutschsprachige Rezensionen, ab Rang 230 Französisch/Englisch/Italienisch/Niederländisch. Top 100: 68 × 5★, 23 × 4★, 4 × 3★, 5 × 2★, 0 × 1★ (ähnlich der Gesamtverteilung). Nur 27 der Top 100 aus den letzten 12 Monaten; Einträge bis 9 Jahre alt, teils mit **veralteten Fakten** (Seelöwen-/Pinguin-Show, 10–11 € Eintritt, telefonische Anmeldung 2022). Häufigste Themen (Größenordnung): Kinder/Familie ~48 · Schatten/Kühle ~19 · Nähe zu den Tieren ~16 · Preis ~12 kritisch und ~15 positiv · **nur Französisch ~14 (Ränge 2, 3, 16 …)** · Dauer 10 · Fütterungen 10 · Pflegezustand 5 (alle älter als 12 Monate) | Das ist, was ein deutschsprachiger Zuschauer bei Google zuerst liest → stärkstes Gewicht bei gleichwertigen Kandidaten. **Nur 1 unserer 5 bisherigen Rezensionen steht in den Top 100** (M. R., Rang 8); die vier anderen sind fremdsprachig und erscheinen in der deutschen Relevanzliste erst im fremdsprachigen Block oder gar nicht (M. V. Rang 237). |
+| **B · Neueste** | wie Runde 2 (§2/§5): Schatten konsistentestes Lob, Preis umstrittenstes Thema, „wenige/versteckte Tiere“ häufigster Kritikgrund | Aktualitätsprüfung jeder Relevanz-Aussage |
+| **C · Niedrigste** | Wiederkehrende Probleme (mehrere unabhängige Stimmen, auch 2026): **Preis im Verhältnis zum Gesehenen** („in 30 Minuten durch“, „zu schnell vorbei“), **wenige/versteckte Tiere**, **stehendes/trübes Wasser** (2026: 1★ Aug FR, 1★ Aug ES, 2★ Mai DE, 1★ Jul FR), eingestellte Wasser-Show (2025), nur Französisch. Einzelfälle: Kasse früher zu, eine Moderatorin, Plattform in Renovierung (2025), Corona 2020 | Preis-/Dauer-Kritik ist das relevanteste wiederkehrende Problem → gehört sichtbar hinein. Wasser/Pflege: wiederkehrend bei Kritikern, aber in den Relevanz-Top-100 der letzten 12 Monate nicht vertreten und von vielen „gepflegt“ widersprochen → Entscheidung offen (§13.6) |
+| **D · Höchste** | spiegelt innerhalb der 5★ die Relevanzreihenfolge; konkret genannt: Störche aus der Nähe/Jungtiere, Schatten an heißen Tagen, Nebelbogen, kinderwagentaugliche Wege, Spielplatz, Dauer „2–3 h“ bzw. „1–1,5 h“ | bestätigt die Fragen 1, 3, 4 |
+| **E · Gesamtbestand** | Googles Themen-Chips: „darstellende Kunst“ 193 und „Animation“ 125 (= Vorführungen/Fütterungen, maschinell übersetzt) · Nutria 77 · Waschbären 76 · Auswilderung 56 · Weißstorch 49 · Schattenbaum 44 · Flammkuchen 42 · Hamster 41 · Halloween 23 | Vorführungen/Fütterungen sind das größte Einzelthema des Bestands → Tipp „feste Zeiten“ gehört ins Voice-over |
+
+**Googles Sprachangabe ist unzuverlässig:** mehrere deutsche Rezensionen (u. a. M. F., M. M., J.) tragen „Original ansehen (Französisch)“, das Original ist aber derselbe deutsche Text.
+
+**Bessere Fragen?** Die Top 100 bestätigen die fünf Fragen. Zwei Themen sind dort stärker als bisher angenommen: *Sprache* (~14, Ränge 2/3) und *Nähe zu den Tieren* (~16). Statt neuer Karten: Sprache steckt im neuen Zitat zu Frage 2 (der Nutzerentscheid „keine eigene Sprachkarte“ bleibt gewahrt), Nähe bleibt Reserve (kaum Storch-Nahaufnahmen in unserem Material).
+
+### 13.3 Rezensionsauswahl — Google-Ebene und redaktionelle Ebene getrennt
+| Frage | Kandidat | Google: Rang · Hilfreich | Redaktionell | Entscheidung |
+|---|---|---|---|---|
+| 1 Alter | **M. G.** 5★ Jun 2026 DE | 13 · 0 | konkrete Kleinkind-Erfahrung, Größe/Wege, Original | **neu** |
+| | C. U. 4★ Apr 2026 FR (bisher) | nicht unter den ersten 330 · 0 | nüchtern, aber allgemein; Übersetzung | Reserve |
+| 2 Zoo/Naturpark | **B. M.** 4★ Sep 2026 DE | **2** · 0 | erklärt, was der Park ist und nicht ist, inkl. „nur Französisch“; Volltext: Otter versteckt, Fütterung verpasst | **neu** |
+| | M. V. 4★ Aug 2026 FR (bisher) | 237 · 0 | gute Einordnung, Übersetzung | Reserve |
+| 3 Dauer | **J. W.** 5★ Okt 2026 DE | **1** · 0 | erlebter Planungsfehler („zu wenig Zeit“) + Zahl, jüngste Stimme | **neu** |
+| | P. S. 5★ Mai 2026 EN (bisher) | nicht unter den ersten 330 · 0 | Dauer + Tipp, aber Übersetzung | Reserve (Tipp wandert ins Voice-over) |
+| 4 Hitze | **M.** 5★ Jul 2026 FR (bisher) | nicht unter den ersten 330 · 0 | konkreteste Belegstelle (36 °C, dreijähriges Kind) | **bleibt** |
+| | S. K. 5★ Sep 2026 DE | 22 · 0 | „auch an warmen Tagen … viele schattige Plätze“ — deutsch, aber allgemeiner | deutsche Reserve |
+| | V. / S. B. 5★ 2025 DE | 10 / 14 · 0 | konkret (Nebelbogen, heißer Tag), aber älter als 12 Monate | nein |
+| 5 Preis | **M. F.** 3★ Jul 2026 DE | 64 · 0 | Begründung („für das Gebotene“) + für wen es nicht reicht (Teenager); vollständige Rezension | **neu** |
+| | M. R. 4★ Apr 2026 DE (bisher) | **8** · 0 | „gesalzen“ ohne Begründung, freundlich-mild | starke Alternative |
+| | I. 2★ Aug 2026 FR | nicht unter den ersten 330 · 0 | drastisch konkret: „in 30 Minuten durch … 12,50 € dafür ist teuer“ | Reserve, Beleg fürs Voice-over |
+
+**Werbe-Test:** v2 (4·4·5·5·4, Kritik nur angedeutet) hätte fast unverändert in einer Anzeige stehen können. v3 (5·4·5·5·3) zeigt sichtbar: nur heimische Tiere, nur Französisch, für Teenager zu wenig, für das Gebotene teuer — und das Voice-over nennt, wer enttäuscht wird. Keine 1-★-Karte: deren wiederkehrender Kern (kurz, wenig gesehen, teuer) steckt in Frage 5 und ihrem Voice-over; die 1-★-Texte selbst sind meist pauschal oder Einzelfälle.
+
+### 13.4 Die fünf Rezensionen v3 (vollständige Dokumentation)
+
+**Frage 1 — „Für welches Alter lohnt es sich?“**
+- Original (Deutsch): „Super mit Kleinkind an einem sonnigen Tag, da viel Schatten und es viel zu entdecken gibt. Trotzdem nicht zu riesig und auch für kleine Füße gut schaffbar.“
+- Kurzzitat: „Super mit Kleinkind … Trotzdem nicht zu riesig und auch für kleine Füße gut schaffbar.“ (Schatten-Teil ausgelassen, um Frage 4 nicht vorwegzunehmen)
+- 5 ★ · „vor 5 Monaten“, besucht Juni 2026 · Google-Rezension, M. G. · Relevanzrang 13 · Hilfreich 0
+- Begründung: konkrete Erfahrung der Hauptzielgruppe (Kleinkind), beantwortet „schaffen die Kleinen das?“; deutsches Original.
+- Einordnung: Kinder/Familie ist das häufigste Thema (Relevanz-Top-100 ~48, Kleinkind/Kinderwagen ~11); Gegenstimme Teenager → Frage 5.
+- Einblendung: Frage + Zitat + ★★★★★ + „Google-Rezension · M. G. · Juni 2026“
+- Voice-over (neu): „Am meisten haben kleine Kinder davon: Spielplätze, Mitmachstationen, kurze Wege.“
+- Szene: unverändert `…_0052_D` Trittsteine, ab 0:06
+
+**Frage 2 — „Zoo oder Naturpark?“**
+- Original (Deutsch, Auszug): „Obwohl dieser an sich nur "heimische" Tiere wie Storch, Nutria, Fischotter und Felshamster sowie diverse Enten und Aquarien mit heimischen Fischen beheimatet, ist dieser sehr schön in die Natur eingebettet und vermittelt zudem viel Wissenswertes (leider nur auf französischer Sprache) an Kinder und interessierte Erwachsene. […] Wir hatten die Fischotter an diesem Tag leider nicht gesehen, die Tiere haben ausreichend Versteckmöglichkeiten. Die Fütterung hatten wir leider verpasst.“ (Volltext ca. 1.040 Zeichen, gelesen)
+- Kurzzitat (empfohlen): „Obwohl dieser an sich nur „heimische“ Tiere … beheimatet, ist dieser sehr schön in die Natur eingebettet und vermittelt zudem viel Wissenswertes (leider nur auf französischer Sprache) …“ — 24 Wörter, braucht ca. 6,5 s Lesezeit. Kürzere Variante ohne Sprache (14 Wörter): „Obwohl dieser an sich nur „heimische“ Tiere … beheimatet, ist dieser sehr schön in die Natur eingebettet …“
+- 4 ★ · „vor 2 Monaten“, besucht September 2026 · Google-Rezension, B. M. · Relevanzrang 2 · Hilfreich 0
+- Begründung: zweithöchster Relevanzrang; erklärt ohne Superlativ, was der Park ist (heimische Arten, Natur, Lernen) und was nicht; enthält die häufigste praktische Kritik deutschsprachiger Besucher.
+- Einordnung: „wenige/versteckte Tiere“ häufigster Kritikgrund (§6); Sprache ~14 in den Relevanz-Top-100, 3 in den 12-Monats-Texten.
+- Einblendung: Frage + Zitat + ★★★★☆ + „Google-Rezension · B. M. · September 2026“
+- Voice-over (unverändert): „Kein klassischer Zoo: heimische Tiere, Artenschutz – und nicht jedes Tier zeigt sich.“
+- Szene: unverändert `…_0041_D` schwarze Schwäne, ab 0:11
+
+**Frage 3 — „Wie viel Zeit sollte man einplanen?“**
+- Original (Deutsch): „Fantastischer Park! So liebevoll angelegt. Kinderfreundlich, Regional und trotzdem vielseitig. Wir haben viel zu wenig Zeit mitgebracht. Man kann mit Kindern locker 3-4 Stunden erkunden, entdecken und auch einiges lernen.“
+- Kurzzitat: „Wir haben viel zu wenig Zeit mitgebracht. Man kann mit Kindern locker 3-4 Stunden erkunden, entdecken und auch einiges lernen.“ (20 Wörter)
+- 5 ★ · „vor einem Monat“, besucht Oktober 2026 · Google-Rezension, J. W. · **Relevanzrang 1** · Hilfreich 0
+- Begründung: die erste Rezension, die deutschsprachige Nutzer sehen; erlebter Planungsfehler statt Durchschnittswert → umsetzbarer Rat; jüngste Stimme.
+- Einordnung: Dauerangaben streuen stark — mit Kindern meist 2–3 h (Einzelwerte: 2 h mit Kleinkind, 3 h mit 10- und 12-Jährigen, 3,5 h, „1 bis 4 Stunden je nach Fütterungen“), ohne Kinder bzw. bei Kritikern 30–40 min. „3–4 Stunden“ ist das obere Ende → das Voice-over nennt den typischen Wert.
+- Einblendung: Frage + Zitat + ★★★★★ + „Google-Rezension · J. W. · Oktober 2026“
+- Voice-over (neu): „Familien bleiben meist zwei, drei Stunden. Tipp: Die Fütterungen laufen zu festen Zeiten.“
+- Szene: unverändert `…_0037_D` Otter-Tunnel, ab 0:01,5
+
+**Frage 4 — „Und an heißen Sommertagen?“** — unverändert (§6: M., 5 ★, Juli 2026, aus dem Französischen übersetzt, 36 °C mit dreijährigem Kind). Begründung zum Behalten: konkreteste Hitze-Erfahrung; die deutschsprachigen Relevanz-Alternativen sind älter als 12 Monate (V., S. B.) oder allgemeiner (S. K. Rang 22, S. G. Rang 18).
+
+**Frage 5 — „Ist der Eintritt sein Geld wert?“**
+- Original (Deutsch, vollständig; Google beschriftet es fälschlich als Französisch): „Eintritt etwas teuer für das Gebotene, Park ist schön angelegt, für Teenager leider wenig spektakulär.“
+- Kurzzitat: vollständig (15 Wörter), keine Auslassung
+- 3 ★ · „vor 4 Monaten“, besucht Juli 2026 · Google-Rezension, M. F. · Relevanzrang 64 · Hilfreich 0
+- Begründung: begründete, gemischte Stimme — schön, aber für das Gebotene teuer, und für ältere Kinder zu wenig; führt direkt zur Fazit-Frage „für wen lohnt es sich?“; deutsches Original, aktuell.
+- Einordnung: Preis in 12 Monaten ~18 × zu hoch / ~11 × fair; wiederkehrendes Kritikmuster „schnell durch → teuer“ (I. 2★ Aug 2026, Original: « On a fait la visite en 30 min » / « 12,50€ pour ça c'est cher »; 2★ Aug 2026 „viel zu schnell vorbei“; 1★ 2022 „keine 30 min“).
+- Einblendung: Frage + Zitat + ★★★☆☆ + „Google-Rezension · M. F. · Juli 2026“
+- Voice-over (neu): „Beim Preis gehen die Meinungen auseinander: Wer schnell durch ist, findet 12,50 Euro zu viel.“ (Preis = offizielle Quelle, unsere Information)
+- Szene: unverändert `…_0002_D` Eingangsschild
+
+### 13.5 Vergleich alt (v2) → neu (v3)
+| Frage | v2 | v3 | Begründung |
+|---|---|---|---|
+| 1 Alter | C. U. 4★ FR, Übersetzung | **M. G. 5★ DE**, Rang 13 | konkrete Kleinkind-Erfahrung statt Altersangabe, Original statt Übersetzung, höhere Relevanz; Teenager-Einschränkung wandert in Frage 5 |
+| 2 Zoo/Naturpark | M. V. 4★ FR, Rang 237 | **B. M. 4★ DE, Rang 2** | gleiche Aussage, aber konkreter, zweithöchste Relevanz, enthält die Sprachbarriere ohne eigene Sprachkarte |
+| 3 Dauer | P. S. 5★ EN | **J. W. 5★ DE, Rang 1** | erste Rezension bei Google; „zu wenig Zeit mitgebracht“ ist ein Rat, den Familien sofort umsetzen; unser bisheriges „rund zwei Stunden“ war zu knapp → Voice-over korrigiert |
+| 4 Hitze | M. 5★ FR | M. 5★ FR (bleibt) | keine gleich konkrete, aktuelle deutsche Alternative |
+| 5 Preis | M. R. 4★ DE, Rang 8 | **M. F. 3★ DE**, Rang 64 | nennt Grund und betroffene Gruppe statt nur „gesalzen“; kritischer, ohne polemisch zu sein; M. R. bleibt gleichwertige Alternative mit höherem Rang |
+
+### 13.6 Offene Entscheidungen für die Freigabe
+1. **Sprache im Zitat von Frage 2:** lange Variante (ca. 6,5 s Lesezeit) oder kurze ohne Sprache? Empfehlung: lang — für deutschsprachige Familien einer der häufigsten praktischen Hinweise.
+2. **Frage 5:** M. F. (3★, Grund + Teenager, empfohlen) oder M. R. (4★, höherer Rang, milder)?
+3. **Wasser/Pflegezustand:** wiederkehrend bei Kritikern 2026, aber widersprochen und in der Relevanzliste aktuell nicht vertreten → Empfehlung: keine Karte, kein Voice-over; erst prüfen, ob unser eigenes Material (6. September 2026) trübe Teiche zeigt.
+4. Folge für die Umsetzung nach Freigabe: Zitat-Haltezeit pro Frage einstellbar machen (Frage 2 länger) — erst nach Freigabe; Remotion bleibt bis dahin unverändert.

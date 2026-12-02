@@ -22,12 +22,26 @@ Methode: `docs/PRODUCTION_STANDARDS.md` §14 · Ablauf: `/my-review-check` · Be
 | Ergänzende Quellen | | getrennt in `TRIP_INFO.md` |
 Nicht nachweisbar: …
 
+**Fünf Perspektiven (§14.2)** — je 2–4 Sätze Befund:
+| Perspektive | Umfang gelesen | Wichtigste Befunde | Was sie für die Auswahl bedeutet |
+|---|---|---|---|
+| A · Relevanteste (am stärksten gewichtet) | erste 50–100 | Themen mit Häufigkeit, Sprache/Alter der Einträge, Hilfreich-Verteilung | |
+| B · Neueste (12 Monate) | alle Texte | | |
+| C · Niedrigste | 1–3 ★ | wiederkehrende Probleme vs. Einzelfälle | |
+| D · Höchste | erste ~40 | | |
+| E · Gesamtbestand | Verteilung, Google-Themen, Stichwörter | | |
+
 ## 3. Perspektive eines Besuchers, der noch überlegt
 Entscheidende Fragen; was die offizielle Website **nicht** beantwortet.
 
 ## 4. Kandidaten und Bewertung (1–3)
 | Kandidatenfrage | E | Z | I | N | U | R | A | M | Σ | Entscheidung |
 |---|---|---|---|---|---|---|---|---|---|---|
+
+**Rezensionsauswahl — zwei getrennte Ebenen:**
+| Frage | Kandidat (Initialen, ★, Monat) | Google: Relevanzrang · Hilfreich | Redaktionell: konkret · aktuell · repräsentativ · Original/Übersetzung · Kartentauglichkeit | Entscheidung |
+|---|---|---|---|---|
+Werbe-Test: Könnte die Auswahl so in einer Anzeige stehen? → …
 
 ## 5. Themenanalyse / Schwerpunktthema (z. B. Wetter)
 Muster mit Größenordnung, Widersprüche, Einzelfälle, Veränderungen über die Zeit, Kernerkenntnis in einem Satz.
@@ -37,6 +51,7 @@ Muster mit Größenordnung, Widersprüche, Einzelfälle, Veränderungen über di
 - **Original (<Sprache>):** …
 - **Kurzzitat (Original | eigene Übersetzung):** …
 - **Sterne / Datum / Quelle:** …
+- **Google-Relevanz:** Rang n in „Relevanteste“ (Oberflächensprache) · Hilfreich n
 - **Begründung:** …
 - **Einordnung:** Muster oder Einzelerfahrung, Gegenstimmen
 - **Einblendung:** …
