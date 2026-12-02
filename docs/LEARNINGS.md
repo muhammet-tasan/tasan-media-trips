@@ -13,6 +13,8 @@ Format: `- **Learning** — Warum/Wie. *(Quelle, Datum · Stufe)*`
 ## Erzählung & Voice-over (S7/S8; bis 2026-12-02 S4/S5)
 - **Voice-over beschreibt nicht, was man sieht** — „hier sehen wir ein altes Auto“ ist schlecht; besser: warum es wichtig ist + praktische Besucher-Info. *(Mulhouse · S4)*
 - **Erst Schnitt, dann Erzählung, dann Grafiken** — Grafikdauer folgt dem Sprechtext, nicht umgekehrt. *(Mulhouse RouteCheck: von 8 s auf 16 s gewachsen, weil 8 s die Inhalte nicht trugen · S6)*
+- **Erzählfäden statt Einzelkommentare:** eine Frage früh stellen und an späterer Stelle auflösen (NaturOparC: Gründung „für den Storch“ → 9 Paare 1976 → leeres Nest = Zugzeit + Besuchstipp) hält Zuschauer und macht aus einer scheinbaren Enttäuschung im Bild eine Information. Themen, die schon der Review Check sagt, im Hauptteil nicht doppeln. *(NaturOparC · S7)*
+- **Fakten zuerst auf der offiziellen Website des Ortes suchen** — Tier-/Themenunterseiten enthalten oft Geschichte, Zahlen und Zugzeiten; widersprüchliche Zahlen (Otter: „six“ vs. 1+1+4) nicht verwenden. Zeitgerüst mit `scripts/narration/narration_plan.py` statt Handrechnung. *(NaturOparC · S7)*
 
 ## Grafiken & Remotion (S5/S6; bis 2026-12-02 S6/S7)
 - **Branding-Overlay: Alpha-Glas ≠ echtes Glas** — ein transparenter Export kann das Footage darunter nicht brechen; Körperverlauf + Kantenlicht + Schatten wirken auf hell und dunkel. Echte Brechung/Vergrößerung geht nur mit dem Footage in der Komposition (`<foreignObject>` mit Gegentransformation, Maske aus den Buchstaben). *(TasanLogo · S7)*
