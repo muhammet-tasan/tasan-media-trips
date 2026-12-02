@@ -34,7 +34,7 @@ This project includes eleven specialized commands to streamline workflow:
 
 9. **`/my-playful-animation`** — Builds one short playful overlay animation (animal gag, hint, short text) over real footage in the approved TASAN Playful Documentary Style (`PRODUCTION_STANDARDS` §12): understand the scene from the marker, cheap static tests, render with sound, transparent export, documentation.
 
-10. **`/my-review-check`** — TASAN Review Check for the active video: visitor research, Google review analysis, five decision-relevant visitor questions with one review each, voice-over and scene plan; stops at your content approval (then configures the approved Remotion component).
+10. **`/my-review-check`** — TASAN Review Check for the active video: open-ended Google review analysis, the most valuable visitor insights (default five) with one original review each as evidence, editorial headlines, voice-over and scene plan; stops at your content approval (then configures the Remotion component).
 
 11. **`/my-retrospective`** — Structured retrospective after a video is finished (stage S13): what worked, what cost time, evidence vs. assumption (YouTube metrics when available), and every improvement routed to its owning doc/skill/template/script/component.
 

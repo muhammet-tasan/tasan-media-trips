@@ -1,36 +1,45 @@
 import React from 'react';
 import { Composition, Folder } from 'remotion';
 import { ReviewCheck, calculateReviewCheckMetadata } from '../review-check/ReviewCheck';
-import { reviewCheckSchema, ReviewCheckProps } from '../review-check/schema';
-import { REVIEW_CHECK_ENTWURF_V1, STYLE_PRESETS } from '../review-check/presets';
+import { Frage, reviewCheckSchema, ReviewCheckProps } from '../review-check/schema';
+import { REVIEW_CHECK_ENTWURF_V1, REVIEW_CHECK_ENTWURF_V2, STYLE_PRESETS, normalizeFrage } from '../review-check/presets';
 import config from './review-check.json';
+import configV1 from './review-check-entwurf-v1.json';
 
-// Thin per-video wrapper: content from review-check.json (ENTWURF, content approval pending), design/timing from the
-// generic draft baseline REVIEW_CHECK_ENTWURF_V1. Backgrounds: python3 scripts/review-check/make-proxies.py naturoparc.
-export const NATUROPARC_REVIEW_CHECK: ReviewCheckProps = {
-	...REVIEW_CHECK_ENTWURF_V1,
-	inhalt: config.inhalt as ReviewCheckProps['inhalt'],
+// Thin per-video wrapper. Content: review-check.json (v4 editorial insights, content approval pending); the v1 content
+// (question format) stays in review-check-entwurf-v1.json for the reference compositions. Design/timing come from the
+// generic draft presets. Backgrounds: python3 scripts/review-check/make-proxies.py naturoparc.
+type Inhalt = ReviewCheckProps['inhalt'];
+const inhaltOf = (c: { inhalt: unknown }): Inhalt => {
+	const i = c.inhalt as Inhalt;
+	return { ...i, fragen: i.fragen.map((q) => normalizeFrage(q as Frage)) };
 };
 
-const variant = (v: ReviewCheckProps['stil']['variante']): ReviewCheckProps => ({
-	...NATUROPARC_REVIEW_CHECK,
-	stil: { ...NATUROPARC_REVIEW_CHECK.stil, variante: v, akzent: STYLE_PRESETS[v].akzent },
+/** Preferred NaturOparC draft: Feldnotiz, editorial headlines (ENTWURF v2). */
+export const NATUROPARC_REVIEW_CHECK: ReviewCheckProps = { ...REVIEW_CHECK_ENTWURF_V2, inhalt: inhaltOf(config) };
+
+/** Reference: the first draft exactly as presented on 2026-12-02 (v1 preset + v1 content). */
+const NATUROPARC_V1: ReviewCheckProps = { ...REVIEW_CHECK_ENTWURF_V1, inhalt: inhaltOf(configV1) };
+const referenceVariant = (v: ReviewCheckProps['stil']['variante']): ReviewCheckProps => ({
+	...NATUROPARC_V1,
+	stil: { ...NATUROPARC_V1.stil, variante: v, akzent: STYLE_PRESETS[v].akzent, kartenOpazitaet: STYLE_PRESETS[v].kartenOpazitaet },
 });
 
-/** Studio folder "Review-Check (Entwurf)": main composition + the two alternative directions as starting points. */
+/** Studio folder "Review-Check-Entwurf": current draft + references (v1, Kino, Glas — not developed further). */
 export const ReviewCheckNaturoparcCompositions: React.FC = () => (
 	<Folder name="Review-Check-Entwurf">
 		{([
-			['ReviewCheck-NaturOparC', 'feldnotiz'],
-			['ReviewCheck-NaturOparC-Kino', 'kino'],
-			['ReviewCheck-NaturOparC-Glas', 'glas'],
-		] as const).map(([id, v]) => (
+			['ReviewCheck-NaturOparC', NATUROPARC_REVIEW_CHECK],
+			['ReviewCheck-NaturOparC-EntwurfV1', referenceVariant('feldnotiz')],
+			['ReviewCheck-NaturOparC-Kino', referenceVariant('kino')],
+			['ReviewCheck-NaturOparC-Glas', referenceVariant('glas')],
+		] as const).map(([id, props]) => (
 			<Composition
 				key={id}
 				id={id}
 				component={ReviewCheck}
 				schema={reviewCheckSchema}
-				defaultProps={variant(v)}
+				defaultProps={props}
 				calculateMetadata={calculateReviewCheckMetadata}
 				durationInFrames={1500}
 				fps={30}

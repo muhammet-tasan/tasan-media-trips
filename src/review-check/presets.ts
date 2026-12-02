@@ -1,14 +1,14 @@
-import type { ReviewCheckProps } from './schema';
+import type { Frage, ReviewCheckProps } from './schema';
 
 /**
  * Style directions of the TASAN Review Check (one component structure, different material decisions):
  * - feldnotiz: the visitor quote is a printed field note (warm paper, slight tilt, soft shadow) laid onto our own
  *   cinematic footage — the "clipping in a travel journal" idea. Palette from the approved Route Check (forest green
- *   ink, terracotta accent). Main direction.
+ *   ink, terracotta accent). CHOSEN by the user (2026-12-02); further development happens only here.
  * - kino: no card at all; the quote is set in large serif type directly on the graded footage, letterbox bars
- *   frame the quote moment like a film still. Most cinematic and minimal.
- * - glas: a frosted glass plate (backdrop blur) with light text — modern editorial, the footage stays present.
- * Voice logic in all variants: OUR voice (questions, insight, verdict) = Inter, VISITOR voice (quotes) = Newsreader serif.
+ *   frame the quote moment like a film still. Reference only (not developed further).
+ * - glas: a frosted glass plate (backdrop blur) with light text. Reference only (not developed further).
+ * Voice logic in all variants: OUR voice (headlines, insight, verdict) = Inter, VISITOR voice (quotes) = Newsreader serif.
  */
 export type Material = 'papier' | 'ohne' | 'glas';
 export type Palette = {
@@ -31,52 +31,97 @@ export const STYLE_PRESETS: Record<ReviewCheckProps['stil']['variante'], Palette
 	},
 };
 
-/** Effective palette: preset of the chosen variant, or the manual colours from the Inspector. */
+/** Effective palette: preset of the chosen variant (card opacity always from the Inspector), or the manual colours. */
 export const paletteOf = (stil: ReviewCheckProps['stil']): Palette => {
-	const p = STYLE_PRESETS[stil.variante];
+	const p = { ...STYLE_PRESETS[stil.variante], kartenOpazitaet: stil.kartenOpazitaet };
 	if (stil.farbModus === 'auto') return p;
-	return {
-		...p,
-		akzent: stil.akzent, text: stil.text, flaeche: stil.flaeche, karte: stil.karte, kartenText: stil.kartenText,
-		sterne: stil.sterne, kartenOpazitaet: stil.kartenOpazitaet, rahmen: stil.rahmen,
-	};
+	return { ...p, akzent: stil.akzent, text: stil.text, flaeche: stil.flaeche, karte: stil.karte, kartenText: stil.kartenText, rahmen: stil.rahmen };
 };
 
+const TON_AUS: ReviewCheckProps['ton'] = { aktiv: false, introSound: '', uebergangSound: '', sfxLautstaerke: 0.6, musik: '', musikLautstaerke: 0.25, voiceOver: '', voiceOverLautstaerke: 1 };
+
 /**
- * ENTWURF v1 (2026-12-02) — starting point of the design iteration, NOT approved.
- * Design / layout / timing / sound defaults that every video starts from; content comes from src/<slug>/review-check.json.
- * When the user approves a state, copy it to a new constant APPROVED_REVIEW_CHECK_V1 (never edit this one silently).
+ * ENTWURF v1 (2026-12-02) — first exploratory draft, kept as REFERENCE (composition …-EntwurfV1, Kino, Glas).
+ * Never edit: the values reproduce the v1 look pixel-identically (checked with stills after the v2 extension).
  */
 export const REVIEW_CHECK_ENTWURF_V1: Omit<ReviewCheckProps, 'inhalt'> = {
 	entwurfsHinweis: true,
+	entwurfsText: 'ENTWURF v1 · NICHT FREIGEGEBEN',
 	layout: {
-		variante: 'auto', kartenSeite: 'wechselnd', fragePosition: 'unten', kartenHoehe: 0.22, kartenBreite: 0.34,
+		variante: 'auto', kartenSeite: 'wechselnd', fragePosition: 'unten', kartenHoehe: 0.22, kartenBreite: 0.34, kartenSkalierung: 1,
 		innenabstand: 46, abstand: 18, textAusrichtung: 'links', frageGroesse: 70, zitatGroesse: 46, zeilenabstand: 1.22,
-		kartenRadius: 6, sterneGroesse: 26, quelleGroesse: 18, safeArea: 0.075, safeAreaUnten: 0.1, fortschritt: true,
-		erkenntnisZeigen: false,
+		kartenRadius: 6, sterneGroesse: 26, sterneAbstand: 0.22, quelleGroesse: 18, safeArea: 0.075, safeAreaUnten: 0.1, fortschritt: 'zahl',
+		erkenntnisZeigen: false, kennzeichnungZeigen: false, nameModus: 'initialen',
 	},
 	hintergrund: { modus: 'video', helligkeit: 0.92, saettigung: 0.9, abdunklung: 0.62, unschaerfe: 5, zoom: 1.04, bewegung: 0.035, vignette: 0.45 },
 	stil: {
-		variante: 'feldnotiz', farbModus: 'auto', akzent: '#C45E32', text: '#FFF6E8', flaeche: '#13241C', karte: '#F5EFE4',
-		kartenText: '#1F2E26', sterne: '#C9772E', kartenOpazitaet: 1, rahmen: 0, schatten: 0.6, neigung: 1.2, zitatSchrift: 'serif',
+		variante: 'feldnotiz', kartenAufbau: 'entwurf-v1', farbModus: 'auto', akzent: '#C45E32', text: '#FFF6E8', flaeche: '#13241C', karte: '#F5EFE4',
+		kartenText: '#1F2E26', sterneFarbe: '#C9772E', sterneLeer: 0.12, kartenOpazitaet: 1, rahmen: 0, schatten: 0.6, neigung: 1.2,
+		papierStruktur: 0.07, nameUnschaerfe: 6, zitatSchrift: 'serif',
 	},
 	timing: {
-		intro: 4, frage: 1.3, rezension: 5.6, uebergang: 0.7, fazit: 10, ausblenden: 0.8,
+		intro: 4, frage: 1.3, rezension: 5.6, haltezeitModus: 'fest', lesetempo: 17, uebergang: 0.7, fazit: 10, ausblenden: 0.8,
 		geschwindigkeit: 1, versatz: 3, distanz: 60, skalierung: 0.03, daempfung: 26, tiefe: 0.5, bewegungsunschaerfe: 0.5,
 	},
-	ton: { aktiv: false, introSound: '', uebergangSound: '', sfxLautstaerke: 0.6, musik: '', musikLautstaerke: 0.25, voiceOver: '', voiceOverLautstaerke: 1 },
+	ton: TON_AUS,
 };
 
-/** Block timeline in frames: intro, one block per shown question, verdict. Each block overlaps the next by `uebergang`. */
+/**
+ * ENTWURF v2 (2026-12-02) — Feldnotiz, redaktionelle Fassung. NOT approved; starting point of the next design iteration.
+ * Changes vs v1 (user brief): editorial headlines instead of questions, card ~18 % larger, stars ~50 % larger in gold with
+ * visible empty stars, editorial label, reviewer first name + blurred surname mask, source on its own line, far less
+ * background blur (footage stays readable), segment progress, reading-time-based hold per section.
+ * When the user approves a state, copy it to APPROVED_REVIEW_CHECK_V1 (never edit this one silently).
+ */
+export const REVIEW_CHECK_ENTWURF_V2: Omit<ReviewCheckProps, 'inhalt'> = {
+	entwurfsHinweis: true,
+	entwurfsText: 'ENTWURF v2 · NICHT FREIGEGEBEN',
+	layout: {
+		variante: 'auto', kartenSeite: 'wechselnd', fragePosition: 'unten', kartenHoehe: 0.14, kartenBreite: 0.33, kartenSkalierung: 1.18,
+		innenabstand: 42, abstand: 16, textAusrichtung: 'links', frageGroesse: 74, zitatGroesse: 43, zeilenabstand: 1.24,
+		kartenRadius: 5, sterneGroesse: 33, sterneAbstand: 0.14, quelleGroesse: 17, safeArea: 0.065, safeAreaUnten: 0.1, fortschritt: 'segmente',
+		erkenntnisZeigen: false, kennzeichnungZeigen: true, nameModus: 'vorname-weich',
+	},
+	hintergrund: { modus: 'video', helligkeit: 0.96, saettigung: 0.95, abdunklung: 0.5, unschaerfe: 1.5, zoom: 1.04, bewegung: 0.03, vignette: 0.38 },
+	stil: {
+		variante: 'feldnotiz', kartenAufbau: 'redaktionell', farbModus: 'auto', akzent: '#C45E32', text: '#FFF6E8', flaeche: '#13241C', karte: '#F5EFE4',
+		kartenText: '#1F2E26', sterneFarbe: '#C8921A', sterneLeer: 0.55, kartenOpazitaet: 1, rahmen: 0, schatten: 0.75, neigung: 1.2,
+		papierStruktur: 0.1, nameUnschaerfe: 7, zitatSchrift: 'serif',
+	},
+	timing: {
+		intro: 5, frage: 1.3, rezension: 4.5, haltezeitModus: 'auto', lesetempo: 18, uebergang: 0.7, fazit: 10, ausblenden: 0.8,
+		geschwindigkeit: 1, versatz: 3, distanz: 60, skalierung: 0.03, daempfung: 26, tiefe: 0.5, bewegungsunschaerfe: 0.5,
+	},
+	ton: TON_AUS,
+};
+
+/** Fills optional section fields so older content files (e.g. v1 content) keep working with the v2 schema. */
+export const normalizeFrage = (q: Partial<Frage> & Pick<Frage, 'zitat' | 'sterne'>): Frage => ({
+	ueberschrift: '', frage: '', erkenntnis: '', kennzeichnung: '', autor: '', autorVorname: '', autorNachnameLaenge: 0, datum: '',
+	uebersetzung: '', hintergrund: '', hintergrundStart: 0, kartenSeite: 'auto', dauer: 0, voiceOverDauer: 0, ...q,
+});
+
+/** Hold time of one review (s): fixed, or from quote length and reading speed (+0.8 s entry, +0.6 s glance at the source). */
+export const haltezeit = (q: Frage, t: ReviewCheckProps['timing']) => {
+	if (q.dauer > 0) return q.dauer;
+	if (t.haltezeitModus === 'fest') return t.rezension;
+	return Math.max(t.rezension, 0.8 + q.zitat.length / t.lesetempo + 0.6);
+};
+
+/** Block timeline in frames: intro, one block per shown section (individual length), verdict. Each block overlaps the next by `uebergang`. */
 export const reviewCheckTimeline = (p: Pick<ReviewCheckProps, 'inhalt' | 'timing'>, fps = 30) => {
 	const t = p.timing;
 	const n = Math.max(1, Math.min(p.inhalt.anzahlFragen, p.inhalt.fragen.length));
 	const intro = Math.round(t.intro * fps);
-	const frage = Math.round((t.frage + t.rezension) * fps);
+	const lens = p.inhalt.fragen.slice(0, n).map((q) => {
+		const card = Math.round((t.frage + haltezeit(q, t)) * fps);
+		const vo = q.voiceOverDauer > 0 ? Math.round((q.voiceOverDauer + 0.6) * fps) : 0;
+		return Math.max(card, vo);
+	});
 	const fazit = Math.round(t.fazit * fps);
 	const ueb = Math.round(t.uebergang * fps);
-	const starts = [0];
-	for (let i = 0; i < n; i++) starts.push(intro + i * frage);
-	const fazitStart = intro + n * frage;
-	return { n, intro, frage, fazit, ueb, fragenStarts: starts.slice(1), fazitStart, total: fazitStart + fazit };
+	const fragenStarts: number[] = [];
+	let at = intro;
+	for (const len of lens) { fragenStarts.push(at); at += len; }
+	return { n, intro, lens, fazit, ueb, fragenStarts, fazitStart: at, total: at + fazit };
 };

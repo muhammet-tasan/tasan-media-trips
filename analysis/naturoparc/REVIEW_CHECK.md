@@ -2,7 +2,7 @@
 
 Methode: `docs/PRODUCTION_STANDARDS.md` §14 · Ablauf: `/my-review-check` · Besucheranalyse: `TRIP_INFO.md`.
 **Status: Inhalt v2 + Remotion-Entwurf v1 zur gemeinsamen inhaltlichen und visuellen Freigabe.** Fazit = Platzhalter (Fragen in §11).
-**Neu (Runde 3, 2026-12-02): Auswahl-Vorschlag v3 nach Relevanz-Perspektive → §13.** Er ersetzt bei Freigabe die Rezensionen in §6 (Fragen bleiben); `src/naturoparc/review-check.json` und der Remotion-Entwurf sind bewusst noch unverändert.
+**Aktuell (Runde 4, 2026-12-02): Inhalt v4 — Erkenntnisse mit Belegen statt Fragen → §14; Remotion-Entwurf v2 (Feldnotiz) umgesetzt, nicht freigegeben.** Frühere Runde 3 (Relevanz-Perspektive): Er ersetzt bei Freigabe die Rezensionen in §6 (Fragen bleiben); `src/naturoparc/review-check.json` und der Remotion-Entwurf sind bewusst noch unverändert.
 Version 1 (2026-12-01, im Grundsatz freigegeben) liegt in Git (`b1defd5`); v2 ersetzt Fragen und Rezensionen nach dem Feedback des Nutzers: Besucherperspektive schärfer, keine Tier-Aufzählung, Wetter als Kriterium, Sprache ohne eigene Karte.
 
 ## 1. Datengrundlage
@@ -162,7 +162,7 @@ Prinzipien: Voice-over sagt die **Erkenntnis**, die Karte zeigt den **Beleg** �
 9. Quellenangabe auf den Karten: nur Initialen oder „Vorname + Initial“?
 
 ## 12. Remotion-Entwurf
-Studio: `http://localhost:3000/ReviewCheck-NaturOparC` (Varianten `…-Kino`, `…-Glas`), Ordner „Review-Check-Entwurf“. Komponente `src/review-check/` (generisch), Inhalt `src/naturoparc/review-check.json`, Hintergründe `python3 scripts/review-check/make-proxies.py naturoparc`. Status: ENTWURF v1, nicht freigegeben.
+Studio: `http://localhost:3000/ReviewCheck-NaturOparC` (Varianten `…-Kino`, `…-Glas`), Ordner „Review-Check-Entwurf“. Komponente `src/review-check/` (generisch), Inhalt `src/naturoparc/review-check.json`, Hintergründe `python3 scripts/review-check/make-proxies.py naturoparc`. Status: ENTWURF v2 (Feldnotiz, Inhalt v4), nicht freigegeben — Details §14.6; Entwurf v1 als Referenz `…-EntwurfV1` (Inhalt v2 in `review-check-entwurf-v1.json`).
 
 ## 13. Runde 3 — Relevanz-Perspektive und überarbeitete Auswahl (Vorschlag v3, 2026-12-02)
 
@@ -269,3 +269,98 @@ Eintrag unverändert: **4,5 ★ · 5.835 Bewertungen** (5★ 3.660 · 4★ 1.526
 2. **Frage 5:** M. F. (3★, Grund + Teenager, empfohlen) oder M. R. (4★, höherer Rang, milder)?
 3. **Wasser/Pflegezustand:** wiederkehrend bei Kritikern 2026, aber widersprochen und in der Relevanzliste aktuell nicht vertreten → Empfehlung: keine Karte, kein Voice-over; erst prüfen, ob unser eigenes Material (6. September 2026) trübe Teiche zeigt.
 4. Folge für die Umsetzung nach Freigabe: Zitat-Haltezeit pro Frage einstellbar machen (Frage 2 länger) — erst nach Freigabe; Remotion bleibt bis dahin unverändert.
+
+## 14. Runde 4 — ergebnisoffene Neubewertung: Erkenntnisse statt Fragen (Inhalt v4, 2026-12-02)
+
+Auftrag: nicht mehr von fünf festen Fragen ausgehen, sondern von dem, was die Rezensionen tatsächlich hergeben; redaktionelle Überschriften statt Besucherfragen; Feldnotiz (Variante A) weiterentwickeln. **Datengrundlage:** Runden 1–3 (alle 278 Textbewertungen der letzten 12 Monate, Relevanz-Ränge 1–100, 1–3-★-Texte aller Jahre, Google-Themen) — keine erneute Vollrecherche. **Gezielt ergänzt:** öffentliche Vornamen und Nachnamenlänge der fünf Belege (für die Namensdarstellung, §14.7). Methode jetzt verbindlich: `PRODUCTION_STANDARDS` §14.3.
+
+### 14.1 Ergebnisoffene Analyse — was Besucher berichten
+| Richtung | Wiederkehrende Erkenntnisse (Größenordnung, nur intern) |
+|---|---|
+| **Positiv** | Familien mit kleinen Kindern (rund die Hälfte der Texte, Relevanz-Top-100 ~48, Kleinkind/Kinderwagen ~11) · Schatten/Kühle (~40 von 278, Top-100 ~19, Google-Thema „Schattenbaum“ 44) · Nähe zu den Tieren, Störche überall (Top-100 ~16) · Fütterungen/Vorführungen als Höhepunkt (größtes Google-Thema: „darstellende Kunst“ 193, „Animation“ 125) · naturnah, liebevoll gestaltet · „schöner als erwartet“ (mehrere) |
+| **Gemischt** | Preis (12 Monate ~18 zu hoch / ~11 fair; Top-100 ~12 / ~15) · Dauer (mit Kindern 2–4 h, ohne Kinder/Kritiker 30–40 min) · Essen am Kiosk (widersprüchlich) |
+| **Negativ, wiederkehrend** | wenige/versteckte Tiere (häufigster Grund für schlechte Bewertungen, 12 von 43 kritischen Texten der 12 Monate) · Erklärungen und Vorführungen nur auf Französisch (Top-100 ~14, 12 Monate 3) · stehendes/trübes Wasser (bei Kritikern 2026 ~4, von vielen „gepflegt“ widersprochen) · eingestellte Wasser-Show (Wiederkehrer, v. a. 2022–2025) |
+| **Einzelfälle** | Kasse früher geschlossen, eine Moderatorin, Plattform in Renovierung (2025), Getränke nur in Dosen |
+
+### 14.2 Kandidaten-Erkenntnisse und Bewertung (1 = schwach … 3 = stark)
+W Informationswert für dieses Ziel · E Entscheidungsrelevanz · Z Zielgruppe · B Belegstärke · N Neugier/Überraschung · U Unterschiedlichkeit · R Aussagekraft der Belege · M eigenes Material
+| Kandidaten-Erkenntnis | W | E | Z | B | N | U | R | M | Σ | Entscheidung |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Heimische Tiere statt Exoten** (nicht jedes Tier zeigt sich) | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 24 | ✔ korrigiert die häufigste Fehlerwartung |
+| **Am schönsten mit kleinen Kindern** | 3 | 3 | 3 | 3 | 2 | 3 | 3 | 3 | 23 | ✔ |
+| **Viel Schatten, auch im Hochsommer** | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 23 | ✔ (Regen ausdrücklich nicht behauptet, §14.6) |
+| **Beim Preis scheiden sich die Geister** | 3 | 3 | 3 | 3 | 2 | 3 | 3 | 2 | 22 | ✔ führt ins Fazit |
+| **Mit Kindern kein Kurzbesuch** | 3 | 3 | 3 | 2 | 3 | 3 | 3 | 2 | 22 | ✔ inkl. Tipp feste Zeiten |
+| Fütterungen sind der Höhepunkt (feste Zeiten) | 3 | 2 | 3 | 3 | 2 | 2 | 3 | 2 | 20 | ins Voice-over von „kein Kurzbesuch“ (gleiche Handlung: Zeit planen) |
+| Erklärungen nur auf Französisch | 3 | 2 | 3 | 3 | 2 | 3 | 2 | 1 | 19 | ins Voice-over (Nutzerentscheid: keine eigene Karte) |
+| Störche zum Greifen nah | 2 | 2 | 3 | 3 | 3 | 2 | 3 | 1 | 19 | Reserve — im September kaum Storch-Nahaufnahmen in unserem Material |
+| Kleiner als gedacht, aber mehr drin | 2 | 2 | 2 | 2 | 3 | 1 | 2 | 2 | 16 | nein (überschneidet Kinder/Dauer, wirkt werblich) |
+| Trübes Wasser / Pflegezustand | 2 | 2 | 2 | 2 | 1 | 3 | 2 | 1 | 15 | nein (widersprochen, aktuell nicht in der Relevanzliste) — offen §13.6 |
+| Wasser-Show eingestellt, „früher besser“ | 1 | 1 | 1 | 2 | 1 | 2 | 2 | 1 | 11 | nein (betrifft nur Wiederkehrer, veraltet) |
+
+### 14.3 Die fünf Erkenntnisse und Belege (Reihenfolge im Video)
+Dramaturgie: stärkstes Lob → Erwartung richtigstellen → Komfort → Zeit (Brücke) → Preis (hängt an der Zeit) → Fazit. Sterne 5 · 4 · 5 · 5 · 3.
+
+| # | Überschrift | Kennzeichnung (Beleglage) | Beleg (Original, eigene Kürzung) | ★ / Monat / Quelle / Relevanz | Voice-over (Entwurf) | Szene · Karte |
+|---|---|---|---|---|---|---|
+| 1 | **Am schönsten mit kleinen Kindern** | *Oft gelobt* — häufigstes Lob, viele unabhängige Stimmen | „Super mit Kleinkind … Trotzdem nicht zu riesig und auch für kleine Füße gut schaffbar.“ (DE) | 5 ★ · Juni 2026 · M. G. · Rang 13 | „Am häufigsten loben ihn Familien mit kleinen Kindern: Spielplätze, Mitmachstationen, Picknickplätze.“ | `0052` Trittsteine · rechts |
+| 2 | **Heimische Tiere statt Exoten** | *Gut zu wissen* — Erwartung; „wenige Tiere“ häufigster Kritikgrund | „Obwohl dieser an sich nur ‚heimische‘ Tiere … beheimatet, ist dieser sehr schön in die Natur eingebettet …“ (DE) | 4 ★ · September 2026 · B. M. · Rang 2 | „Kein klassischer Zoo: Hier geht es um Artenschutz – und nicht jedes Tier lässt sich blicken.“ | `0041` Schwäne · links (Schwäne bleiben frei) |
+| 3 | **Viel Schatten, auch im Hochsommer** | *Oft gelobt* — konsistentestes Praxis-Lob | „Wir waren bei 36 Grad mit einem dreijährigen Kind dort und haben nicht unter der Hitze gelitten.“ (eigene Übersetzung aus dem Französischen) | 5 ★ · Juli 2026 · M. · fremdsprachig, nicht in der dt. Relevanzliste | „Bäume, Bachläufe und Sprühnebel kühlen – wie es bei Regen ist, berichten dagegen kaum Besucher.“ | `0042` Bach im Schatten · rechts |
+| 4 | **Mit Kindern kein Kurzbesuch** | *Besuchertipp* — mehrfach „mehr Zeit“, „Zeiten beachten“, „Fütterung verpasst“ | „Wir haben viel zu wenig Zeit mitgebracht. Man kann mit Kindern locker 3-4 Stunden erkunden, entdecken und auch einiges lernen.“ (DE) | 5 ★ · Oktober 2026 · J. W. · **Rang 1** | „Fütterungen und Vorführungen laufen zu festen Zeiten – erklärt wird allerdings nur auf Französisch.“ | `0037` Otter-Tunnel · links (Otter bleibt frei) |
+| 5 | **Beim Preis scheiden sich die Geister** | *Geteilte Meinungen* — beide Seiten zahlreich | „Eintritt etwas teuer für das Gebotene, Park ist schön angelegt, für Teenager leider wenig spektakulär.“ (DE, vollständig) | 3 ★ · Juli 2026 · M. F. · Rang 64 | „Zwölf fünfzig pro Erwachsenem: Wer schnell durch ist, findet das eher zu viel.“ (Preis = offizielle Quelle) | `0002` Eingangsschild · rechts (Schild bleibt frei) |
+
+Intro-Voice-over: „Lohnt sich der Ausflug? Wir haben Hunderte Google-Rezensionen gelesen – das Wichtigste in fünf Punkten.“ (belegt: 278 + 100 + 128 gelesene Texte). Übergang ins Fazit: „Und wie war es bei uns?“ — danach euer Fazit (Platzhalter, §11).
+
+**Datenlage im Voice-over beachtet:** „3–4 Stunden“ steht nur als Einzelstimme auf der Karte, nie als „die meisten“; „nicht jedes Tier lässt sich blicken“ und „nur auf Französisch“ sind Muster; Regen wird ausdrücklich nicht positiv behauptet.
+
+**Werbe-Test:** bestanden — sichtbar sind: keine Exoten/nicht jedes Tier, nur Französisch, teuer für das Gebotene, für Teenager zu wenig, Regen unklar. Keine pauschale 1-★-Karte (deren Kern steckt in 2 und 5).
+
+**Reserven:** L. E. 5★ Okt 2026, Rang 3 („Leider sind alle Tafeln und die Vorführungen auf Französisch, so dass diese für unsere Kinder nicht so spannend waren. Das Highlight war die Fütterung der Otter.“) — Alternative zu 4, wenn Sprache sichtbar statt gesprochen sein soll · M. R. 4★ Rang 8 (Preis, milder) · I. 2★ Aug 2026 („in 30 Minuten durch … teuer“) · S. K. 5★ Rang 22 (Schatten, deutsch) · Störche-Nähe („diebischer Storch“, 5★ Aug 2026).
+
+### 14.4 Vergleich bisheriges ↔ neues Konzept
+| | v2/v3 (Fragen) | v4 (Erkenntnisse) |
+|---|---|---|
+| Ausgangspunkt | fünf Fragen, dann passende Rezension | Rezensionen → Erkenntnisse → bester Beleg |
+| Text über der Karte | Besucherfrage | redaktionelle Überschrift (Frage bleibt als Option) |
+| Wetter | „Und an heißen Sommertagen?“ | „Viel Schatten, auch im Hochsommer“ + Voice-over: Kühle belegt, Regen kaum |
+| Dauer | „Wie viel Zeit …?“ + Durchschnittswert | „Mit Kindern kein Kurzbesuch“ + Tipp feste Zeiten |
+| Sprache | eigene Karte gestrichen / im Zitat (v3) | im Voice-over von 4 (belegt, ohne Karte) |
+| Reihenfolge | Alter, Zoo, Dauer, Hitze, Preis | Kinder, Tiere, Schatten, Zeit, Preis (Zeit → Preis als Brücke) |
+| Kennzeichnung | — | optional je Karte (belegt) |
+| Belege | v3: M. G., B. M., J. W., Maxime, M. F. | gleiche Belege (sie tragen auch die neuen Erkenntnisse); B. M. kürzer (Sprache wandert ins Voice-over) |
+
+### 14.5 Wetter und Besuchskomfort (differenziert)
+| Aspekt | Beleglage | Verwendung |
+|---|---|---|
+| Schatten | stark (~40 Texte, Google-Thema 44, auch 1★ räumt Kühle ein) | Überschrift 3 |
+| Hitze | stark (alle ausdrücklichen Erwähnungen positiv, 36 °C mit Kleinkind) | Beleg 3 |
+| Kühlung durch Wasser/Sprühnebel | mehrfach (Nebelbogen 2025, Sprühnebel 2026, Bachläufe) | Voice-over 3 |
+| Regen / wechselhaft | schwach (3 positive Erwähnungen; „bei trockenem Wetter machen“ 2024; „Wege bei Regen nicht“ 2019) | nur als „kaum Erfahrungen“ |
+| Unterstellmöglichkeiten, überdachte Bereiche | kaum erwähnt (eine überdachte Rutsche) | nicht behauptet |
+| Wege | kinderwagen-/rollatortauglich mehrfach + offizielle FAQ | nicht nötig (Erkenntnis 1 deckt „kleine Füße“) |
+| Sitzplätze im Schatten | mehrfach | — |
+| Tieraktivität | Tiere bei Hitze/Mittag teils versteckt/schlafend (einzelne) | im „nicht jedes Tier lässt sich blicken“ enthalten |
+| Saison | Jungstörche Frühjahr/Sommer, im Oktober keine; Winterpause | Reserve / Fazit-Frage 6 |
+
+### 14.6 Gestaltung Entwurf v2 (Feldnotiz) — umgesetzt, nicht freigegeben
+Studio: `http://localhost:3000/ReviewCheck-NaturOparC` (v2) · Referenz `…-EntwurfV1` (v1 pixelgleich) · `…-Kino`, `…-Glas` (Referenz, nicht weiterentwickelt). Preset `REVIEW_CHECK_ENTWURF_V2` in `src/review-check/presets.ts`. Änderungen: Überschriften, Karte +18 % (`kartenSkalierung` 1,18), Sterne +50 % in Gold mit sichtbaren Konturen, Kennzeichnung, Verfasser „Vorname + Maske“, Quelle als eigene ruhige Zeile, Hintergrund-Unschärfe 5 → 1,5 px und Abdunklung 0,62 → 0,5, Segment-Fortschritt, Haltezeit pro Abschnitt (automatisch, 18 Zeichen/s) → Gesamtdauer 57,2 s (vorher 48,5 s).
+
+### 14.7 Verfassernamen — Prüfung und Umsetzung
+- Wunsch: echter öffentlicher Name, sichtbar anonymisiert. **Vollständige Unschärfe** erfüllt die Urheberangabe nach Art. 25 Abs. 2 URG nicht (nennt die Quelle den Urheber, ist er anzugeben) → nicht als Standard.
+- **Umsetzung (Standard):** Vorname lesbar + Nachname als **weichgezeichnete Maske gleicher Länge** — der echte Nachname wird nie gerendert (weichgezeichneter echter Text lässt sich teils rekonstruieren) und nie gespeichert; `review-check.json` enthält nur Vorname + Zeichenzahl. Zusätzlich Quellenzeile in der YouTube-Beschreibung mit „Vorname Initial“. Keine erfundenen Namen; einwortige Anzeigenamen (Maxime) erscheinen wie bei Google.
+- Alternativen im Inspector (`layout.nameModus`): Vorname + Initial (vollständigste sichtbare Urheberangabe), Initialen, ganz weichgezeichnet, aus. Keine Rechtsberatung.
+
+### 14.8 Offene gestalterische Entscheidungen (Hypothesen, im Studio zu prüfen)
+1. Sterne +50 % / Gold `#C8921A` / Konturen — schneller erfassbar, aber zu dominant?
+2. Karte +18 % — passt das Verhältnis zur Überschrift und zum Motiv?
+3. Kennzeichnung auf der Karte — hilfreich oder zu viel Text? (abschaltbar)
+4. Namensdarstellung — „Vorname + Maske“ oder „Vorname + Initial“?
+5. Hintergrund-Unschärfe 1,5 px / Abdunklung 0,5 — Lesbarkeit auf hellem Himmel (Abschnitt 5) prüfen.
+6. Segment-Fortschritt statt „02 / 05“ — orientierend genug, ohne App-Anmutung?
+7. Lesetempo 18 Zeichen/s → 57 s gesamt; bei 20 Zeichen/s ca. 54 s. Nach der Voice-over-Aufnahme `voiceOverDauer` je Abschnitt eintragen.
+8. Überschrift zuerst (1,3 s), dann Karte — Rhythmus im Studio prüfen.
+
+### 14.9 Verbleibende Recherchegrenzen (zusätzlich zu §10)
+- Größenordnungen beruhen teils auf Google-Übersetzungen; Belegstärke-Einschätzungen sind redaktionell, nicht statistisch.
+- Relevanzrang nur für die deutsche Oberfläche erhoben.
+- Regen, Unterstellmöglichkeiten und Pflegezustand bleiben unklar; nicht im Video behauptet.

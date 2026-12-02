@@ -9,12 +9,14 @@ import type { Frage, ReviewCheckProps } from './schema';
 import { Palette, paletteOf, reviewCheckTimeline } from './presets';
 
 /**
- * TASAN Review Check — generic, configurable closing format (ENTWURF v1, not approved).
- * Structure: Intro (format + destination + Google rating) → N visitor questions (question, then a review as a visible
- * piece of evidence over our own footage) → personal verdict. Design 1920×1080 @ 30 fps, final export with --scale=2.
- * Rules: docs/PRODUCTION_STANDARDS.md §13/§14; content per video in src/<slug>/review-check.json.
+ * TASAN Review Check — generic, configurable closing format (ENTWURF v2, not approved; v1 kept as preset).
+ * Structure: Intro (format + destination + Google rating) → N sections (editorial headline / visitor question / insight
+ * sentence, then one review as a visible piece of evidence over our own footage) → personal verdict.
+ * Design 1920×1080 @ 30 fps, final export with --scale=2. Rules: docs/PRODUCTION_STANDARDS.md §13/§14;
+ * content per video in src/<slug>/review-check.json.
  * Signature ideas: (1) voice logic — our voice in Inter, visitor voice in Newsreader serif; (2) "Fokuswechsel" —
- * the footage racks out of focus when the review arrives and between sections (focus = attention).
+ * the footage racks slightly out of focus when the review arrives and between sections (focus = attention).
+ * Card layouts: `stil.kartenAufbau` 'redaktionell' (v2) or 'entwurf-v1' (reference, unchanged code path).
  */
 
 const { fontFamily: INTER } = loadInter('normal', { weights: ['500', '600', '700', '800'], subsets: ['latin', 'latin-ext'] });
@@ -82,6 +84,20 @@ const Shade: React.FC<{ ctx: Ctx; side: 'links' | 'rechts'; top?: boolean; amoun
 
 // ---------------------------------------------------------------- small building blocks
 const STAR_PATH = 'M12 1.6l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.36l-6.18 3.25L7 13.73 2 8.86l6.91-1z';
+
+const hexA = (hex: string, a: number) => {
+	const n = parseInt(hex.slice(1), 16);
+	return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};
+/** Mix a #RRGGBB colour towards white (t > 0) or black (t < 0). */
+const shade = (hex: string, t: number) => {
+	const n = parseInt(hex.slice(1), 16);
+	const target = t > 0 ? 255 : 0;
+	const m = (c: number) => Math.round(c + (target - c) * Math.abs(t));
+	return `rgb(${m((n >> 16) & 255)},${m((n >> 8) & 255)},${m(n & 255)})`;
+};
+
+/** Plain stars (intro, Entwurf v1 card). */
 export const Stars: React.FC<{ value: number; size: number; color: string; empty: string; appear?: (k: number) => number; gap?: number }> = ({ value, size, color, empty, appear, gap = 0.22 }) => (
 	<div style={{ display: 'flex', gap: size * gap }}>
 		{[0, 1, 2, 3, 4].map((k) => {
@@ -101,6 +117,30 @@ export const Stars: React.FC<{ value: number; size: number; color: string; empty
 	</div>
 );
 
+/** Editorial stars (v2 card): gold with a soft vertical gradient and a fine darker edge; empty stars keep a clear outline. */
+const GoldStars: React.FC<{ value: number; size: number; color: string; empty: number; appear?: (k: number) => number; gap: number }> = ({ value, size, color, empty, appear, gap }) => (
+	<div style={{ display: 'flex', gap: size * gap }}>
+		{[0, 1, 2, 3, 4].map((k) => {
+			const fill = clamp01(value - k);
+			const a = appear ? appear(k) : 1;
+			const id = `rc-gstar-${k}-${Math.round(value * 100)}-${Math.round(size)}`;
+			return (
+				<svg key={k} width={size} height={size} viewBox="-1 -1 26 26" style={{ opacity: a, scale: String(0.55 + 0.45 * a), overflow: 'visible' }}>
+					<defs>
+						<linearGradient id={`${id}-g`} x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stopColor={shade(color, 0.32)} />
+							<stop offset="1" stopColor={shade(color, -0.08)} />
+						</linearGradient>
+						<clipPath id={`${id}-c`}><rect x="-1" y="-1" width={26 * fill} height="26" /></clipPath>
+					</defs>
+					<path d={STAR_PATH} fill={hexA(color, 0.16 * empty)} stroke={hexA(color, empty)} strokeWidth={1.4} strokeLinejoin="round" />
+					<path d={STAR_PATH} fill={`url(#${id}-g)`} stroke={shade(color, -0.28)} strokeWidth={0.9} strokeLinejoin="round" clipPath={`url(#${id}-c)`} />
+				</svg>
+			);
+		})}
+	</div>
+);
+
 const Kicker: React.FC<{ ctx: Ctx; text: string; f: number; at: number; align?: 'left' | 'right'; color?: string }> = ({ ctx, text, f, at, align = 'left', color }) => {
 	const { u, pal, dur } = ctx;
 	const r = ENTER(ramp(f, at, dur(12)));
@@ -113,6 +153,7 @@ const Kicker: React.FC<{ ctx: Ctx; text: string; f: number; at: number; align?: 
 	);
 };
 
+/** Entwurf v1 progress: strokes under the "02 / 05" kicker. */
 const Progress: React.FC<{ ctx: Ctx; n: number; i: number; f: number; at: number; align: 'left' | 'right' }> = ({ ctx, n, i, f, at, align }) => {
 	const { u, pal, dur } = ctx;
 	return (
@@ -127,9 +168,24 @@ const Progress: React.FC<{ ctx: Ctx; n: number; i: number; f: number; at: number
 	);
 };
 
-const hexA = (hex: string, a: number) => {
-	const n = parseInt(hex.slice(1), 16);
-	return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+/** v2 progress: thin segments; finished ones solid, the current one fills with the section's running time. */
+const Segments: React.FC<{ ctx: Ctx; n: number; i: number; f: number; at: number; len: number; align: 'left' | 'right' }> = ({ ctx, n, i, f, at, len, align }) => {
+	const { u, pal, dur } = ctx;
+	const run = clamp01((f - at) / Math.max(1, len - at));
+	return (
+		<div style={{ display: 'flex', gap: 7 * u, flexDirection: align === 'right' ? 'row-reverse' : 'row' }}>
+			{Array.from({ length: n }).map((_, k) => {
+				const kk = align === 'right' ? n - 1 - k : k;
+				const a = ENTER(ramp(f, at + kk * 2, dur(10)));
+				const fill = kk < i ? 1 : kk === i ? 0.12 + 0.88 * run : 0;
+				return (
+					<div key={k} style={{ width: 38 * u, height: 4 * u, borderRadius: 2 * u, background: hexA(pal.text, 0.34), opacity: a, overflow: 'hidden', boxShadow: `0 ${1 * u}px ${6 * u}px rgba(0,0,0,0.25)` }}>
+						<div style={{ width: `${fill * 100}%`, height: '100%', background: kk === i ? pal.akzent : hexA(pal.text, 0.88), marginLeft: align === 'right' ? 'auto' : undefined }} />
+					</div>
+				);
+			})}
+		</div>
+	);
 };
 
 /** Words rise in one by one (our voice: Inter). Motion blur follows the entry speed. */
@@ -154,6 +210,23 @@ const WordReveal: React.FC<{ ctx: Ctx; text: string; f: number; at: number; styl
 			})}
 		</div>
 	);
+};
+
+/**
+ * Reviewer name (privacy-aware, never invented). The surname is NEVER rendered: blurred modes draw a neutral mask of
+ * the same length ("Xxxxxx"), so nothing can be recovered by de-blurring and the repo stores only the length.
+ */
+const ReviewerName: React.FC<{ q: Frage; mode: ReviewCheckProps['layout']['nameModus']; blur: number; u: number }> = ({ q, mode, blur, u }) => {
+	if (mode === 'aus') return null;
+	const first = q.autorVorname.trim();
+	if (!first || mode === 'initialen') return <>{q.autor}</>;
+	const mask = (len: number) => 'X' + 'x'.repeat(Math.max(0, len - 1));
+	const soft = (text: string) => <span style={{ display: 'inline-block', filter: `blur(${blur * u}px)`, opacity: 0.9 }}>{text}</span>;
+	const n = q.autorNachnameLaenge;
+	const lastInitial = (q.autor.trim().split(/\s+/).slice(1).pop() ?? '').replace(/\.$/, '');
+	if (mode === 'vorname-initial') return <>{first}{lastInitial ? ` ${lastInitial}.` : ''}</>;
+	if (mode === 'weich') return <>{soft(mask(first.length))}{n > 0 ? <> {soft(mask(n))}</> : null}</>;
+	return <>{first}{n > 0 ? <> {soft(mask(n))}</> : null}</>;
 };
 
 // ---------------------------------------------------------------- A · intro
@@ -198,20 +271,27 @@ const IntroBlock: React.FC<{ ctx: Ctx; len: number; ueb: number }> = ({ ctx, len
 /** On footage the paper-ink star colour is too dark; use the accent-warm star colour of the palette (light variant). */
 const STARS_ON_FOOTAGE = (pal: Palette) => (pal.material === 'papier' ? '#E9A548' : pal.sterne);
 
-// ---------------------------------------------------------------- B · one visitor question
+/** Text above the review, by `inhalt.darstellung` (falls back to whatever is filled in). */
+const headlineOf = (q: Frage, mode: ReviewCheckProps['inhalt']['darstellung']) =>
+	mode === 'frage' ? q.frage || q.ueberschrift : mode === 'erkenntnis' ? q.erkenntnis || q.ueberschrift : q.ueberschrift || q.frage;
+
+// ---------------------------------------------------------------- B · one section (headline/question + review)
 const QuestionBlock: React.FC<{ ctx: Ctx; q: Frage; i: number; n: number; len: number; ueb: number; last: boolean }> = ({ ctx, q, i, n, len, ueb, last }) => {
 	const f = useCurrentFrame();
 	const { fps } = useVideoConfig();
 	const { p, pal, u, W, H, dur } = ctx;
 	const L = p.layout;
 	const T = p.timing;
-	const cardSide: 'links' | 'rechts' = L.kartenSeite === 'wechselnd' ? (i % 2 === 0 ? 'rechts' : 'links') : L.kartenSeite;
+	const v1 = p.stil.kartenAufbau === 'entwurf-v1';
+	const mode = p.inhalt.darstellung;
+	const k = L.kartenSkalierung;
+	const cardSide: 'links' | 'rechts' = q.kartenSeite !== 'auto' ? q.kartenSeite : L.kartenSeite === 'wechselnd' ? (i % 2 === 0 ? 'rechts' : 'links') : L.kartenSeite;
 	const qSide: 'links' | 'rechts' = cardSide === 'rechts' ? 'links' : 'rechts';
 	const align = qSide === 'links' ? 'left' : 'right';
 	const sideSign = cardSide === 'rechts' ? 1 : -1;
 	const big = L.variante === 'gross' || (L.variante === 'auto' && q.zitat.length <= 70);
-	const cardW = W * (L.kartenBreite + (big ? 0 : 0.06));
-	const quoteSize = L.zitatGroesse * (big ? 1 : 0.82) * u;
+	const cardW = W * (L.kartenBreite + (big ? 0 : 0.06)) * k;
+	const quoteSize = L.zitatGroesse * (big ? 1 : 0.82) * u * k;
 	const safeX = W * L.safeArea;
 
 	// timeline (frames, local)
@@ -239,18 +319,27 @@ const QuestionBlock: React.FC<{ ctx: Ctx; q: Frage; i: number; n: number; len: n
 	const cardBlur = T.bewegungsunschaerfe * Math.min(6, vel * T.distanz * 0.28) + exit * 4 * T.bewegungsunschaerfe;
 	const shadow = p.stil.schatten;
 	const radius = pal.material === 'glas' ? Math.max(L.kartenRadius, 18) : L.kartenRadius;
+	const paperV2: React.CSSProperties = {
+		// warm paper with a barely visible top light, a long soft drop shadow and a tight contact shadow
+		background: `linear-gradient(172deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 38%), ${hexA(pal.karte, pal.kartenOpazitaet)}`,
+		boxShadow: `0 ${34 * u}px ${80 * u}px rgba(0,0,0,${0.4 * shadow}), 0 ${10 * u}px ${22 * u}px rgba(0,0,0,${0.2 * shadow}), 0 ${2 * u}px ${3 * u}px rgba(0,0,0,${0.16 * shadow})`,
+		border: pal.rahmen > 0 ? `${pal.rahmen * u}px solid ${pal.rahmenFarbe}` : undefined,
+	};
 	const cardBg: React.CSSProperties =
 		pal.material === 'papier'
-			? { background: hexA(pal.karte, pal.kartenOpazitaet), boxShadow: `0 ${26 * u}px ${60 * u}px rgba(0,0,0,${0.42 * shadow}), 0 ${4 * u}px ${12 * u}px rgba(0,0,0,${0.22 * shadow})`, border: pal.rahmen > 0 ? `${pal.rahmen * u}px solid ${pal.rahmenFarbe}` : undefined }
+			? v1
+				? { background: hexA(pal.karte, pal.kartenOpazitaet), boxShadow: `0 ${26 * u}px ${60 * u}px rgba(0,0,0,${0.42 * shadow}), 0 ${4 * u}px ${12 * u}px rgba(0,0,0,${0.22 * shadow})`, border: pal.rahmen > 0 ? `${pal.rahmen * u}px solid ${pal.rahmenFarbe}` : undefined }
+				: paperV2
 			: pal.material === 'glas'
 				? { background: hexA(pal.karte, pal.kartenOpazitaet), backdropFilter: `blur(${22 * u}px) saturate(1.25)`, border: `${Math.max(1, pal.rahmen) * u}px solid ${pal.rahmenFarbe}`, boxShadow: `0 ${20 * u}px ${50 * u}px rgba(0,0,0,${0.3 * shadow})` }
 				: {};
 	const onFootage = pal.material !== 'papier';
 	const quoteShadow = onFootage ? `0 ${2 * u}px ${14 * u}px rgba(0,0,0,0.55)` : undefined;
-	const starsColor = pal.material === 'papier' ? pal.sterne : STARS_ON_FOOTAGE(pal);
-	const starIn = (k: number) => ENTER(ramp(f, cardIn + dur(8) + k * T.versatz, dur(10)));
+	const starsColor = pal.material === 'papier' ? p.stil.sterneFarbe : STARS_ON_FOOTAGE(pal);
+	const starIn = (kk: number) => ENTER(ramp(f, cardIn + dur(8) + kk * T.versatz, dur(10)));
 	const quoteIn = ENTER(ramp(f, cardIn + dur(6), dur(16)));
 	const srcIn = ENTER(ramp(f, cardIn + dur(16), dur(14)));
+	const labelIn = ENTER(ramp(f, cardIn + dur(12), dur(14)));
 	const ta = L.textAusrichtung === 'zentriert' ? 'center' : 'left';
 	const letterbox = pal.letterbox ? ENTER(ramp(f, cardIn - dur(4), dur(18))) * (1 - exit) : 0;
 
@@ -262,9 +351,15 @@ const QuestionBlock: React.FC<{ ctx: Ctx; q: Frage; i: number; n: number; len: n
 		display: 'flex', flexDirection: 'column', alignItems: align === 'left' ? 'flex-start' : 'flex-end', gap: 16 * u,
 		opacity: 1 - exit, translate: `0 ${-exit * T.distanz * 0.35 * u}px`, filter: exit > 0 ? `blur(${exit * 5 * T.bewegungsunschaerfe * u}px)` : undefined,
 	};
-	const words = q.frage.split(/\s+/).length;
+	const headline = headlineOf(q, mode);
+	const words = headline.split(/\s+/).length;
 	const insightAt = qIn + 8 + words * T.versatz + dur(4);
 	const srcLine = [p.inhalt.quelleKarte, q.autor, q.datum].filter(Boolean).join(' · ');
+	const nn = (x: number) => String(x).padStart(2, '0');
+	const kicker = mode === 'frage' ? `Besucherfrage ${nn(i + 1)} / ${nn(n)}` : `${nn(i + 1)} / ${nn(n)}`;
+	const sentence = mode === 'erkenntnis';
+	const label = L.kennzeichnungZeigen ? q.kennzeichnung.trim() : '';
+	const qs = L.quelleGroesse * u * k;
 
 	return (
 		<AbsoluteFill style={{ opacity: fadeIn }}>
@@ -280,14 +375,20 @@ const QuestionBlock: React.FC<{ ctx: Ctx; q: Frage; i: number; n: number; len: n
 					<div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: H * 0.075 * letterbox, background: '#000' }} />
 				</>
 			)}
-			{/* question = our voice (Inter) */}
+			{/* headline / question = our voice (Inter) */}
 			<div style={qBlockStyle}>
-				<div style={{ display: 'flex', flexDirection: 'column', gap: 12 * u, alignItems: align === 'left' ? 'flex-start' : 'flex-end' }}>
-					<Kicker ctx={ctx} text={`Besucherfrage ${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`} f={f} at={qIn} align={align} />
-					{L.fortschritt && <Progress ctx={ctx} n={n} i={i} f={f} at={qIn + 4} align={align} />}
-				</div>
-				<WordReveal ctx={ctx} text={q.frage} f={f} at={qIn + 8} align={align} style={{ fontFamily: INTER, fontWeight: 700, fontSize: L.frageGroesse * u, lineHeight: 1.06, letterSpacing: -1.2 * u, color: pal.text, textShadow: `0 ${2 * u}px ${18 * u}px rgba(0,0,0,0.35)` }} />
-				{L.erkenntnisZeigen && q.erkenntnis && (
+				{L.fortschritt === 'zahl' && (
+					<div style={{ display: 'flex', flexDirection: 'column', gap: 12 * u, alignItems: align === 'left' ? 'flex-start' : 'flex-end' }}>
+						<Kicker ctx={ctx} text={kicker} f={f} at={qIn} align={align} />
+						<Progress ctx={ctx} n={n} i={i} f={f} at={qIn + 4} align={align} />
+					</div>
+				)}
+				{L.fortschritt === 'segmente' && <Segments ctx={ctx} n={n} i={i} f={f} at={qIn + 2} len={len} align={align} />}
+				<WordReveal
+					ctx={ctx} text={headline} f={f} at={qIn + 8} align={align}
+					style={{ fontFamily: INTER, fontWeight: sentence ? 600 : 700, fontSize: L.frageGroesse * (sentence ? 0.62 : 1) * u, lineHeight: sentence ? 1.16 : 1.06, letterSpacing: (sentence ? -0.5 : -1.2) * u, color: pal.text, textShadow: `0 ${2 * u}px ${18 * u}px rgba(0,0,0,0.35)` }}
+				/>
+				{L.erkenntnisZeigen && !sentence && q.erkenntnis && (
 					<div style={{ fontFamily: INTER, fontWeight: 500, fontSize: 27 * u, lineHeight: 1.3, color: hexA(pal.text, 0.88), textAlign: align, textWrap: 'balance', opacity: ENTER(ramp(f, insightAt, dur(14))), translate: `0 ${(1 - ENTER(ramp(f, insightAt, dur(14)))) * 12 * u}px`, maxWidth: 760 * u, textShadow: `0 ${1 * u}px ${10 * u}px rgba(0,0,0,0.45)` }}>
 						{q.erkenntnis}
 					</div>
@@ -300,26 +401,58 @@ const QuestionBlock: React.FC<{ ctx: Ctx; q: Frage; i: number; n: number; len: n
 						style={{
 							...cardBg,
 							borderRadius: radius * u,
-							padding: pal.material === 'ohne' ? 0 : L.innenabstand * u,
+							padding: pal.material === 'ohne' ? 0 : L.innenabstand * u * k,
 							opacity: clamp01(s * 2.4) * (1 - exit),
 							translate: `${cardX}px ${cardY}px`,
 							rotate: `${cardRot}deg`,
 							scale: String(cardScale),
 							transform: depth > 0 ? `rotateY(${-sideSign * depth * 7 * (1 - s)}deg)` : undefined,
 							filter: cardBlur > 0.15 ? `blur(${cardBlur * u}px)` : undefined,
-							display: 'flex', flexDirection: 'column', gap: L.abstand * u, alignItems: ta === 'center' ? 'center' : 'flex-start', textAlign: ta,
+							display: 'flex', flexDirection: 'column', gap: L.abstand * u * k, alignItems: ta === 'center' ? 'center' : 'flex-start', textAlign: ta,
 							overflow: 'hidden', position: 'relative',
 						}}
 					>
-						{pal.material === 'papier' && <PaperGrain />}
-						<Stars value={q.sterne} size={L.sterneGroesse * u} color={starsColor} empty={pal.material === 'papier' ? hexA(pal.kartenText, 0.12) : hexA(pal.text, 0.25)} appear={starIn} />
-						<div style={{ fontFamily: p.stil.zitatSchrift === 'serif' ? SERIF : INTER, fontWeight: p.stil.zitatSchrift === 'serif' ? 400 : 500, fontSize: quoteSize, lineHeight: L.zeilenabstand, color: pal.kartenText, opacity: quoteIn, translate: `0 ${(1 - quoteIn) * 14 * u}px`, textShadow: quoteShadow, letterSpacing: p.stil.zitatSchrift === 'serif' ? -0.2 * u : -0.4 * u }}>
-							„{q.zitat}“
-						</div>
-						<div style={{ display: 'flex', flexDirection: 'column', gap: 4 * u, opacity: srcIn, alignItems: ta === 'center' ? 'center' : 'flex-start' }}>
-							<div style={{ fontFamily: INTER, fontWeight: 600, fontSize: L.quelleGroesse * u, letterSpacing: '0.06em', textTransform: 'uppercase', color: onFootage ? pal.kartenNeben : pal.kartenNeben, textShadow: quoteShadow }}>{srcLine}</div>
-							{q.uebersetzung && <div style={{ fontFamily: SERIF_ITALIC, fontStyle: 'italic', fontSize: (L.quelleGroesse + 1) * u, color: pal.kartenNeben, textShadow: quoteShadow }}>{q.uebersetzung}</div>}
-						</div>
+						{pal.material === 'papier' && <PaperGrain amount={p.stil.papierStruktur} mottle={!v1} />}
+						{v1 ? (
+							<>
+								<Stars value={q.sterne} size={L.sterneGroesse * u * k} color={starsColor} empty={pal.material === 'papier' ? hexA(pal.kartenText, p.stil.sterneLeer) : hexA(pal.text, 0.25)} appear={starIn} gap={L.sterneAbstand} />
+								<div style={{ fontFamily: p.stil.zitatSchrift === 'serif' ? SERIF : INTER, fontWeight: p.stil.zitatSchrift === 'serif' ? 400 : 500, fontSize: quoteSize, lineHeight: L.zeilenabstand, color: pal.kartenText, opacity: quoteIn, translate: `0 ${(1 - quoteIn) * 14 * u}px`, textShadow: quoteShadow, letterSpacing: p.stil.zitatSchrift === 'serif' ? -0.2 * u : -0.4 * u }}>
+									„{q.zitat}“
+								</div>
+								<div style={{ display: 'flex', flexDirection: 'column', gap: 4 * u, opacity: srcIn, alignItems: ta === 'center' ? 'center' : 'flex-start' }}>
+									<div style={{ fontFamily: INTER, fontWeight: 600, fontSize: L.quelleGroesse * u * k, letterSpacing: '0.06em', textTransform: 'uppercase', color: onFootage ? pal.kartenNeben : pal.kartenNeben, textShadow: quoteShadow }}>{srcLine}</div>
+									{q.uebersetzung && <div style={{ fontFamily: SERIF_ITALIC, fontStyle: 'italic', fontSize: (L.quelleGroesse + 1) * u * k, color: pal.kartenNeben, textShadow: quoteShadow }}>{q.uebersetzung}</div>}
+								</div>
+							</>
+						) : (
+							<>
+								{/* header: stars (primary) + editorial label */}
+								<div style={{ display: 'flex', width: '100%', alignItems: 'center', justifyContent: 'space-between', gap: 18 * u * k }}>
+									<GoldStars value={q.sterne} size={L.sterneGroesse * u * k} color={starsColor} empty={p.stil.sterneLeer} appear={starIn} gap={L.sterneAbstand} />
+									{label && (
+										<div style={{ display: 'flex', alignItems: 'center', gap: 8 * u * k, opacity: labelIn, fontFamily: INTER, fontWeight: 700, fontSize: qs * 0.86, letterSpacing: '0.14em', textTransform: 'uppercase', color: pal.akzent, whiteSpace: 'nowrap' }}>
+											<div style={{ width: 7 * u * k, height: 7 * u * k, borderRadius: 99, background: pal.akzent }} />
+											{label}
+										</div>
+									)}
+								</div>
+								<div style={{ fontFamily: p.stil.zitatSchrift === 'serif' ? SERIF : INTER, fontWeight: p.stil.zitatSchrift === 'serif' ? 400 : 500, fontSize: quoteSize, lineHeight: L.zeilenabstand, color: pal.kartenText, opacity: quoteIn, translate: `0 ${(1 - quoteIn) * 14 * u}px`, letterSpacing: p.stil.zitatSchrift === 'serif' ? -0.2 * u : -0.4 * u, textWrap: 'pretty' } as React.CSSProperties}>
+									„{q.zitat}“
+								</div>
+								{/* footer: who (privacy-aware) and where/when from — visible, never dominant */}
+								<div style={{ width: '100%', borderTop: `${1 * u}px solid ${hexA(pal.kartenText, 0.14)}`, paddingTop: L.abstand * 0.75 * u * k, display: 'flex', flexDirection: 'column', gap: 4 * u * k, opacity: srcIn, alignItems: ta === 'center' ? 'center' : 'flex-start' }}>
+									{L.nameModus !== 'aus' && (
+										<div style={{ fontFamily: INTER, fontWeight: 600, fontSize: qs * 1.12, color: hexA(pal.kartenText, 0.86) }}>
+											<ReviewerName q={q} mode={L.nameModus} blur={p.stil.nameUnschaerfe} u={u * k} />
+										</div>
+									)}
+									<div style={{ fontFamily: INTER, fontWeight: 500, fontSize: qs, color: pal.kartenNeben }}>
+										{[p.inhalt.quelleKarte, q.datum].filter(Boolean).join(' · ')}
+										{q.uebersetzung && <span style={{ fontFamily: SERIF_ITALIC, fontStyle: 'italic', fontSize: qs * 1.06 }}> · {q.uebersetzung}</span>}
+									</div>
+								</div>
+							</>
+						)}
 					</div>
 				</div>
 			)}
@@ -327,12 +460,20 @@ const QuestionBlock: React.FC<{ ctx: Ctx; q: Frage; i: number; n: number; len: n
 	);
 };
 
-/** Very subtle paper fibre (deterministic SVG noise) so the note reads as printed paper, not as a UI panel. */
-const PaperGrain: React.FC = () => (
-	<svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.07, pointerEvents: 'none' }}>
-		<filter id="rc-paper"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" /><feColorMatrix type="saturate" values="0" /></filter>
-		<rect width="100%" height="100%" filter="url(#rc-paper)" />
-	</svg>
+/** Subtle paper fibre (deterministic SVG noise) so the note reads as printed paper, not as a UI panel; v2 adds faint mottling. */
+const PaperGrain: React.FC<{ amount: number; mottle: boolean }> = ({ amount, mottle }) => (
+	<>
+		<svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: amount, pointerEvents: 'none' }}>
+			<filter id="rc-paper"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" /><feColorMatrix type="saturate" values="0" /></filter>
+			<rect width="100%" height="100%" filter="url(#rc-paper)" />
+		</svg>
+		{mottle && amount > 0 && (
+			<svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: amount * 0.7, pointerEvents: 'none', mixBlendMode: 'multiply' }}>
+				<filter id="rc-paper-mottle"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3" /><feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.47  0 0 0 0 0.36  0 0 0 0.9 0" /></filter>
+				<rect width="100%" height="100%" filter="url(#rc-paper-mottle)" />
+			</svg>
+		)}
+	</>
 );
 
 // ---------------------------------------------------------------- C · personal verdict
@@ -391,14 +532,15 @@ export const ReviewCheck: React.FC<ReviewCheckProps> = (p) => {
 	const { fps } = useVideoConfig();
 	const tl = reviewCheckTimeline(p, fps);
 	const fragen = p.inhalt.fragen.slice(0, tl.n);
+	const label = p.inhalt.darstellung === 'frage' ? 'Frage' : 'Abschnitt';
 	return (
 		<AbsoluteFill style={{ backgroundColor: '#000' }}>
 			<Sequence name="A · Intro" durationInFrames={tl.intro + tl.ueb}>
 				<IntroBlock ctx={ctx} len={tl.intro} ueb={tl.ueb} />
 			</Sequence>
 			{fragen.map((q, i) => (
-				<Sequence key={i} name={`B · Frage ${i + 1}`} from={tl.fragenStarts[i]} durationInFrames={tl.frage + tl.ueb}>
-					<QuestionBlock ctx={ctx} q={q} i={i} n={tl.n} len={tl.frage} ueb={tl.ueb} last={false} />
+				<Sequence key={i} name={`B · ${label} ${i + 1}`} from={tl.fragenStarts[i]} durationInFrames={tl.lens[i] + tl.ueb}>
+					<QuestionBlock ctx={ctx} q={q} i={i} n={tl.n} len={tl.lens[i]} ueb={tl.ueb} last={false} />
 				</Sequence>
 			))}
 			<Sequence name="C · Fazit" from={tl.fazitStart} durationInFrames={tl.fazit}>
@@ -407,7 +549,7 @@ export const ReviewCheck: React.FC<ReviewCheckProps> = (p) => {
 			<SoundLayer p={p} starts={tl.fragenStarts} />
 			{p.entwurfsHinweis && (
 				<div style={{ position: 'absolute', top: 18 * ctx.u, right: 22 * ctx.u, background: 'rgba(255,138,42,0.92)', color: '#1B1208', fontFamily: INTER, fontWeight: 700, fontSize: 15 * ctx.u, letterSpacing: '0.1em', padding: `${4 * ctx.u}px ${10 * ctx.u}px`, borderRadius: 4 * ctx.u }}>
-					ENTWURF v1 · NICHT FREIGEGEBEN
+					{p.entwurfsText}
 				</div>
 			)}
 		</AbsoluteFill>

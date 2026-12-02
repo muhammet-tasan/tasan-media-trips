@@ -31,33 +31,33 @@ Nicht nachweisbar: …
 | D · Höchste | erste ~40 | | |
 | E · Gesamtbestand | Verteilung, Google-Themen, Stichwörter | | |
 
-## 3. Perspektive eines Besuchers, der noch überlegt
-Entscheidende Fragen; was die offizielle Website **nicht** beantwortet.
+## 3. Zielgruppe (internes Werkzeug)
+Wer überlegt hinzufahren, welche Fragen hat er (nur intern), was beantwortet die offizielle Website **nicht**?
 
-## 4. Kandidaten und Bewertung (1–3)
-| Kandidatenfrage | E | Z | I | N | U | R | A | M | Σ | Entscheidung |
-|---|---|---|---|---|---|---|---|---|---|---|
+## 4. Ergebnisoffene Analyse
+Besonders relevante Rezensionen und konkrete Erfahrungen; wiederkehrende Themen — **positiv · gemischt · negativ** getrennt; wiederkehrende Probleme vs. Einzelfälle; Widersprüche; Überraschungen; Veränderungen über die Zeit.
 
-**Rezensionsauswahl — zwei getrennte Ebenen:**
-| Frage | Kandidat (Initialen, ★, Monat) | Google: Relevanzrang · Hilfreich | Redaktionell: konkret · aktuell · repräsentativ · Original/Übersetzung · Kartentauglichkeit | Entscheidung |
+## 5. Kandidaten-Erkenntnisse und Bewertung (1–3)
+Kriterien (§14.3): W Informationswert für dieses Ziel · E Entscheidungsrelevanz · Z Zielgruppe · B Belegstärke (Muster) · N Neugier/Überraschung · U Unterschiedlichkeit · R Aussagekraft der Belege · M eigenes Material
+| Kandidaten-Erkenntnis | Beleglage (Größenordnung, Gegenstimmen) | W | E | Z | B | N | U | R | M | Σ | Entscheidung |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+
+**Belege — zwei getrennte Ebenen:**
+| Erkenntnis | Kandidat (Initialen, ★, Monat) | Google: Relevanzrang · Hilfreich | Redaktionell: konkret · aktuell · repräsentativ · Original/Übersetzung · Kartentauglichkeit | Entscheidung |
 |---|---|---|---|---|
-Werbe-Test: Könnte die Auswahl so in einer Anzeige stehen? → …
+Werbe-Test: Könnte die Auswahl so als Werbung stehen? → …
 
-## 5. Themenanalyse / Schwerpunktthema (z. B. Wetter)
-Muster mit Größenordnung, Widersprüche, Einzelfälle, Veränderungen über die Zeit, Kernerkenntnis in einem Satz.
-
-## 6. Die Fragen und Rezensionen (Reihenfolge im Video)
-### Frage n — „…“
+## 6. Die Erkenntnisse und Belege (Reihenfolge im Video)
+### n — Überschrift „…“ · Kennzeichnung „…“
+- **Erkenntnis / Beleglage:** … (Muster, Größenordnung, Gegenstimmen; trägt die Kennzeichnung?)
 - **Original (<Sprache>):** …
 - **Kurzzitat (Original | eigene Übersetzung):** …
-- **Sterne / Datum / Quelle:** …
+- **Sterne / Datum / Quelle:** … · Verfasser: Initialen (öffentlicher Vorname + Nachnamenlänge nur in `review-check.json`)
 - **Google-Relevanz:** Rang n in „Relevanteste“ (Oberflächensprache) · Hilfreich n
 - **Begründung:** …
-- **Einordnung:** Muster oder Einzelerfahrung, Gegenstimmen
-- **Einblendung:** …
-- **Voice-over:** … (Erkenntnis, ~11–14 Wörter, liest nicht das Zitat vor)
-- **Szene:** Rohclip + Start
-**Reserve:** …
+- **Voice-over:** … (Einordnung, ~11–15 Wörter, liest nicht das Zitat, wiederholt nicht die Überschrift)
+- **Szene:** Rohclip + Start · Kartenseite (Motiv frei?)
+**Reserven:** …
 
 ## 7. Ergänzende Erkenntnisse (ohne Karte)
 

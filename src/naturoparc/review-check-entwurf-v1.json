@@ -1,0 +1,82 @@
+{
+  "_hinweis": "REFERENZ: Inhalt v2 (Fragenformat) für die Kompositionen ReviewCheck-NaturOparC-EntwurfV1/-Kino/-Glas. Nicht weiterentwickeln. Aktueller Inhalt: review-check.json. Quellen: analysis/naturoparc/REVIEW_CHECK.md §6.",
+  "inhalt": {
+    "ziel": "NaturOparC",
+    "ort": "Hunawihr · Elsass",
+    "titel": "Review Check",
+    "bewertung": 4.5,
+    "anzahlBewertungen": 5835,
+    "stand": "Stand: 1. Dezember 2026",
+    "quelle": "Google-Bewertungen",
+    "quelleKarte": "Google-Rezension",
+    "darstellung": "frage",
+    "anzahlFragen": 5,
+    "fragen": [
+      {
+        "frage": "Für welches Alter lohnt es sich?",
+        "erkenntnis": "Ideal für kleinere Kinder – für Teenager eher wenig spektakulär.",
+        "zitat": "Angenehm mit Kindern im Kindergarten- und Grundschulalter.",
+        "sterne": 4,
+        "autor": "C. U.",
+        "datum": "April 2026",
+        "uebersetzung": "aus dem Französischen übersetzt",
+        "hintergrund": "_footage/naturoparc/review-check/q1-trittsteine.mp4",
+        "hintergrundStart": 1.5
+      },
+      {
+        "frage": "Zoo oder Naturpark?",
+        "erkenntnis": "Heimische Arten und Artenschutz statt Exoten.",
+        "zitat": "Sicher gibt es weniger Artenvielfalt als in anderen Parks, aber ihr Ziel ist ein anderes.",
+        "sterne": 4,
+        "autor": "M. V.",
+        "datum": "August 2026",
+        "uebersetzung": "aus dem Französischen übersetzt",
+        "hintergrund": "_footage/naturoparc/review-check/q2-schwaene.mp4",
+        "hintergrundStart": 0
+      },
+      {
+        "frage": "Wie viel Zeit sollte man einplanen?",
+        "erkenntnis": "Meist rund zwei Stunden – Fütterungen und Vorführungen zu festen Zeiten.",
+        "zitat": "Rechnen Sie mit etwa zwei Stunden … und verpassen Sie nicht die festen Programmpunkte wie die Otterfütterung.",
+        "sterne": 5,
+        "autor": "P. S.",
+        "datum": "Mai 2026",
+        "uebersetzung": "aus dem Englischen übersetzt",
+        "hintergrund": "_footage/naturoparc/review-check/q3-otter.mp4",
+        "hintergrundStart": 0
+      },
+      {
+        "frage": "Und an heißen Sommertagen?",
+        "erkenntnis": "Viel Schatten – an heißen Tagen ein echter Vorteil.",
+        "zitat": "Wir waren bei 36 Grad mit einem dreijährigen Kind dort und haben nicht unter der Hitze gelitten.",
+        "sterne": 5,
+        "autor": "M.",
+        "datum": "Juli 2026",
+        "uebersetzung": "aus dem Französischen übersetzt",
+        "hintergrund": "_footage/naturoparc/review-check/q4-schatten.mp4",
+        "hintergrundStart": 0
+      },
+      {
+        "frage": "Ist der Eintritt sein Geld wert?",
+        "erkenntnis": "Oft kritisiert – manche finden den Preis aber fair.",
+        "zitat": "Schön und es ist toll, den Tieren so nah sein zu können. … Allerdings empfanden wir den Eintritt als gesalzen.",
+        "sterne": 4,
+        "autor": "M. R.",
+        "datum": "April 2026",
+        "uebersetzung": "",
+        "hintergrund": "_footage/naturoparc/review-check/q5-eingang.mp4",
+        "hintergrundStart": 0
+      }
+    ],
+    "fazit": {
+      "kennung": "Unser Fazit",
+      "text": "PLATZHALTER – euer persönliches Fazit folgt nach euren Antworten (Für wen? Lohnt es sich? Was hat den Kindern gefallen?).",
+      "empfehlung": "PLATZHALTER – kurze Empfehlung oder Einschränkung",
+      "platzhalter": true,
+      "hintergrund": "_footage/naturoparc/review-check/fazit-rueckweg.mp4",
+      "hintergrundStart": 0
+    },
+    "introHintergrund": "_footage/naturoparc/review-check/intro-storchennest.mp4",
+    "introHintergrundStart": 0
+  }
+}
