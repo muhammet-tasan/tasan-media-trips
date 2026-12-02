@@ -75,7 +75,8 @@ spl = np.fft.rfftfreq(N, 1 / SR)
 tail = np.fft.irfft(np.fft.rfft(rng.standard_normal(N)) / np.sqrt(1 + (spl / 500) ** 4), n=N)
 tail = tail / np.abs(tail).max() * np.minimum(1, tl / 0.12) ** 2 * np.exp(-tl / 0.45) * on
 land = sub + 0.5 * tail
-cont += amps[97.5] * 1.4 * land / np.abs(land).max()
+if len(sys.argv) < 4 or sys.argv[3] != '--bed':  # --bed: no built-in landing tone (landing stems are separate since 2026-12-02)
+    cont += amps[97.5] * 1.4 * land / np.abs(land).max()
 # level match: the re-synthesis holds the tonal partials only -> scale it to the original's RMS in 4.40–4.90 s (no dip)
 ref = orig[int(4.40 * SR): int(4.90 * SR)].mean(axis=1)
 mine = cont[int(4.40 * SR): int(4.90 * SR)]
