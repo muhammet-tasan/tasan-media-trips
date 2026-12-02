@@ -78,7 +78,7 @@ export const reviewCheckSchema = z.object({
 		nameModus: z.enum(['vorname-weich', 'vorname-initial', 'initialen', 'weich', 'aus']).describe('Verfassername: Vorname + weichgezeichnete Nachnamen-Maske · Vorname + Initial · Initialen · ganz weichgezeichnet · aus'),
 	}),
 	hintergrund: z.object({
-		modus: z.enum(['video', 'bild', 'farbe']).describe('Hintergrund: eigenes Video, Bild oder Farbfläche'),
+		modus: z.enum(['video', 'bild', 'farbe', 'transparent']).describe('Hintergrund: eigenes Video, Bild, Farbfläche oder transparent (nur für den Overlay-Export als ProRes 4444; Footage, Farbkorrektur und Fokuswechsel liegen dann in CapCut)'),
 		helligkeit: z.number().min(0.4).max(1.3).step(0.01).describe('Helligkeit des Hintergrunds'),
 		saettigung: z.number().min(0).max(1.4).step(0.01).describe('Farbsättigung des Hintergrunds'),
 		abdunklung: z.number().min(0).max(1).step(0.01).describe('Lesbarkeits-Verlauf hinter Text (0 = aus)'),
@@ -112,6 +112,7 @@ export const reviewCheckSchema = z.object({
 		rezension: z.number().min(2).max(10).step(0.1).describe('Haltezeit der Rezension: fest (Modus fest) bzw. Mindestwert (Modus auto), s'),
 		haltezeitModus: z.enum(['auto', 'fest']).describe('auto = aus Zitatlänge und Lesetempo (pro Abschnitt überschreibbar) · fest = für alle gleich (Entwurf v1)'),
 		lesetempo: z.number().min(10).max(25).step(0.5).describe('Lesetempo für die automatische Haltezeit (Zeichen pro Sekunde)'),
+		haltezeitKorrektur: z.number().min(-3).max(3).step(0.1).describe('Korrektur der berechneten Haltezeit jeder Rezension (s; eigene Haltezeit pro Abschnitt bleibt unverändert)'),
 		uebergang: z.number().min(0.3).max(1.5).step(0.05).describe('Übergang zwischen Abschnitten (Fokuswechsel, s)'),
 		fazit: z.number().min(4).max(16).step(0.1).describe('Dauer persönliches Fazit (s)'),
 		ausblenden: z.number().min(0).max(2).step(0.1).describe('Abblende am Ende (s, 0 = aus)'),

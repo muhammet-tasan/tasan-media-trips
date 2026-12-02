@@ -364,3 +364,18 @@ Studio: `http://localhost:3000/ReviewCheck-NaturOparC` (v2) · Referenz `…-Ent
 - Größenordnungen beruhen teils auf Google-Übersetzungen; Belegstärke-Einschätzungen sind redaktionell, nicht statistisch.
 - Relevanzrang nur für die deutsche Oberfläche erhoben.
 - Regen, Unterstellmöglichkeiten und Pflegezustand bleiben unklar; nicht im Video behauptet.
+
+### 14.10 Entwurf v3 — kürzere Haltezeiten, Export vorbereitet (2026-12-02)
+Nutzer: Entwurf gefällt grundsätzlich; jede Rezension standardmäßig 1 s (30 Frames) kürzer, Animationen unverändert, sonst keine Gestaltungsänderung. Umsetzung: `timing.haltezeitKorrektur` = −1 im neuen Preset `REVIEW_CHECK_ENTWURF_V3` (Studio `ReviewCheck-NaturOparC`); v2 bleibt als `…-EntwurfV2` zum Vergleich (pixelgleich geprüft), eigene Haltezeit pro Abschnitt weiterhin im Inspector. **Gesamtdauer automatisch: 52,2 s** (v2: 57,2 s).
+
+| Abschnitt | Zeichen | Haltezeit v2 → v3 | Lesefenster v3 | Lesetempo v3 |
+|---|---|---|---|---|
+| 1 Kinder | 86 | 6,2 → 5,2 s | 4,4 s | 19,4 Z/s |
+| 2 Heimische Tiere | 106 | 7,3 → 6,3 s | 5,5 s | 19,1 Z/s |
+| 3 Schatten | 96 | 6,7 → 5,7 s | 5,0 s | 19,3 Z/s |
+| 4 Kein Kurzbesuch | 126 | 8,4 → 7,4 s | 6,7 s | 18,9 Z/s |
+| 5 Preis | 102 | 7,1 → 6,1 s | 5,3 s | 19,2 Z/s |
+
+Lesefenster = Haltezeit − ca. 0,75 s (Zitat einblenden, Ausblendung). Alle unter 20 Z/s (übliche Obergrenze für Untertitel), aber knapper als v2 (~16 Z/s); dazu kommt der Überschrift-Vorlauf von 1,3 s. Falls ein Zitat im Studio zu kurz wirkt: nur diesen Abschnitt über `dauer` verlängern.
+
+**Export vorbereitet, nicht ausgeführt:** `scripts/review-check/export.py` (`mp4` deckend mit Footage 4K · `alpha` transparentes Overlay ProRes 4444 · `alpha-test` · `check`). **Alpha-Test gerendert** (nur Abschnitt 1, Frames 150–364): `out/naturoparc/review-check/ReviewCheck-NaturOparC-Transparent_alpha-test.mov` — ProRes 4444 (Profil 4), `yuva444p12le`, 1920×1080, 30 fps, 7,17 s, ohne Ton, 642 MB; Alpha 0…255, Bild 120: 18 % deckend (Karte, Überschrift), 82 % weich (Schatten, Abdunklung, Vignette). Keine Farbraum-Kennzeichnung im ProRes. In CapCut zu prüfen: Hintergrund durchsichtig, Kartenkanten sauber, Schatten und Abdunklung ohne Rand/Stufen, Namensmaske weich, Kartenfarbe wie im Studio.

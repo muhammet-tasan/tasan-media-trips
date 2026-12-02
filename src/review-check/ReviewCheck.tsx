@@ -49,15 +49,17 @@ const Background: React.FC<{ ctx: Ctx; src: string; start: number; blur: number;
 	// blur needs a little overscan so the soft edge never shows the canvas
 	const scale = push * (1 + Math.min(0.06, blur * 0.004));
 	const style: React.CSSProperties = { position: 'absolute', width: W, height: H, objectFit: 'cover', filter, scale: String(scale) };
-	const ok = hg.modus !== 'farbe' && fileExists(src);
+	// transparent = overlay export (ProRes 4444): no footage and no colour plate; vignette and legibility shade stay as alpha
+	const transparent = hg.modus === 'transparent';
+	const ok = !transparent && hg.modus !== 'farbe' && fileExists(src);
 	return (
-		<AbsoluteFill style={{ backgroundColor: pal.flaeche, overflow: 'hidden' }}>
+		<AbsoluteFill style={{ backgroundColor: transparent ? undefined : pal.flaeche, overflow: 'hidden' }}>
 			{ok && hg.modus === 'video' && /\.(mp4|mov|webm)$/i.test(src) ? (
 				<OffthreadVideo src={staticFile(src)} muted trimBefore={Math.round(start * fps)} style={style} />
 			) : ok ? (
 				<Img src={staticFile(src)} style={style} />
 			) : null}
-			{!ok && hg.modus !== 'farbe' && p.entwurfsHinweis && (
+			{!ok && !transparent && hg.modus !== 'farbe' && p.entwurfsHinweis && (
 				<div style={{ position: 'absolute', left: 24, bottom: 18, fontFamily: INTER, fontSize: 16, color: '#FF9A3C' }}>Hintergrund fehlt: {src || '—'} (python3 scripts/review-check/make-proxies.py &lt;slug&gt;)</div>
 			)}
 			{hg.vignette > 0 && (
@@ -534,7 +536,7 @@ export const ReviewCheck: React.FC<ReviewCheckProps> = (p) => {
 	const fragen = p.inhalt.fragen.slice(0, tl.n);
 	const label = p.inhalt.darstellung === 'frage' ? 'Frage' : 'Abschnitt';
 	return (
-		<AbsoluteFill style={{ backgroundColor: '#000' }}>
+		<AbsoluteFill style={{ backgroundColor: p.hintergrund.modus === 'transparent' ? undefined : '#000' }}>
 			<Sequence name="A · Intro" durationInFrames={tl.intro + tl.ueb}>
 				<IntroBlock ctx={ctx} len={tl.intro} ueb={tl.ueb} />
 			</Sequence>

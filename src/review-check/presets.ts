@@ -60,7 +60,7 @@ export const REVIEW_CHECK_ENTWURF_V1: Omit<ReviewCheckProps, 'inhalt'> = {
 		papierStruktur: 0.07, nameUnschaerfe: 6, zitatSchrift: 'serif',
 	},
 	timing: {
-		intro: 4, frage: 1.3, rezension: 5.6, haltezeitModus: 'fest', lesetempo: 17, uebergang: 0.7, fazit: 10, ausblenden: 0.8,
+		intro: 4, frage: 1.3, rezension: 5.6, haltezeitModus: 'fest', lesetempo: 17, haltezeitKorrektur: 0, uebergang: 0.7, fazit: 10, ausblenden: 0.8,
 		geschwindigkeit: 1, versatz: 3, distanz: 60, skalierung: 0.03, daempfung: 26, tiefe: 0.5, bewegungsunschaerfe: 0.5,
 	},
 	ton: TON_AUS,
@@ -89,10 +89,21 @@ export const REVIEW_CHECK_ENTWURF_V2: Omit<ReviewCheckProps, 'inhalt'> = {
 		papierStruktur: 0.1, nameUnschaerfe: 7, zitatSchrift: 'serif',
 	},
 	timing: {
-		intro: 5, frage: 1.3, rezension: 4.5, haltezeitModus: 'auto', lesetempo: 18, uebergang: 0.7, fazit: 10, ausblenden: 0.8,
+		intro: 5, frage: 1.3, rezension: 4.5, haltezeitModus: 'auto', lesetempo: 18, haltezeitKorrektur: 0, uebergang: 0.7, fazit: 10, ausblenden: 0.8,
 		geschwindigkeit: 1, versatz: 3, distanz: 60, skalierung: 0.03, daempfung: 26, tiefe: 0.5, bewegungsunschaerfe: 0.5,
 	},
 	ton: TON_AUS,
+};
+
+/**
+ * ENTWURF v3 (2026-12-02) — v2 with every computed review hold 1 s (30 frames) shorter (user: more fluid and compact);
+ * entry/exit animations unchanged. Readability check: all NaturOparC quotes 18.9–19.4 characters/s in the readable
+ * window (v2: ~16), i.e. still below 20 characters/s. v2 stays as comparison baseline. NOT approved.
+ */
+export const REVIEW_CHECK_ENTWURF_V3: Omit<ReviewCheckProps, 'inhalt'> = {
+	...REVIEW_CHECK_ENTWURF_V2,
+	entwurfsText: 'ENTWURF v3 · NICHT FREIGEGEBEN',
+	timing: { ...REVIEW_CHECK_ENTWURF_V2.timing, haltezeitKorrektur: -1 },
 };
 
 /** Fills optional section fields so older content files (e.g. v1 content) keep working with the v2 schema. */
@@ -101,11 +112,14 @@ export const normalizeFrage = (q: Partial<Frage> & Pick<Frage, 'zitat' | 'sterne
 	uebersetzung: '', hintergrund: '', hintergrundStart: 0, kartenSeite: 'auto', dauer: 0, voiceOverDauer: 0, ...q,
 });
 
-/** Hold time of one review (s): fixed, or from quote length and reading speed (+0.8 s entry, +0.6 s glance at the source). */
+/**
+ * Hold time of one review (s): the section's own value if set; otherwise fixed or from quote length and reading speed
+ * (+0.8 s entry, +0.6 s glance at the source, minimum `rezension`), then shifted by `haltezeitKorrektur` (never below 2 s).
+ */
 export const haltezeit = (q: Frage, t: ReviewCheckProps['timing']) => {
 	if (q.dauer > 0) return q.dauer;
-	if (t.haltezeitModus === 'fest') return t.rezension;
-	return Math.max(t.rezension, 0.8 + q.zitat.length / t.lesetempo + 0.6);
+	const base = t.haltezeitModus === 'fest' ? t.rezension : Math.max(t.rezension, 0.8 + q.zitat.length / t.lesetempo + 0.6);
+	return Math.max(2, base + t.haltezeitKorrektur);
 };
 
 /** Block timeline in frames: intro, one block per shown section (individual length), verdict. Each block overlaps the next by `uebergang`. */
