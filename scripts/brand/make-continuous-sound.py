@@ -64,14 +64,18 @@ for i, f in enumerate(CHORD):
 nz = np.fft.irfft(np.fft.rfft(rng.standard_normal(N)) / np.sqrt(1 + (np.fft.rfftfreq(N, 1 / SR) / 900) ** 4), n=N)
 floor = np.sqrt((orig[int(4.4 * SR): int(4.9 * SR)].mean(axis=1) ** 2).mean()) * 0.12
 cont += nz / np.abs(nz).max() * floor * np.exp(-np.maximum(0, t - LAND) / 0.6)
-# landing tone (user choice 2026-12-02: the proven, approved TASAN kalimba "pluck" from scripts/playful/sfx_blocks.py,
-# PRODUCTION_STANDARDS §12) on G4 (root of the chord) with a quieter G3 under it — quiet, no new peak
-import os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'playful'))
-from sfx_blocks import pluck  # noqa: E402
-i0 = int(round(LAND * SR))
-tone = pluck(392.0, 0.8, 1.0) + 0.35 * pluck(196.0, 0.8, 1.0)
-cont[i0:i0 + len(tone)] += amps[97.5] * 0.9 * tone / np.abs(tone).max()
+# landing tone (user choice 2026-12-02: "cinematic soft"): a soft, deep cinematic touch-down — a low sub "whoomp" whose
+# pitch settles 70 -> 49 Hz (G1), slow 45 ms attack (no click), plus a dark, wide air tail (noise low-passed at 500 Hz)
+# that breathes out over ~1 s. Quiet: no new peak, it sits under the decaying chord.
+tl = np.maximum(0, t - LAND)
+on = t >= LAND
+fsub = 49 + 21 * np.exp(-tl / 0.12)
+sub = np.sin(2 * np.pi * np.cumsum(fsub) / SR) * np.minimum(1, tl / 0.045) ** 2 * np.exp(-tl / 0.55) * on
+spl = np.fft.rfftfreq(N, 1 / SR)
+tail = np.fft.irfft(np.fft.rfft(rng.standard_normal(N)) / np.sqrt(1 + (spl / 500) ** 4), n=N)
+tail = tail / np.abs(tail).max() * np.minimum(1, tl / 0.12) ** 2 * np.exp(-tl / 0.45) * on
+land = sub + 0.5 * tail
+cont += amps[97.5] * 1.4 * land / np.abs(land).max()
 # level match: the re-synthesis holds the tonal partials only -> scale it to the original's RMS in 4.40–4.90 s (no dip)
 ref = orig[int(4.40 * SR): int(4.90 * SR)].mean(axis=1)
 mine = cont[int(4.40 * SR): int(4.90 * SR)]
