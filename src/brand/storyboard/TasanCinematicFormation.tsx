@@ -64,6 +64,7 @@ export const formationSchema = z.object({
 	ankVersatz: z.number().int().min(0).max(8).step(1).describe('Ankunft: Versatz T/N gegenüber den A (Frames)'),
 	// sound: the untouched original, or ONE continuous track (original + musical continuation, scripts/brand/make-continuous-sound.py)
 	tonspur: z.enum(['Original', 'Durchgehend (neu)']).describe('Tonspur: Originalton oder durchgehende neue Tonspur mit musikalischer Fortsetzung'),
+	lautstaerke: z.number().min(0).max(1).step(0.05).describe('Lautstärke der Tonspur (1 = Originalpegel, 0.5 = −6 dB)'),
 });
 type Props = z.infer<typeof formationSchema>;
 export const FORMATION_FRAMES = 200; // as before the landing-sound experiments (watermark still from f191)
@@ -686,7 +687,7 @@ const arrivalDx = (f: number, A0: number, a: ArrivalCfg): number[] | undefined =
 
 
 // ---------------------------------------------------------------- main
-export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf, licht, lIntensitaet, lFarbe, lAkzent, lAkzentFrame, lAuslauf, flug, flugStart, flugDauer, ausholen, bahn, flugTiefe, flugUnschaerfe, ankunft, ankSammeln, ankUeberschwingen, ankDauer, ankVersatz, tonspur }) => {
+export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund, dauer, versatzA2, unschaerfe, tiefe, originalTon, tnStart, tnDauer, tnVersatz, tnTiefe, sImpuls, sDauer, sBewegung, sTiefe, kamera, kAnnaeherung, kPerspektive, kAuslauf, licht, lIntensitaet, lFarbe, lAkzent, lAkzentFrame, lAuslauf, flug, flugStart, flugDauer, ausholen, bahn, flugTiefe, flugUnschaerfe, ankunft, ankSammeln, ankUeberschwingen, ankDauer, ankVersatz, tonspur, lautstaerke }) => {
 	const f = useCurrentFrame();
 	const { width, height } = useVideoConfig();
 	const flightOn = flug && fassung === 'Motion Study' && f >= flugStart;
@@ -849,7 +850,7 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 					);
 				})()}
 				{/* one track: the untouched original, or original + musical continuation (landing = resolution of the chord) */}
-				{originalTon && <Audio src={staticFile(tonspur === 'Original' ? KLING_VIDEO_FILE : 'brand/audio/logo/tasan-intro-continuous.wav')} />}
+				{originalTon && <Audio src={staticFile(tonspur === 'Original' ? KLING_VIDEO_FILE : 'brand/audio/logo/tasan-intro-continuous.wav')} volume={lautstaerke} />}
 			</AbsoluteFill>
 		</>
 	);
