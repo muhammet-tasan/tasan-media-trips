@@ -28,7 +28,7 @@ Alle Kompositionen: Export-Standard `PRODUCTION_STANDARDS` §10 (4K UHD, 30 fps,
 
 ### 🧪 MulhouseTripScore — Urteil-Sequenz („TASAN Trip Score“)
 - **Was:** 8 Szenen (Frage/Kontext, was gefiel, was nicht, Community-Bewertungen, Zielgruppe, persönliches Zitat, Sterne-Übersicht, Endscore mit Count-up), dunkler Premium-Hintergrund, Fotos mit Ken Burns, Crossfades.
-- **Einsatz:** Bewertungs-/Fazit-Abschnitt (S8). Als Vorlage für ein späteres konfigurierbares `TripScore`.
+- **Einsatz:** Bewertungs-/Fazit-Abschnitt (S6). Als Vorlage für ein späteres konfigurierbares `TripScore`.
 - **Pfad:** `src/mulhouse-automobile-museum/MulhouseTripScore.tsx` · Composition `MulhouseTripScore` (Dauer berechnet: Summe der Szenen − 7 × 0,6 s).
 - **Konfiguration:** keine; Inhalte sind Konstanten am Dateianfang (`COMMUNITY_RATINGS`, `FINAL_CATEGORIES`, `QUOTE_LINES`, `IMAGES`, Texte). Score wird berechnet, nie hartkodiert.
 - **Einschränkungen:** komplett Mulhouse-spezifisch (Texte, Fotos, Noten), 1092 Zeilen in einer Datei; Dark/Gold fest.
@@ -109,7 +109,7 @@ Nicht entworfen.
 
 ### ✅ RouteCheck — Anfahrts-Szene (konfigurierbar)
 - **Was:** Echte Karte (MapLibre + OpenFreeMap), echte OSRM-Routen, Natural-Earth-Ländergrenzen, Ziel-Marker, Herkunftsorte mit Route/Fahrzeit, Infotafel (Glas) mit Titel, Untertitel, Ort, Parkplatz/ÖPNV; Kamera-Push-in; Themes `dark` (= Video 1) und `light` (creme/grün, familiär).
-- **Einsatz:** „Standort & Anreise“ in jedem Video (S6/S7).
+- **Einsatz:** „Standort & Anreise“ in jedem Video (S6).
 - **Pfade:** Komponente `src/route-check/RouteCheck.tsx` · Config `src/<slug>/route-check.json` · Wrapper `src/<slug>/<Name>RouteCheck.tsx` · Routen `public/geo/<slug>-routes.geojson` · Stile `public/geo/tasan-map-style(-light).json` · Grenzen `public/geo/country-borders.geojson` · Erstbau `scripts/new-route-check.py`, Routen neu `scripts/fetch-routes.py <slug>`.
 - **Konfiguration** (Typ `RouteCheckConfig`, im Code dokumentiert): `heading`, `subtitle`, `destination{name,tagline,location,country,coords}`, `origins[{key,label,country,time,emphasis,coords,labelOffset,at}]`, `infoLines[{text,size,at,fade}]`, `countryLabels`, `cameraPadding`, `theme` (Standard `editorial`; `light`/`dark` = Altbestand), `infoLines[].icon` (`parking`/`bus`), `mapBackground`, `plate{background,blur,saturate,border,shadow}`, `plateOffsetX/Y`, `plateWidth`, `timing{establishSeconds,destinationAt,firstOriginAt,originStep,fadeSeconds,endImageAt,plate,title,tagline,location}` (alles in Sekunden). Prop `holdSeconds` = Endbild-Dauer; Gesamtdauer = `endImageAt` + `holdSeconds` (`routeCheckTimeline()`).
 - **Optionale Zusatz-Config (seit 2026-11-29, Standard = unverändert):** `mapEmphasis{borders,rivers{highlightNames,minorWidth,minorColor},motorways}` (Karten-Hierarchie Grenzen/Rhein/Autobahnen), `infoLeft` (px, Infoblock näher zum Ziel), `destArrow{delay,seconds,bow,gapStart,gapEnd,width}` (geschwungener Terrakotta-Pfeil Titel → Zielmarker, Titelbreite wird gemessen). Länderlabels im Editorial-Theme kräftiger (700, Alpha 0.5). Werte NaturOparC: `route-check.json`; Begründung/Maße `BROLL_GUIDELINES` §14.

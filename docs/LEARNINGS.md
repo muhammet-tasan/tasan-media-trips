@@ -4,17 +4,17 @@ Sammlung von Erkenntnissen, Tipps und Tricks, die in jedem Video dazukommen. Wir
 
 Format: `- **Learning** — Warum/Wie. *(Quelle, Datum · Stufe)*`
 
-## Schnitt & Dramaturgie (S2/S3)
+## Schnitt & Dramaturgie (Story Cut S2–S4, Music Cut S10)
 - **Starke, schnelle Tiermomente als Hook, nicht der lange Aufstieg** — der stärkste Bewegungsmoment soll nicht vor der Geschichte „verbraucht“ werden. *(NaturOparC, 2026-11-23 · S3)*
 - **Keine starren Sekundenregeln pro Einstellung** — Länge nach Inhalt/Handlung; ruhige Aufnahmen nur so lange, wie sie interessant bleiben. *(PRODUCTION_STANDARDS §5 · S3)*
 - **Rohschnitt kommt vom Nutzer, Review von Claude** — kreative Auswahl bleibt beim Nutzer; Claude findet übersehene Szenen und zeitbasierte Schwächen. *(2026-11-24 · S2/S3)*
 - **Schätzungen aus 2-s-Standbildern sind nicht bildgenau** — Zeitangaben als ±1–2 s behandeln; für schnelle Momente dichtere Frames (0,5 s) ziehen (so wurde ein Otter gefunden, der in 2-s-Bildern unsichtbar war). *(NaturOparC · S1/S3)*
 
-## Erzählung & Voice-over (S4/S5)
+## Erzählung & Voice-over (S7/S8; bis 2026-12-02 S4/S5)
 - **Voice-over beschreibt nicht, was man sieht** — „hier sehen wir ein altes Auto“ ist schlecht; besser: warum es wichtig ist + praktische Besucher-Info. *(Mulhouse · S4)*
 - **Erst Schnitt, dann Erzählung, dann Grafiken** — Grafikdauer folgt dem Sprechtext, nicht umgekehrt. *(Mulhouse RouteCheck: von 8 s auf 16 s gewachsen, weil 8 s die Inhalte nicht trugen · S6)*
 
-## Grafiken & Remotion (S6/S7)
+## Grafiken & Remotion (S5/S6; bis 2026-12-02 S6/S7)
 - **Branding-Overlay: Alpha-Glas ≠ echtes Glas** — ein transparenter Export kann das Footage darunter nicht brechen; Körperverlauf + Kantenlicht + Schatten wirken auf hell und dunkel. Echte Brechung/Vergrößerung geht nur mit dem Footage in der Komposition (`<foreignObject>` mit Gegentransformation, Maske aus den Buchstaben). *(TasanLogo · S7)*
 - **Alpha-Glas mit Tiefe = Maskenebenen, keine Filter** — „Sichel“ = Strichform minus um den Lichtvektor verschobene Kopie (SVG-Maske weiß/schwarz): Glanz auf der Lichtseite, Schatten auf der Gegenseite, Caustic unten; Lichtwinkel langsam drehen → Reflexe gleiten, am Ende fixieren (letzter Frame = Wasserzeichen). *(TasanLogoFrostV2 · S7)*
 - **Wasserzeichen braucht Optical Sizing** — beim Verkleinern Strichstärke und Laufweite erhöhen, Kantenbreite/Schattenhaar in Bildschirm-Pixeln statt Einheiten rechnen; sonst bleibt nur ein dünner Umriss. *(TasanLogoFrostV2 · S7)*
@@ -70,7 +70,8 @@ Format: `- **Learning** — Warum/Wie. *(Quelle, Datum · Stufe)*`
 - **Arbeitsteilung bestätigt: Footage gehört nach CapCut** — der Nutzer will Hintergrundclips tauschen, ohne neu zu rendern → Overlays footage-unabhängig, transparent, modular (Intro, jeder Abschnitt, gesamt — jede Komposition beginnt und endet vollständig transparent); kein persönliches Fazit im Review Check (ergänzt der Nutzer bei Bedarf in CapCut). Ein Fazit stand trotz Anweisung noch in der Komposition, weil die Zeitachse es immer einrechnete — Entfernen an der tatsächlichen Komposition und Dauer prüfen, nicht nur in der Konfiguration. *(2026-12-02 · S8)*
 - **Review Check Entwurf v2 (Remotion) — bestätigt vs. Hypothese:** *bestätigt* (Nutzerentscheid/geprüft): Feldnotiz als Richtung; individuelle Haltezeit pro Abschnitt aus Zitatlänge (18 Zeichen/s + 0,8 s Einblendung + 0,6 s Quelle, Mindestwert), Gesamtdauer berechnet; eigenes Footage nicht verdecken (Unschärfe 5 → 1,5 px, Kartenseite pro Abschnitt); ein altes Erscheinungsbild als Preset erhalten und nach Erweiterungen per Pixelvergleich prüfen (v1: 5/5 Stills identisch). *Hypothesen* (im Studio zu prüfen): Sterne +50 % in Gold, Karte +18 %, Kennzeichnung auf der Karte, Segment-Fortschritt. *(2026-12-02 · S8)*
 
-## Playful Animationen (S9 Feinschliff; bis 2026-12-01 S6/S7)
+## Playful Animationen & Effekte (S11/S12; bis 2026-12-02 S9, bis 2026-12-01 S6/S7)
+- **CapCut-Marker wandern nicht mit dem Inhalt** — sie bleiben an ihrer Timeline-Zeit, wenn davor geschnitten wird. NaturOparC: nach der Hook-Überarbeitung (Entwurf 2026-12-02 01:28, −3,5 s) lagen alle 15 Effektmarker 86–118 Frames neben ihrer Szene, das fertige Overlay 01 gehört jetzt auf 00:00:31:26 statt 00:00:35:11. Seitdem Marker an Clip + Zeit im Originalclip binden (`analysis/<slug>/effect_markers.json`) und nach jeder Schnittänderung `scripts/capcut-draft/marker_check.py`; Effektstellen erst nach dem Music Cut markieren (PRODUCTION_STANDARDS §17). *(NaturOparC, 2026-12-02 · S11/S12)*
 Stil und Regeln: `docs/PRODUCTION_STANDARDS.md` §12 (aus sechs Iterationen V1–V6 der NaturOparC-Parkplatz-Animation). Damit ein neuer Gag nicht wieder sechs Runden braucht:
 - **Zuerst klären, was in der Szene gerade passiert ist** — V3 zeigte eine Autofahrt, dabei waren wir schon angekommen und gingen zu Fuß los (V3→V4). Vor dem Bau eine Frage zur Bedeutung stellen. *(NaturOparC, 2026-11-29)*
 - **V1 war zu aufdringlich** — bis zu 6 Elemente, gesättigte Primärfarben, 46 Konfettiteile, Hupe und Knall bei −3 dBFS. «Dezent» heißt nicht weniger kreativ, sondern wenige Elemente, ein Akzent, weicher Ton (−14 dBFS). *(V1→V2)*
@@ -85,18 +86,21 @@ Stil und Regeln: `docs/PRODUCTION_STANDARDS.md` §12 (aus sechs Iterationen V1�
 - **Direkt wiederverwenden statt neu iterieren:** Tokens/Palette, Outfit + Extrude, ein Akzent, Staging in eine Richtung, `CURVE`, Staub als Secondary Action, Trittstein-Punkte, Sound-Bausteine, Export-Pipeline. Eine neue Szene braucht nur Motiv, Platzierung im freien Bereich und Beat-Frames.
 - **Technik:** eigener Remotion-Einstieg (`src/<slug>/overlays/index.ts`) statt `src/Root.tsx`, solange parallele Sessions dort ändern; Vorschau als Komposition mit Proxy per `--public-dir` (der mitgelieferte FFmpeg hat kein `concat`/`overlay`; Footage bleibt außerhalb des Repos); Alpha = ProRes 4444 mit 1080p-Canvas, danach leere Tonspur entfernen; nach dem Auslagern von Komponenten Stills pixelweise (und WAV bytegleich) vergleichen. Tonbausteine per numpy, Ereignisse auf Animations-Frames; Hören macht der Nutzer. *(2026-11-29)*
 
-## Branding (S6/S7)
+## Branding (S5; bis 2026-12-02 S6/S7)
 - **TasanBrandIntro aus dem Original-Kling-Video komponieren, nicht nachbauen** — konstante Crop/Maske, Hintergrund per Blend-Modus angleichen (Lighten) statt hartem Farbabgleich. *(Mulhouse · S7)*
 - **Wasserzeichen-Reveal statt eigener Intro-Block** — Logo erscheint über laufender Aufnahme und wandert in eine Ecke; unterbricht die Geschichte nicht (Standard §3, noch nicht gebaut). *(2026-11-23 · S6)*
 - **Logo-Animation: erst Gestaltung, dann Bewegung** — sieben Iterationen (Signatur, Frost, Kristall 3D, Route, drei 2D-Studien, Intro V2) überzeugten nicht, weil Design, Symbol, Material, Flug und Ton gleichzeitig entstanden und ungeprüft komplett gerendert wurden. Seitdem Phasenprozess mit Freigaben (PRODUCTION_STANDARDS §13), Start mit statischen Styleframes der **originalen** Kling-Wortmarke. Der Nutzer bevorzugt das ursprüngliche Intro (Typografie, Aufbau S → ASA → TASAN, Sound) gegenüber allen Neuentwürfen. *(2026-11-30 · S7)*
 - **Weniger ist hochwertiger:** Beim Flug zum Wasserzeichen wählte der Nutzer die kürzere Bewegung (42 statt 54 Frames) mit gerader Bahn (bahn 0) und halbierter Bewegungsunschärfe statt der gekrümmten Bahn mit starken Effekten — komplexere Bahnen und stärkere Effekte sind nicht automatisch hochwertiger; mit der einfacheren Fassung beginnen und Effekte nur bei sichtbarem Mehrwert steigern. *(2026-12-01 · S7)*
 - **Abgeschnittener Glint im alten Intro = Crop-Rechteck** (20 px Feather, `overflow: hidden`), nicht das Licht selbst; weiche Abdunklung als vollflächiger Radialverlauf, der vor seinem Rand auf 0 läuft (Smootherstep-Stopps), zeigt weder Kante noch Banding. *(2026-11-30 · S7)*
 
-## Ton (S10; bis 2026-12-01 S9)
-- **Ton ist Sache des Nutzers:** Claude analysiert niemals Audio (Pegel, Lautheit, Geräusche, Musik, Sprache) und baut dafür keine Messungen in Skripte oder Reviews ein. *(Nutzerentscheidung, 2026-11-27 · alle Stufen)*
+## Ton & Musik (S9/S10 Musik, S13 Mix; bis 2026-12-02 S10)
+- **Beat-Erkennung nur auf < 2 kHz** — Spectral Flux über alle Frequenzen rastete bei „Elegant Travel Background“ (100 BPM) auf den Offbeat-Hi-Hats ein (Median 290 ms neben CapCuts Beat-Raster); auf Bass/Mitten (< 2 kHz) stimmten 92 % der Beats auf ±50 ms (Median 19 ms). Tempo aus der Steigung des Beat-Rasters, nicht aus dem Median der Abstände (Frame-Quantisierung). *(Music Cut, 2026-12-02 · S10)*
+- **CapCut speichert Musikdatei und eigene Beat-Analyse im Entwurf** — `materials.audios[].path` (Cache `…/Cache/music/<hash>.mp3`), `materials.beats[].ai_beats.beats_path` (`.beat` = JSON `{"time": [ms…]}`), Quell-Offset und Timeline-Position im Audio-Segment → Music Cut ohne Export und ohne Nachfrage nach der Datei; CapCuts Raster dient als Gegenprobe. *(2026-12-02 · S9/S10)*
+- **Remotions ffmpeg hat keine Raw-PCM-Muxer** (`f32le`/`s16le` fehlen) → zum Analysieren als temporäre 16-Bit-WAV dekodieren; numpy reicht für BPM/Beats/Abschnitte, librosa/scipy sind nicht nötig. *(2026-12-02 · S10)*
+- **Ton ist Sache des Nutzers:** Claude analysiert niemals Audio (Pegel, Lautheit, Geräusche, Sprache, Mix) und baut dafür keine Messungen in Skripte oder Reviews ein. Einzige Ausnahme seit 2026-12-02 (Nutzerauftrag): Strukturanalyse der gewählten Musikdatei für Hook und Music Cut (PRODUCTION_STANDARDS §16.4). *(Nutzerentscheidung, 2026-11-27/2026-12-02 · alle Stufen)*
 - **Natürliches Umgebungsgeräusch gezielt nutzen**, Musik unter Sprache ducken, Platz für Sprecher lassen. *(Mulhouse · S9)*
 
-## Recherche & Daten (S0/S8)
+## Recherche & Daten (S1/S6; bis 2026-12-02 S0/S8)
 - **Bewertungen immer mit Quelle und Datum** — Google/Tripadvisor getrennt ausweisen, nie vermischen. *(Mulhouse · S8)*
 - **Google-Rezensionen: Zugang über die normale Maps-Ansicht im Browser des Nutzers (Claude in Chrome)** — Rezensions-Tab, Liste per Scrollen laden; „Neueste“ deckt bei ~650 Einträgen etwa 12 Monate ab, „Relevanteste“ bevorzugt bei deutscher Oberfläche deutsche Texte, „Niedrigste Bewertung“ liefert nur ~180 Einträge und ist ab ~60 nicht mehr streng sortiert (ältere Kritik nur teilweise erreichbar). Nicht-deutsche Texte erscheinen maschinell übersetzt — für Zitate pro Rezension „Original ansehen“. Teilen-Links sind nicht im DOM auslesbar; Referenz = Initialen + Sterne + Datum + Textanfang. Ein JS-Aufruf darf ≤ 45 s laufen (sonst Timeout; in Etappen à ~20 Scrolls). Ca. ⅓ der neuesten Bewertungen hat keinen Text. *(NaturOparC, 2026-12-01 · S8)*
 - **Textbewertungen sind kritischer als reine Sterne** — Trend nur mit allen Bewertungen der Sortierung „Neueste“ vergleichen (NaturOparC: 470 neueste ≈ 4,46 = Gesamtwert), nie Text-Stichproben gegen den Gesamtwert stellen. Stichwortzählungen auf Übersetzungen sind nur Größenordnungen. *(NaturOparC, 2026-12-01 · S8)*
@@ -118,6 +122,8 @@ Stil und Regeln: `docs/PRODUCTION_STANDARDS.md` §12 (aus sechs Iterationen V1�
 - **Ehrlich „nicht bestätigt“ sagen** (z. B. Tierart bei großer Entfernung) statt raten. *(NaturOparC · S1)*
 
 ## Werkzeuge & Prozess
+- **Produktionsreihenfolge S1–S16 mit zwei Schnittphasen** (Story Cut → Erzählung → Musik → Music Cut → Effekte): Effekte und Musik-Synchronisation hängen an stabilen Timecodes, Grafikdauern am Sprechtext — deshalb erst Struktur, dann Erzählung, dann Musik, dann Effekte. Begründung und Abhängigkeiten: `docs/PRODUCTION_PROCESS.md`. *(Nutzervorgabe + Prüfung, 2026-12-02 · alle Stufen)*
+- **Hilfsskripte: erst rechnen, dann schreiben** — `open(p, 'w').write(f(text))` leert die Datei, bevor `f` scheitert; so ging am 2026-12-02 beinahe eine fremde, nicht committete Änderung verloren (wiederhergestellt aus `~/.claude/file-history/<session>/` + dem Edit-Skript der anderen Session). Bei geteilten Dateien Ergebnis vollständig berechnen, nur bei Erfolg schreiben, Zeilenenden (CRLF) erhalten. Ersetzungen idempotent halten: enthält der neue Text den alten, verdoppelt ein zweiter Lauf die Einfügung (passiert in derselben Session, korrigiert). *(2026-12-02 · alle Stufen)*
 - **Inhalt vor Feinschliff** — in Video 2 entstanden Route Check, Markenintro und die erste Playful-Animation (6 Iterationen) früh, während Reise-Infos (kein `TRIP_INFO.md`), Erzählung und Videoabschluss fehlten; das Overlay hängt zudem an einem Timecode, der sich mit jeder Schnittänderung verschiebt. Seitdem: Meilenstein „inhaltlich vollständige Fassung“ vor S9 Feinschliff, Prioritätsregeln in `PRODUCTION_PROCESS.md`, S0 Besucheranalyse am Anfang. Was nicht vom Schnitt abhängt (Recherche, Route Check, Kanal-Bausteine), darf früh laufen. *(NaturOparC, 2026-12-01 · alle Stufen)*
 - **Arbeitsstil:** Analyse gründlich, aber intern; im Chat nur die eine Schnittanleitung als Tabelle (Timecode | Szene | Änderung | Dauer | Priorität), ohne Kürzel und Zeilenverweise, mit vollständigem Dateinamen + Start/Ende bei neuem Material. *(2026-11-27)*
 - **Projektgedächtnis:** Active-Video-Block + Registry + je Video ein Abschnitt; Skills lesen generisch und prüfen gegen Git; keine Videonamen in Skills/CLAUDE.md. *(2026-11-24)*

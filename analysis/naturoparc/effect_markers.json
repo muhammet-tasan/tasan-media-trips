@@ -1,0 +1,22 @@
+{
+  "_doc": "Binding list of the user's effect markers, anchored to the CONTENT (source clip + time in the original clip), not to the timeline. CapCut markers stay at their timeline position when clips before them are trimmed or moved, so after every cut change run: python3 scripts/capcut-draft/marker_check.py naturoparc. Source: analysis/naturoparc/MARKER_ANALYSIS.md (draft 1124 as saved 2026-11-28 23:06, 30 fps). Never delete entries; add new markers with the same fields. Status: 'done' = overlay built and approved, 'open' = waiting for stage S12 (effects).",
+  "fps": 30,
+  "baseline_draft_state": "1124, saved 2026-11-28 23:06",
+  "markers": [
+    {"title": "Marker 27", "baseline_timeline": "00:00:35:11", "clip": "0004", "source_tc": "00:00:02:08", "content": "Parkplatz, Auto im Baumschatten, Schwenk über den Kies", "effect": "Animation 01 'Angekommen, Rundgang beginnt' (ParkingStartV6, 60 Frames)", "status": "done"},
+    {"title": "Marker 05", "baseline_timeline": "00:00:53:04", "clip": "0014", "source_tc": "00:00:28:19", "content": "kleine Schildkröte schwimmt zum Baumstamm mit den großen", "effect": "", "status": "open"},
+    {"title": "Marker 06", "baseline_timeline": "00:01:03:08", "clip": "0017", "source_tc": "00:00:00:00", "content": "Koi-Fütterung, Hände im Wasser", "effect": "", "status": "open"},
+    {"title": "Marker 07", "baseline_timeline": "00:01:10:24", "clip": "0021", "source_tc": "00:00:02:03", "content": "Wassertropfen-Schild an Efeu-Holzwand", "effect": "", "status": "open"},
+    {"title": "Marker 10", "baseline_timeline": "00:01:22:00", "clip": "0027", "source_tc": "00:00:00:00", "content": "Info-Wand: Storch-Skelett, Schlangenplatte, Gläser", "effect": "", "status": "open"},
+    {"title": "Marker 12", "baseline_timeline": "00:01:37:26", "clip": "0034", "source_tc": "00:00:01:28", "content": "Frösche auf einem Seerosenblatt (mind. vier)", "effect": "", "status": "open"},
+    {"title": "Marker 13", "baseline_timeline": "00:01:46:26", "clip": "0037", "source_tc": "00:00:02:26", "content": "Otter schwimmt hinter Algen hervor, Schwanzschlag", "effect": "", "status": "open"},
+    {"title": "Marker 14", "baseline_timeline": "00:01:55:12", "clip": "0039", "source_tc": "00:01:13:12", "content": "großes Storchennest im Weidenbaum", "effect": "", "status": "open"},
+    {"title": "Marker 23", "baseline_timeline": "00:02:00:05", "clip": "0041", "source_tc": "00:00:19:04", "content": "zwei schwarze Schwäne putzen sich im Gras", "effect": "", "status": "open"},
+    {"title": "Marker 15", "baseline_timeline": "00:02:03:16", "clip": "0042", "source_tc": "00:00:03:00", "content": "Enten im Bach, eine badet und schlägt mit den Flügeln", "effect": "", "status": "open"},
+    {"title": "Marker 24", "baseline_timeline": "00:02:13:00", "clip": "0043", "source_tc": "00:00:05:13", "content": "offener Deckel mit Gitterloch (Riechstation)", "effect": "", "status": "open"},
+    {"title": "Marker 25", "baseline_timeline": "00:02:16:29", "clip": "0044", "source_tc": "00:00:09:03", "content": "Holzzaun mit ausgesägten Pfeilen und Kreisen", "effect": "", "status": "open"},
+    {"title": "Marker 18", "baseline_timeline": "00:02:21:10", "clip": "0052", "source_tc": "00:00:06:05", "content": "Holzbrücke und Trittsteine über grünem Wasser", "effect": "", "status": "open"},
+    {"title": "Marker 22", "baseline_timeline": "00:02:29:12", "clip": "0053", "source_tc": "00:00:17:11", "content": "Schwein am Stall (Kratzen nicht gefunden, Nutzer fragen)", "effect": "", "status": "open"},
+    {"title": "Marker 26", "baseline_timeline": "00:02:35:29", "clip": "0054", "source_tc": "00:00:02:07", "content": "Ziege drückt den Kopf zwischen Latten, wird gestreichelt", "effect": "", "status": "open"}
+  ]
+}

@@ -1,32 +1,47 @@
 ---
 name: my-next-task
-description: Tell the next task for the active video from the production process and its priority rules (docs/PRODUCTION_PROCESS.md - content before polish), evidence in the project and docs/LEARNINGS.md, who does it, and start it on request
+description: Tell the next task for the active video from the production process S1-S16 and its priority rules (docs/PRODUCTION_PROCESS.md - content before polish, Story Cut vs. Music Cut, effects last), evidence in the project and the CapCut draft (incl. marker check), docs/LEARNINGS.md, who does it, and start it on request
 disable-model-invocation: true
 ---
 # /my-next-task
 
-Process navigator: the user should never have to work out which step is due. Works for any video — the video comes from `PROJECT_STATUS.md` (`## ▶ Active Video`), the steps from `docs/PRODUCTION_PROCESS.md`.
+Process navigator: the user should never have to work out which step is due. Works for any video — the video comes from `PROJECT_STATUS.md` (`## ▶ Active Video`), the steps, dependencies and priority rules from `docs/PRODUCTION_PROCESS.md` (the only valid production order).
 
 ## Process
-1. Read `PROJECT_STATUS.md` (Active Video block incl. **Process step**, registry, open shared workstreams such as the brand intro), `docs/PRODUCTION_PROCESS.md` (stages **and** the section "Prioritätsregeln"), `docs/PRODUCTION_STANDARDS.md` §7 (cut), §13 (Remotion process), §14 (Review Check), and `docs/LEARNINGS.md`.
-2. Collect evidence, read-only: `python3 scripts/video_assets.py` (raw footage, CapCut draft, newest export), `analysis/<slug>/` (which of `TRIP_INFO.md`, `content_review.md`, `ROUGHCUT_REVIEW*.md`, `NARRATION.md`, `GRAFIKPLAN.md`, `REVIEW_CHECK.md` (approved?), `PUBLISH.md` exist), `out/<slug>/`, the draft's segment count/duration (read-only `draft_content.json`), `git log -5` (also shows parallel workstreams).
-3. Determine the current stage with the "Erledigt, wenn" column of the process table. If the evidence disagrees with the **Process step** in the status file, say so and trust the evidence (then correct the field when the user confirms). If you cannot tell (e.g. the user's "Schnitt steht" is missing), ask exactly that one question.
-3b. **Pick the next task with the priority rules** of `docs/PRODUCTION_PROCESS.md` (first matching rule wins): (1) finish a started workstream that waits for an approval or a last step, (2) if the next step is the user's, name it and offer the next independent *content* task for Claude, (3) close content gaps in stage order S0 → S8 (research before building; independent parts such as S0, Review-Check research, Route Check, channel components may run early), (4) S9 polish (playful/scene animations) only after the milestone "inhaltlich vollständige Fassung", (5) channel components without relation to the active video only on request. The user may override at any time — then follow and mention the deviation in one sentence.
+1. Read `PROJECT_STATUS.md` (Active Video block incl. **Process step**, registry, open shared workstreams such as the brand intro), `docs/PRODUCTION_PROCESS.md` (stage table with prerequisites, "Grundsätze", "Prioritätsregeln", "Automatisierung"), the standards section of the due stage (`docs/PRODUCTION_STANDARDS.md` §4 hook, §7 cut, §13 Remotion, §14 Review Check, §15 narration, §16 music/Music Cut, §17 effect markers) and `docs/LEARNINGS.md`.
+2. Collect evidence, read-only:
+   - `python3 scripts/video_assets.py` (raw footage, CapCut draft, newest export, project fps);
+   - `python3 scripts/capcut-draft/draft_reader.py` (cuts, audio clips = music/SFX/voice-over recordings, markers, saved time of the draft);
+   - `analysis/<slug>/`: `TRIP_INFO.md`, `content_review.md`, `ROUGHCUT_REVIEW*.md`, `HOOK.md`, `REVIEW_CHECK.md` (approved?), `NARRATION.md`, `MUSIC_CUT.md`, `effect_markers.json`, `PUBLISH.md`;
+   - `out/<slug>/`, `git log -5` (also shows parallel workstreams).
+   - If `effect_markers.json` exists or overlays are inserted and the draft was saved after the last marker check: run `python3 scripts/capcut-draft/marker_check.py <slug>` (priority rule 2).
+3. Determine the current stage with the "Erledigt, wenn" and "Voraussetzung" columns. A stage that is proven done is never restarted (principle 7) — after cut changes only check that its results still fit (markers, graphic durations, overlay timecodes). If the evidence disagrees with **Process step** in the status file, say so and trust the evidence (correct the field when the user confirms). If you cannot tell (e.g. "Schnitt steht" missing), ask exactly that one question.
+3b. **Pick the next task with the priority rules** (first match wins): (1) finish a started workstream waiting for an approval or a last step, (2) cut changed since the last check and markers/overlays exist → marker check, (3) next step is the user's (S2/S3 cut, S8 recording, S9 music, S11 markers, approvals) → name it and offer the next independent *content* task for Claude, (4) content gaps in order S1 → S8 (research before building; independent parts may run early), (5) after the milestone: S9 music → S10 Music Cut → S11 markers → S12 effects → S13–S16, (6) channel components unrelated to the active video only on request. The user may override at any time — follow and mention the deviation in one sentence; a lasting deviation is recorded with its reason in the video's section of `PROJECT_STATUS.md`.
 4. Answer, short:
-   - **Stage** (S-number + name) and the evidence it is based on (parallel stages/workstreams in one line),
-   - **Next task** with the priority rule that selected it, **who does it** (user / Claude), and what Claude can start right now,
-   - the **stage's questions** from the process doc — ask them only for the stage that is due (e.g. S4: narration style, perspective, length, key messages) and give 2–3 concrete options,
+   - **Stage** (S-number + name) and the evidence (parallel stages/workstreams in one line),
+   - **Next task** with the rule that selected it, **who does it** (user / Claude), and what Claude can start right now,
+   - the **stage's questions** from the process doc, only for the due stage, with 2–3 concrete options (e.g. S7: narration style, perspective, length, key messages; S9: music character per section, which sequences stay without music),
    - 2–3 relevant entries from `docs/LEARNINGS.md` for this stage,
    - what comes after (one line).
-5. End with: "Soll ich loslegen?" and, when confirmed, run the step (e.g. `/my-review-roughcut` logic for S3). Update `Process step`/resume point in `PROJECT_STATUS.md` only after the step is actually done.
+5. End with: "Soll ich loslegen?" and, when confirmed, run the step. Update `Process step`/resume point in `PROJECT_STATUS.md` only after the step is actually done.
+
+## Stage tools (what "run the step" means)
+- S1: footage analysis (`scripts/footage-analysis/`), research per standards §14.1 → `TRIP_INFO.md`.
+- S3/S14: `/my-review-roughcut` (Story Cut review; final round in S14).
+- S4: hook per standards §4 → `HOOK.md`; music for the hook may be chosen here (music-led sequence); `music_cut.py analyze <file>` helps cut it on the music.
+- S5/S6: `/my-remotion-library` → `/my-motion-design` (§13); Route Check `scripts/new-route-check.py`; Review Check `/my-review-check`.
+- S7: narration per standards §15 → `NARRATION.md` (scene analysis, timed text with emphasis, pauses, estimated duration).
+- S8: after recording: read voice-over clip positions from the draft, adapt graphic durations (Route Check `timing`, Review Check `voiceOverDauer`), re-render.
+- S10: `python3 scripts/music-cut/music_cut.py recommend <slug> --md analysis/<slug>/MUSIC_CUT.md`, then weigh every row against picture content, motion, narration and dramaturgy before showing the user the useful ones (standards §16).
+- S11/S12: `marker_check.py`, `effect_markers.json`, `/my-playful-animation` (standards §12, §17).
+- S15: three variants for title/thumbnail/description, chapters. S16: `/my-retrospective`.
 
 ## Rules
-- Never analyze audio (levels, loudness, noise, music, speech); audio is the user's job. Keep answers compact — no technical analysis reports.
-- S3 ends with the standard close (changes bottom-up → hook → new export → short visual review without audio → user approval → S4 narration); after the approval go straight to the narration questions.
-- Any new Remotion work (S7, S8 Review Check, S9): follow `PRODUCTION_STANDARDS` §13 via `/my-motion-design` (choose the short/medium/full path), check `/my-remotion-library` (`docs/REMOTION_LIBRARY.md`) first, reuse/extend before building new; after the user approves a component register it in the catalog (§9).
-- Review Check (S8) via `/my-review-check`: it is the next task when no other started workstream waits (rule 1) and its prerequisites hold — S0 research exists (or is done inside the skill) and the Google entry is clear; the research may run before the cut is locked. State in `analysis/<slug>/REVIEW_CHECK.md`: missing → research; content waiting → ask for approval; content approved + approved component → configure (short path); recorded voice-over + locked cut → timing, modular transparent export (`scripts/review-check/export.py`), insert. No personal verdict in the Review Check (the user adds one in CapCut if wanted).
-- S13 retrospective via `/my-retrospective`; after every relevant phase the improvement check of `/my-daily-project-closeout` step 3 (`PRODUCTION_PROCESS` → "Kontinuierliche Verbesserung").
-- Never propose building the rough cut or CapCut projects (user cuts, Claude reviews).
-- Do not skip ahead: graphics whose duration or timecode depends on the cut/narration (S6/S7 placement, S9 overlays) only after the cut stands and the narration exists, unless the user explicitly overrides; never recommend S9 polish while content stages are open.
+- No audio analysis (levels, loudness, noise, speech, voice-over, mix) — the user's job. **Only exception:** the structure analysis of the chosen music file in S4/S10 via `scripts/music-cut/music_cut.py` (standards §16.4). Keep answers compact — no technical analysis reports.
+- Never write to a CapCut draft; never propose building the rough cut or CapCut projects (user cuts, Claude reviews).
+- Story Cut first: no effect or music-sync proposals before S10/S11; effect markers belong to S11 (after Music Cut). Markers the user set earlier stay valid — keep them in `effect_markers.json` and check them, never drop them.
+- Any new Remotion work: `PRODUCTION_STANDARDS` §13 via `/my-motion-design`, check `/my-remotion-library` first, reuse/extend before building new; after approval register in the catalog (§9).
+- Review Check (S6) via `/my-review-check`: next task when no other started workstream waits and its prerequisites hold (S1 research, clear Google entry). State in `REVIEW_CHECK.md`: missing → research; content waiting → ask for approval; approved + approved component → configure (short path); voice-over recorded (S8) → final timing, modular transparent export (`scripts/review-check/export.py`). No personal verdict in the Review Check.
+- Graphic durations and overlay timecodes depend on the cut and the voice-over: place information sequences in S6 with provisional duration, finalise in S8; never recommend effects (S12) while content stages are open, unless the user explicitly overrides.
+- After every relevant phase: improvement check of `/my-daily-project-closeout` step 3 (`PRODUCTION_PROCESS` → "Kontinuierliche Verbesserung"); new insights into `docs/LEARNINGS.md`, automation ideas into the process doc's "Automatisierung" section.
 - Stay within the active video unless asked.
-- New insights gained while doing a step go into `docs/LEARNINGS.md`, not only into the chat.

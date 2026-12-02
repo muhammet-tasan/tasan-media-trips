@@ -1,6 +1,6 @@
 ---
 name: my-retrospective
-description: Structured retrospective after a video is finished (process stage S13) - what worked, what cost time, which instructions repeated, evidence vs. assumption (incl. YouTube metrics when available) - and route every improvement to its single owning place (standards, process, skill, template, script, component, baseline, learnings backlog)
+description: Structured retrospective after a video is finished (process stage S16) - what worked, what cost time, which instructions repeated, evidence vs. assumption (incl. YouTube metrics when available) - and route every improvement to its single owning place (standards, process, skill, template, script, component, baseline, learnings backlog)
 disable-model-invocation: true
 argument-hint: "[optional: slug; 'kennzahlen' when YouTube metrics are available]"
 ---
