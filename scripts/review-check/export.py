@@ -15,7 +15,8 @@ Usage (repo root; the bundle is built once per call):
   python3 scripts/review-check/export.py check out/naturoparc/review-check/<file>
 Options: --format prores (ProRes 4444 + alpha, default) | webm (VP9 + alpha) · --aufloesung 1080 (test, default) | 2160
 (final production) · --final hides the draft badge · --frames A-B renders an excerpt of a single part.
-Files: out/<slug>/review-check/<slug>-review-check_<nn-part>_<res>p.<mov|webm>  (out/ is never committed)
+Files: out/<slug>/review-check/<slug>-review-check_<nn-part>_<res>p.<mov|webm>; with --final in .../review-check/final/
+(out/ is never committed). CapCut: ProRes 4444 alpha confirmed by the user (2026-12-02).
 """
 import argparse
 import json
@@ -135,7 +136,7 @@ def alpha_stats(path, frame):
         return None
     png = os.path.join(tempfile.mkdtemp(), 'f.png')
     dec = ['-c:v', 'libvpx-vp9'] if path.lower().endswith('.webm') else []
-    run(['remotion', 'ffmpeg', '-v', 'error', '-y'] + dec + ['-i', path, '-ss', f'{frame / 30:.4f}', '-frames:v', '1', '-pix_fmt', 'rgba', png], capture=True, quiet=True)
+    run(['remotion', 'ffmpeg', '-v', 'error', '-y'] + dec + ['-i', path, '-ss', f'{max(0, frame / 30 - 0.01):.4f}', '-frames:v', '1', '-pix_fmt', 'rgba', png], capture=True, quiet=True)
     if not os.path.exists(png):
         return None
     a = Image.open(png).getchannel('A')
@@ -177,10 +178,17 @@ def main():
         check(a.target, a.frame)
         return
     slug = video_slug(a.target, a.slug)
-    outdir = os.path.join(ROOT, 'out', slug, 'review-check')
+    outdir = os.path.join(ROOT, 'out', slug, 'review-check', *(['final'] if a.final and a.mode == 'render' else []))
     os.makedirs(outdir, exist_ok=True)
     print('bundling once …', flush=True)
     serve = bundle()
+    try:
+        export(a, slug, outdir, serve)
+    finally:
+        shutil.rmtree(serve, ignore_errors=True)  # the bundle contains a full copy of public/ (~400 MB)
+
+
+def export(a, slug, outdir, serve):
     comps = compositions(serve)
     names = section_names(slug)
     if a.mode == 'vergleich':
@@ -192,7 +200,7 @@ def main():
         return
     parts = parts_for(a.target, a.teile, comps, names)
     if a.frames and len(parts) != 1:
-        sys.exit('--frames only with a single part')
+        sys.exit('--frames only with a single part')  # (bundle is removed by main's finally)
     for comp, label in parts:
         out = os.path.join(outdir, f'{slug}-review-check_{label}_{a.aufloesung}p.{FORMATS[a.format]["ext"]}')
         print(f'rendering {comp} -> {os.path.relpath(out, ROOT)}', flush=True)

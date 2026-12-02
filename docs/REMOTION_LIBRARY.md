@@ -54,8 +54,9 @@ Alle Kompositionen: Export-Standard `PRODUCTION_STANDARDS` §10 (4K UHD, 30 fps,
 | VP9 + Alpha (WebM), 1080p | 0,8 MB | 0,1 | 0,78 / 60 · 9 | bis 2/255 | Papierstruktur geglättet, leichte Blöcke |
 | VP9 + Alpha (WebM), 2160p | 2,1 MB | 0,3 | 0,73 / 57 · 10 | bis 2/255 | wie oben |
 
-  Hochrechnung ProRes-Standard: ganzer Review Check ≈ 0,6 GB (1080p) bzw. ≈ 1,8 GB (2160p). **CapCut-Kompatibilität beider Formate ungeprüft** — Testdateien in `out/naturoparc/review-check/` (ProRes) und `…/vergleich/` (VP9).
+  Hochrechnung ProRes-Standard: ganzer Review Check ≈ 0,6 GB (1080p) bzw. ≈ 1,8 GB (2160p). **CapCut: ProRes 4444 mit Alpha bestätigt** (Nutzertest 2026-12-02, Transparenz einwandfrei) → Standard; VP9 in CapCut nicht getestet und nicht mehr nötig.
 - **Grenzen:** Entwurf; Ton nur vorbereitet (aus); Farben als Hex-Text (`zColor` bräuchte `@remotion/zod-types`); Studio kann die berechneten `defaultProps` nicht zurückschreiben (Baseline geschützt); Layout gross/kompakt nach Zeichenzahl; ohne Abdunklung hängt die Lesbarkeit der Überschrift auf hellem Footage vom Textschatten bzw. von CapCut ab.
+- **Finale Dateien NaturOparC (2026-12-02):** `out/naturoparc/review-check/final/` — gesamt (1270 Frames, 1,9 GB) + Intro + 5 Abschnitte, ProRes 4444 + Alpha, 4K, 30 fps, bt709; Liste und Prüfung: `analysis/naturoparc/REVIEW_CHECK.md` §14.12.
 - Nach Freigabe: `APPROVED_REVIEW_CHECK_V1` aus dem freigegebenen v4-Stand anlegen, Toolbox-Zeile + Status ✅.
 
 ### 📋 Weitere Sequenzen (Katalog `PRODUCTION_STANDARDS` §6)
@@ -144,7 +145,7 @@ Dunkler und heller Kartenstil, Ländergrenzen, vendorter MapLibre-Worker (`publi
 | `PlainText` — Text ohne Tafel | ✅ | `src/components/GlassPanel.tsx` | gleiche Box/Padding wie `GlassPanel` (Text liegt an derselben Stelle), aber ohne Fläche, Blur, Rahmen und Schatten; nur `textShadow`. Im Route Check per `config.plate.enabled: false` (+ optional `plate.textShadow`) |
 | `Icon` — Linien-Icons | ✅ | `src/components/Icons.tsx` | `name` `parking` \| `bus` \| `pin`, `size`, `color`; 24er-viewBox, Strich = Farbe, keine Emojis (Route-Check-Theme `editorial`) |
 | Foto-Beats (Vollbild/Seitenlayout mit Textschutz-Verlauf, Ken Burns) | 🧪 intern | `MulhouseTripScore.tsx` (`SammlungBeat` …) | Foto + Text, Ken-Burns-Zoom 4 % |
-| Echte Alpha-Overlays für CapCut (ProRes/WebM) | 🧪 | `remotion.overlay.config.ts`, `scripts/review-check/export.py` | ProRes 4444 + 8-Bit-Alpha + bt709 (Standard), VP9 + Alpha als Option; modular; CapCut-Test offen (Review Check) |
+| Alpha-Overlays für CapCut (ProRes 4444) | ✅ | `remotion.overlay.config.ts`, `scripts/review-check/export.py` | ProRes 4444 + 8-Bit-Alpha + bt709, modular (Teile + gesamt), Test 1080p / final 2160p; Transparenz in CapCut bestätigt 2026-12-02; VP9 + Alpha nur Option (ungetestet in CapCut) |
 
 ## 6. Emojis und Illustrationen
 - ✅ Emoji als Text im Layout (`📍` vor dem Ort in `RouteCheck`; Systemfont-Emoji, rendert in Remotion).

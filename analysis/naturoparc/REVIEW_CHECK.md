@@ -399,3 +399,19 @@ Nutzer: Fazit vollständig entfernen; nur noch die transparente Version (Footage
 - **Szenen aus §14.3** sind nur noch Vorschläge für den Schnitt in CapCut.
 - **Export:** siehe `docs/REMOTION_LIBRARY.md` (Formatvergleich) und `scripts/review-check/export.py`; Testdateien: `out/naturoparc/review-check/naturoparc-review-check_00-intro_1080p.mov`, `…_01-am-schoensten-mit-kleinen-kindern_1080p.mov` (ProRes 4444, 8-Bit-Alpha, bt709) und `…/vergleich/…_1080p_vp9.webm`. CapCut-Test offen.
 - **Hinweis Lesbarkeit:** Ohne die frühere Abdunklung hängt die Lesbarkeit der weißen Überschrift auf hellem Footage vom Textschatten ab — in CapCut ggf. Clip abdunkeln oder dunkler wählen (gestalterische Frage für die Freigabe).
+
+### 14.12 Finaler Export (2026-12-02)
+Nutzer: Transparenz des ProRes-4444-Tests in CapCut einwandfrei → finaler Export ohne Gestaltungsänderung, ohne Fazit, ohne Entwurfskennzeichnung.
+Befehl: `python3 scripts/review-check/export.py render ReviewCheck-NaturOparC --teile alle --aufloesung 2160 --final` → `out/naturoparc/review-check/final/` (nicht in Git).
+
+| Datei | Inhalt | Frames | Dauer | Größe |
+|---|---|---|---|---|
+| `naturoparc-review-check_gesamt_2160p.mov` | gesamter Review Check | 1270 | 42,33 s | 1.905,5 MB |
+| `naturoparc-review-check_00-intro_2160p.mov` | Intro | 155 | 5,17 s | 81,7 MB |
+| `naturoparc-review-check_01-am-schoensten-mit-kleinen-kindern_2160p.mov` | Am schönsten mit kleinen Kindern | 199 | 6,63 s | 295,4 MB |
+| `naturoparc-review-check_02-heimische-tiere-statt-exoten_2160p.mov` | Heimische Tiere statt Exoten | 233 | 7,77 s | 359,7 MB |
+| `naturoparc-review-check_03-viel-schatten-auch-im-hochsommer_2160p.mov` | Viel Schatten, auch im Hochsommer | 216 | 7,20 s | 339,4 MB |
+| `naturoparc-review-check_04-mit-kindern-kein-kurzbesuch_2160p.mov` | Mit Kindern kein Kurzbesuch | 266 | 8,87 s | 466,3 MB |
+| `naturoparc-review-check_05-beim-preis-scheiden-sich-die-geister_2160p.mov` | Beim Preis scheiden sich die Geister | 226 | 7,53 s | 366,1 MB |
+
+**Technische Prüfung (alle 7 bestanden):** ProRes 4444 (Profil 4) · 3840 × 2160 · 30 fps · `yuva444p12le` mit Alpha (8-Bit-Alpha-Kodierung) · Rec.-709-Kennzeichnung · nur Videospur · Frames = Kompositionsdauer · erstes und letztes Bild vollständig transparent · Bildmitte mit sichtbarer Grafik. Abschnitt 1, Bild 100 gegen das 4K-PNG der Komposition: PSNR 53,9 dB, max. Farbabweichung 10/255, max. Alpha-Abweichung 2/255, außerhalb der Grafik Alpha 0. Wiedergabe und Wirkung in CapCut beurteilt der Nutzer.
