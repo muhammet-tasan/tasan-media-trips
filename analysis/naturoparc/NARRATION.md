@@ -101,7 +101,7 @@ Automatisch erzeugt von `scripts/narration/narration_plan.py plan --write` aus E
 ## 5. Offene Punkte
 
 - **Kombinationsclips** 00:01:48:11–00:01:55:12 (P6) sind im Entwurf nicht lesbar — P6 setzt Bilder aus dem Otter-Tunnel voraus.
-- **P9:** läuft das Schwein in 00:02:24–00:02:30 sichtbar? Sonst die Alternative.
+- **P9:** laut `MARKER_ANALYSIS.md` (2026-11-28) geht das Schwein an M22 **langsam, Schnauze am Boden** — „Hier hat's jemand eilig“ passt nicht. Empfehlung: Alternative „Und hier wohnt der **Chef**.“ übernehmen (Nutzerentscheid offen, 2026-12-03).
 - **Fazit nach dem Review Check:** nur wenn ihr es selbst sprecht (nie erfinden); dafür müsste die letzte Szene über 00:03:25:12 hinaus verlängert werden.
 - **Effektmarker** stehen in CapCut 13–34 Frames vor ihrem Inhalt (Marker-Check 2026-12-03) — nicht jetzt verschieben, erst in S11 nach dem Music Cut.
 - **Saison:** RC2 sagt nur „im Winter geschlossen“ (zeitlos); genaue Daten vor Veröffentlichung auf naturoparc.fr prüfen, falls im Text/Beschreibung erwähnt.
