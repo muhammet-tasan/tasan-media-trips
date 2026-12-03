@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
-"""Narration planning helper (process stage S7, PRODUCTION_STANDARDS §15).
+"""Narration plan (process stages S7/S8, PRODUCTION_STANDARDS §15): timed voice-over script from the CapCut draft.
 
-Reads the saved CapCut draft READ-ONLY and a scene grouping file analysis/<slug>/narration_scenes.json,
-and prints the timing skeleton of the narration concept: per scene the timeline range (HH:MM:SS:FF,
-project fps), segments, source clips, effect markers inside, other audio (music/SFX/recordings) and the
-AVAILABLE SPEAKING TIME = scene duration - lead-in - tail - time kept free on purpose, plus the word
-budget (default 2.4 words/s). Scenes are anchored to clip numbers, so after a cut change the script
-recomputes the times (it warns when a scene's first/last clip no longer matches its segments).
+Reads the saved CapCut draft READ-ONLY and analysis/<slug>/narration_scenes.json. Scenes and voice-over passages are
+anchored to CONTENT - "clip@seconds in the original clip" (e.g. "0008@4.2"; also a file-name prefix for renders such
+as "NaturoparcRouteCheck@1.5", and "ov:<file prefix>@<s>" for overlays such as the Review Check) - so after any cut
+change every timecode, window and word budget is recomputed without a new analysis (see also
+scripts/capcut-draft/timeline_sync.py, which tells which scenes really changed).
 
-Also: `words "<text>"` estimates the speaking time of a draft sentence (pause marks: / = 0.3 s, // = 0.8 s).
+For each passage: exact timeline range, scene, text (emphasis **bold**, pauses / = 0.3 s and // = 0.8 s), words,
+estimated speaking time (2.4 words/s; a year like 1976 counts as 3 words), available window, reserve and status
+(ok: reserve >= max(0.5 s, 15 %), knapp: >= 0, zu lang), energy, animation/marker interplay. Effect markers come from
+effect_markers.json at their CONTENT position; a passage that covers a marker is flagged unless it sets
+"over_marker": true (the pause/animation is part of the joke). Speech share = estimated speaking time in the main
+part / its duration (target 25-35 %, standards §15).
 
 Usage:
-  python3 scripts/narration/narration_plan.py plan [slug] [--md out.md] [--wps 2.4]
+  python3 scripts/narration/narration_plan.py plan [slug] [--write] [--wps 2.4]   # --write updates NARRATION.md block
   python3 scripts/narration/narration_plan.py words "Text mit / Pause und // langer Pause"
+Exit code 1 when a passage is too long, an anchor is not found or a marker is covered.
 
-narration_scenes.json format:
-  {"lead_in": 0.3, "tail": 0.5, "scenes": [
-     {"id": "C", "name": "Ankunft", "segments": [8, 10], "voice": "ja|nein|optional",
-      "keep_free": 2.0, "keep_free_why": "Overlay 'Los geht's!'", "first_clip": "0002", "last_clip": "0004"}]}
-"segments" = first and last main-track segment number (1-based) in the current draft.
+narration_scenes.json:
+  {"main_part": {"from": "<ref>", "to": "<ref>"}, "lead_in": 0.3,
+   "scenes": [{"id": "D", "name": "...", "from": "<ref>", "voice": "ja|nein", "silent_why": "..."}],
+   "passages": [{"id": "P1", "scene": "D", "at": "<ref>", "until": "<ref>", "text": "...", "energy": "...",
+                 "animation": "...", "over_marker": false, "alt": "optional alternative"}]}
+A scene ends where the next one starts; the last one at the end of the cut (incl. overlays).
 """
 import json, os, re, sys
 
@@ -30,84 +36,134 @@ import marker_check  # noqa: E402
 from video_assets import to_timecode  # noqa: E402
 
 WPS = 2.4
+BLOCK_START, BLOCK_END = "<!-- narration_plan:start -->", "<!-- narration_plan:end -->"
 
 
 def speak_time(text, wps=WPS):
-    long_p = text.count("//")
-    short_p = text.replace("//", "").count("/")
-    words = len(re.findall(r"[\wÄÖÜäöüß'’-]+", text.replace("/", " ")))
+    plain = text.replace("**", "")
+    long_p = plain.count("//")
+    short_p = plain.replace("//", "").count("/")
+    tokens = re.findall(r"[\wÄÖÜäöüß'’-]+", plain.replace("/", " "))
+    words = sum(3 if re.fullmatch(r"1[89]\d\d|20\d\d", t) else 1 for t in tokens)
     return words, words / wps + 0.3 * short_p + 0.8 * long_p
 
 
+def resolve(draft, ref):
+    """'0008@4.2' / 'NaturoparcRouteCheck@1.5' (main track) or 'ov:<prefix>@<s>' (overlay) -> timeline seconds."""
+    overlay = ref.startswith("ov:")
+    name, _, src = ref[3:].partition("@") if overlay else ref.partition("@")
+    src = float(src or 0)
+    main = dr.main_track(draft)
+    tracks = [s for t in draft["video_tracks"] if t is not main for s in t] if overlay else main
+    for s in tracks:
+        if s["clip"] == name or (s["file"] or "").startswith(name):
+            src_end = s["source_start"] + s["duration"] * s["speed"]
+            if s["source_start"] - 0.02 <= src <= src_end + 0.02:
+                return s["start"] + (src - s["source_start"]) / s["speed"]
+    return None
+
+
 def marker_positions(draft, slug):
-    """Effect markers at their CONTENT position (effect_markers.json + marker_check), else raw CapCut times."""
     path = os.path.join(REPO, "analysis", slug or "", "effect_markers.json")
     if slug and os.path.isfile(path):
-        rows, _, _ = marker_check.check(draft, json.load(open(path, encoding="utf-8")))
-        return [(r["title"], r["content_now"]) for r in rows if r["content_now"] is not None], True
-    return [(m["title"], m["time"]) for m in draft["markers"]], False
+        base = json.load(open(path, encoding="utf-8"))
+        rows, _, _ = marker_check.check(draft, base)
+        info = {m["title"]: m for m in base["markers"]}
+        return [(r["title"], r["content_now"], info[r["title"]].get("content", "")) for r in rows if r["content_now"] is not None]
+    return [(m["title"], m["time"], "") for m in draft["markers"]]
 
 
-def plan(draft, cfg, wps=WPS, slug=None):
+def plan(draft, cfg, slug=None, wps=WPS):
     fps = draft["fps"]
-    marks_all, anchored = marker_positions(draft, slug)
-    main_end = dr.main_track(draft)[-1]["end"] if dr.main_track(draft) else 0
-    overlays = [s for t in draft["video_tracks"] if t is not dr.main_track(draft) for s in t]
     tc = lambda s: to_timecode(s, fps)
-    segs = dr.main_track(draft)
-    lead, tail = cfg.get("lead_in", 0.3), cfg.get("tail", 0.5)
-    rows, warn = [], []
+    warn = []
+    main = dr.main_track(draft)
+    cut_end = max([main[-1]["end"] if main else 0] + [s["end"] for t in draft["video_tracks"] for s in t])
+    marks = marker_positions(draft, slug)
+    scenes = []
     for sc in cfg["scenes"]:
-        a, b = sc["segments"]
-        if b > len(segs):
-            warn.append(f"scene {sc['id']}: segment {b} does not exist (draft has {len(segs)})")
+        t = resolve(draft, sc["from"])
+        if t is None:
+            warn.append(f"Szene {sc['id']}: Anker {sc['from']} nicht im Schnitt")
             continue
-        part = segs[a - 1:b]
-        start, end = part[0]["start"], part[-1]["end"]
-        clips = []
-        for s in part:
-            c = s["clip"] or ("Kombi" if s["kind"] == "compound" else os.path.splitext(s["file"])[0][:24])
-            if c not in clips:
-                clips.append(c)
-        for key, seg in (("first_clip", part[0]), ("last_clip", part[-1])):
-            if sc.get(key) and seg["clip"] != sc[key]:
-                warn.append(f"scene {sc['id']}: {key} {sc[key]} expected, draft has {seg['clip'] or seg['file']} - regroup")
-        last = sc is cfg["scenes"][-1]
-        ov = [o for o in overlays if o["start"] < end and o["end"] > start]
-        if last:  # an overlay running past the main track belongs to the last scene
-            end_ext = max([end] + [o["end"] for o in ov])
-            if end_ext > end + 0.05:
-                warn.append(f"scene {sc['id']}: overlay runs {end_ext - main_end:.1f} s past the last video clip "
-                            f"({tc(main_end)}–{tc(end_ext)}) - background footage needed in CapCut")
-                end = end_ext
-        marks = [t.replace("Marker ", "M") for t, pos in marks_all if start <= pos < end]
-        audio = sorted({f"{c['type']}: {c['name']}" for c in draft["audio_clips"] if c["start"] < end and c["end"] > start})
-        dur = end - start
-        avail = 0.0 if sc.get("voice") == "nein" else max(0.0, dur - lead - tail - sc.get("keep_free", 0))
-        rows.append({"overlays": ", ".join(os.path.splitext(o["file"])[0][:32] for o in ov),
-                     "id": sc["id"], "name": sc["name"], "range": f"{tc(start)}–{tc(end)}", "start": start, "end": end,
-                     "segments": f"{a}–{b}" if a != b else str(a), "clips": ", ".join(clips), "duration": dur,
-                     "markers": ", ".join(marks), "audio": "; ".join(audio), "voice": sc.get("voice", "optional"),
-                     "available": avail, "words": int(avail * wps), "keep_free_why": sc.get("keep_free_why", "")})
-    if not anchored and draft["markers"]:
-        warn.append("markers shown at their raw CapCut time (no effect_markers.json) - they may sit next to their content")
-    return rows, warn
+        scenes.append(dict(sc, start=t))
+    scenes.sort(key=lambda s: s["start"])
+    for a, b in zip(scenes, scenes[1:] + [None]):
+        a["end"] = b["start"] if b else cut_end
+        a["markers"] = [m for m in marks if a["start"] <= m[1] < a["end"]]
+    passages = []
+    for p in cfg.get("passages", []):
+        t0, t1 = resolve(draft, p["at"]), resolve(draft, p["until"])
+        if t0 is None or t1 is None:
+            warn.append(f"{p['id']}: Anker {p['at'] if t0 is None else p['until']} nicht im Schnitt")
+            continue
+        words, est = speak_time(p["text"], wps)
+        window = t1 - t0
+        reserve = window - est
+        status = "ok" if reserve >= max(0.5, 0.15 * est) else "knapp" if reserve >= 0 else "zu lang"
+        covered = [m for m in marks if t0 <= m[1] <= t1 + est * 0]  # markers inside the window
+        if covered and not p.get("over_marker"):
+            warn.append(f"{p['id']}: Fenster enthält {', '.join(m[0] for m in covered)}")
+        if status == "zu lang":
+            warn.append(f"{p['id']}: {est:.1f} s Text in {window:.1f} s Fenster")
+        passages.append(dict(p, start=t0, end=t1, words=words, est=est, window=window, reserve=reserve,
+                             status=status, covered=covered))
+    passages.sort(key=lambda p: p["start"])
+    for a, b in zip(passages, passages[1:]):
+        if a["start"] + a["est"] > b["start"]:
+            warn.append(f"{a['id']} läuft in {b['id']}")
+    share = None
+    if cfg.get("main_part"):
+        m0, m1 = resolve(draft, cfg["main_part"]["from"]), resolve(draft, cfg["main_part"]["to"])
+        if m0 is not None and m1 is not None:
+            spoken = sum(p["est"] for p in passages if m0 <= p["start"] < m1)
+            share = (m0, m1, spoken, spoken / (m1 - m0) if m1 > m0 else 0)
+    return scenes, passages, share, warn
 
 
-def render(rows, warn, draft, wps):
-    out = [f"Erzähl-Zeitgerüst — Entwurf `{os.path.basename(draft['draft_dir'])}`, {draft['fps']:g} fps, "
-           f"Dauer {to_timecode(draft['duration'], draft['fps'])}; Sprechtempo {wps} Wörter/s", "",
-           "| Szene | Zeitbereich | Seg. | Clips | Overlays | Dauer | Marker (am Inhalt) | Sprechertext | verfügbar | max. Wörter | frei gehalten |",
-           "|---|---|---|---|---|---|---|---|---|---|---|"]
-    for r in rows:
-        out.append(f"| {r['id']} {r['name']} | {r['range']} | {r['segments']} | {r['clips']} | {r['overlays'] or '–'} | {r['duration']:.1f} s | "
-                   f"{r['markers'] or '–'} | {r['voice']} | {r['available']:.1f} s | {r['words']} | {r['keep_free_why'] or '–'} |")
-    total = sum(r["duration"] for r in rows)
-    speak = sum(r["available"] for r in rows)
-    out += ["", f"Summe: {total:.1f} s Szenen, davon höchstens {speak:.1f} s Sprechertext ({speak / total * 100 if total else 0:.0f} %)."]
+def render(draft, scenes, passages, share, warn, wps):
+    fps = draft["fps"]
+    tc = lambda s: to_timecode(s, fps)
+    out = [f"Automatisch erzeugt von `scripts/narration/narration_plan.py plan --write` aus Entwurf "
+           f"`{os.path.basename(draft['draft_dir'])}` ({fps:g} fps, {tc(draft['duration'])}); Sprechtempo {wps} Wörter/s. "
+           "Nicht von Hand ändern — Texte und Anker stehen in `narration_scenes.json`.", ""]
+    if share:
+        m0, m1, spoken, frac = share
+        out.append(f"**Sprechanteil Hauptteil** ({tc(m0)}–{tc(m1)}, {m1 - m0:.1f} s): {spoken:.1f} s ≈ **{frac * 100:.0f} %** "
+                   "(Ziel 25–35 %, Standards §15).")
+        out.append("")
+    out += ["### Szenen", "", "| Szene | Zeitbereich | Dauer | Effektmarker (am Inhalt) | Sprechertext |", "|---|---|---|---|---|"]
+    for s in scenes:
+        n = [p["id"] for p in passages if p["start"] < s["end"] and p["start"] + p["est"] > s["start"]]
+        voice = ", ".join(n) if n else f"— still: {s.get('silent_why', '')}"
+        mk = ", ".join(f"{m[0].replace('Marker ', 'M')} {tc(m[1])}" for m in s["markers"]) or "–"
+        out.append(f"| {s['id']} {s['name']} | {tc(s['start'])}–{tc(s['end'])} | {s['end'] - s['start']:.1f} s | {mk} | {voice} |")
+    out += ["", "### Sprechertexte", "",
+            "| # | Zeitbereich | Szene | Sprechertext | Wörter | geschätzt | verfügbar | Reserve | Energie / Emotion | Animation / Marker |",
+            "|---|---|---|---|---|---|---|---|---|---|"]
+    for p in passages:
+        flag = {"ok": "✓", "knapp": "knapp", "zu lang": "**zu lang**"}[p["status"]]
+        anim = p.get("animation", "") or "–"
+        if p["covered"]:
+            anim += " · im Fenster: " + ", ".join(m[0] for m in p["covered"])
+        alt = f"<br>*Alternative:* {p['alt']}" if p.get("alt") else ""
+        out.append(f"| {p['id']} | {tc(p['start'])}–{tc(p['end'])} | {p['scene']} | {p['text']}{alt} | {p['words']} | "
+                   f"{p['est']:.1f} s | {p['window']:.1f} s | {p['reserve']:+.1f} s {flag} | {p.get('energy', '')} | {anim} |")
     if warn:
         out += ["", "**Warnungen:** " + " · ".join(warn)]
     return "\n".join(out)
+
+
+def write_block(path, text):
+    raw = open(path, "rb").read().decode("utf-8")
+    nl = "\r\n" if "\r\n" in raw else "\n"
+    s = raw.replace("\r\n", "\n")
+    if BLOCK_START not in s or BLOCK_END not in s:
+        raise SystemExit(f"{path}: Block {BLOCK_START} … {BLOCK_END} fehlt")
+    a, b = s.index(BLOCK_START) + len(BLOCK_START), s.index(BLOCK_END)
+    new = s[:a] + "\n" + text + "\n" + s[b:]
+    if new != s:
+        open(path, "wb").write(new.replace("\n", nl).encode("utf-8"))
 
 
 def main():
@@ -122,17 +178,16 @@ def main():
         print(f"{w} Wörter ≈ {t:.1f} s")
         return 0
     if args[0] == "plan":
-        rest = [a for a in args[1:] if not a.startswith("--") and a not in (
-            args[args.index("--md") + 1] if "--md" in args else None, str(wps) if "--wps" in args else None)]
-        info = dr.resolve_draft(rest[0] if rest else None)
-        cfg_path = os.path.join(REPO, "analysis", info["slug"], "narration_scenes.json")
-        cfg = json.load(open(cfg_path, encoding="utf-8"))
+        pos = [a for a in args[1:] if not a.startswith("--") and a != str(wps)]
+        info = dr.resolve_draft(pos[0] if pos else None)
+        base = os.path.join(REPO, "analysis", info["slug"])
+        cfg = json.load(open(os.path.join(base, "narration_scenes.json"), encoding="utf-8"))
         draft = dr.load(info["draft"])
-        rows, warn = plan(draft, cfg, wps, info["slug"])
-        text = render(rows, warn, draft, wps)
+        scenes, passages, share, warn = plan(draft, cfg, info["slug"], wps)
+        text = render(draft, scenes, passages, share, warn, wps)
         print(text)
-        if "--md" in args:
-            open(args[args.index("--md") + 1], "w", encoding="utf-8").write(text + "\n")
+        if "--write" in args:
+            write_block(os.path.join(base, "NARRATION.md"), text)
         return 1 if warn else 0
     print(__doc__)
     return 2

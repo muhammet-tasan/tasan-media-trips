@@ -310,6 +310,8 @@ Dramaturgie: stärkstes Lob → Erwartung richtigstellen → Komfort → Zeit (B
 | 4 | **Mit Kindern kein Kurzbesuch** | *Besuchertipp* — mehrfach „mehr Zeit“, „Zeiten beachten“, „Fütterung verpasst“ | „Wir haben viel zu wenig Zeit mitgebracht. Man kann mit Kindern locker 3-4 Stunden erkunden, entdecken und auch einiges lernen.“ (DE) | 5 ★ · Oktober 2026 · J. W. · **Rang 1** | „Fütterungen und Vorführungen laufen zu festen Zeiten – erklärt wird allerdings nur auf Französisch.“ | `0037` Otter-Tunnel · links (Otter bleibt frei) |
 | 5 | **Beim Preis scheiden sich die Geister** | *Geteilte Meinungen* — beide Seiten zahlreich | „Eintritt etwas teuer für das Gebotene, Park ist schön angelegt, für Teenager leider wenig spektakulär.“ (DE, vollständig) | 3 ★ · Juli 2026 · M. F. · Rang 64 | „Zwölf fünfzig pro Erwachsenem: Wer schnell durch ist, findet das eher zu viel.“ (Preis = offizielle Quelle) | `0002` Eingangsschild · rechts (Schild bleibt frei) |
 
+**Hinweis 2026-12-03:** Die aufzunehmenden Review-Check-Texte stehen jetzt gekürzt als RV0–RV5 in `NARRATION.md` (auf die Abschnittsfenster des exportierten Overlays abgestimmt); die Entwürfe hier bleiben als Herleitung.
+
 Intro-Voice-over: „Lohnt sich der Ausflug? Wir haben Hunderte Google-Rezensionen gelesen – das Wichtigste in fünf Punkten.“ (belegt: 278 + 100 + 128 gelesene Texte). Übergang ins Fazit: „Und wie war es bei uns?“ — danach euer Fazit (Platzhalter, §11).
 
 **Datenlage im Voice-over beachtet:** „3–4 Stunden“ steht nur als Einzelstimme auf der Karte, nie als „die meisten“; „nicht jedes Tier lässt sich blicken“ und „nur auf Französisch“ sind Muster; Regen wird ausdrücklich nicht positiv behauptet.

@@ -30,9 +30,9 @@ def clip_number(filename):
     return m.group(1) if m else None
 
 
-def load(draft_dir):
-    """Parse draft_content.json into plain dicts (seconds). Read-only."""
-    path = os.path.join(draft_dir, "draft_content.json")
+def load(draft_dir, content_file=None):
+    """Parse draft_content.json (or another saved copy, e.g. draft_content.json.bak) into plain dicts (seconds). Read-only."""
+    path = content_file or os.path.join(draft_dir, "draft_content.json")
     d = json.load(open(path, encoding="utf-8"))
     mats = d.get("materials", {})
     videos = {v["id"]: v for v in mats.get("videos", [])}

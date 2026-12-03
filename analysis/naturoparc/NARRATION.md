@@ -1,67 +1,112 @@
-# NaturOparC — Erzählkonzept (Prozessstufe S7, Entwurf 1 zur Freigabe)
+# NaturOparC — Erzählung und Sprechertexte (Prozessstufe S7, Version 2 zur Aufnahme)
 
-Stand 2026-12-02 · Grundlage: gespeicherter CapCut-Entwurf `1124` (gespeichert 2026-12-02 22:55, 30 fps, Hauptspur 49 Segmente / 2:54:03, Review Check als Overlay ab 00:02:37:11 bis 00:03:19:21), alle Segmente visuell gesichtet (Anfangs-/Mitte-/Endbild je Segment), `TRIP_INFO.md`, `REVIEW_CHECK.md` (Voice-over v4), `effect_markers.json`, offizielle Website naturoparc.fr (Quellen unten). Regeln: `docs/PRODUCTION_STANDARDS.md` §15 (Erzählung), §4 (Hook ohne Sprechertext), §16 (Musik/Originalton), §17 (Effektmarker).
-Zeitgerüst automatisch: `python3 scripts/narration/narration_plan.py plan naturoparc` (Szenen in `narration_scenes.json`; Marker am Inhalt verortet). **Status: Konzept — die endgültigen Sprechertexte folgen nach Freigabe.**
+Stand 2026-12-03 · Entwurf `1124` mit eingefügtem Markenintro (gespeichert 2026-12-03 20:46, 30 fps, 3:25:12). Regeln: `docs/PRODUCTION_STANDARDS.md` §15 (verbindlicher TASAN-Erzählstil, Sprechanteil, Humor), §4 (Hook still), §17 (Effektmarker).
+**Entscheidung 2026-12-02 (Nutzer):** Abschlussreview des Rohschnitts übersprungen, Rohschnitt und Hook freigegeben (nur dieses Video). Version 1 (Konzept, 45–55 % Sprechanteil) → Git-Verlauf; Version 2 setzt die Vorgaben vom 2026-12-03 um (≈ 32 %, Wir-Form bei Erlebnissen, Humor an den Effektmarkern).
 
-**Entscheidung 2026-12-02 (Nutzer):** Abschlussreview des Rohschnitts übersprungen, Rohschnitt und Hook gelten als freigegeben (nur für dieses Video).
+**Arbeitsweise:** Texte und Anker stehen in `narration_scenes.json` (Inhaltsanker `Clip@Sekunde im Originalclip`). Nach jeder Schnittänderung: `python3 scripts/capcut-draft/timeline_sync.py naturoparc` (was hat sich wirklich geändert?) → `python3 scripts/narration/narration_plan.py plan naturoparc --write` (Zeiten, Fenster, Reserven in diesem Dokument neu). Einzelnen Satz prüfen: `… narration_plan.py words "<Text>"`.
 
-## 1. Grundidee
+## 1. Erzählbogen (als ein Text gelesen)
 
-**Kernbotschaften:** (1) Ein kleiner Park mit großer Artenschutz-Geschichte — gegründet, als es im Elsass fast keine Störche mehr gab. (2) Ein Ausflug, der vor allem Familien mit kleinen Kindern Freude macht — ehrlich eingeordnet erst im Review Check.
+> *(Route Check)* Unser Ziel: ein Tierpark mitten in den Elsässer Weinbergen. … Gut zu wissen: Hunde müssen draußen bleiben – und im Winter hat der Park geschlossen.
+> *(Intro, Ankunft — still)* Angefangen hat hier alles mit einem Vogel: dem Storch. Der war im Elsass damals fast verschwunden.
+> *(Schildkröten)* Viele dieser Schildkröten waren mal Haustiere. Hier dürfen sie bleiben. *(Nachzüglerin, Enten, Koi — still)*
+> *(Storchenwiese)* Und der Storch? Ist zurück: Dutzende wilde Paare brüten hier – freiwillig. *(Forscherwand — still)*
+> *(Nutria)* Ein Otter? Nein – eine Nutria. *(Tunnel)* Den echten gibt's im Tunnel – mit etwas Geduld. *(Otter — still)* Auch Otter waren im Elsass verschwunden. Die ersten Rückkehrer kamen von hier.
+> *(Nest)* Das Nest? … Leer. Ab in den Süden. *(Enten — still)*
+> *(Sinnespfad)* Jetzt sind wir dran: riechen, tasten, balancieren. *(Deckel, Zaun, Brücke — still)*
+> *(Mini-Bauernhof)* Letzte Station: der Mini-Bauernhof. Hier hat's jemand eilig. *(Ziegen — still)*
+> *(Review Check)* Lohnt sich der Ausflug? Wir haben Hunderte Bewertungen gelesen. …
 
-**Drei Erzählfäden statt Einzelkommentare** (Zuschauerbindung: Frage früh stellen, später auflösen):
-1. **Storchen-Faden:** Gründung 1976 „für einen einzigen Vogel“ (D) → Storchenwiese: 9 wilde Paare 1976, heute eine wilde Kolonie in den Weiden (I) → Nest vom Turm: leer, weil die Störche Anfang September schon Richtung Süden ziehen — zurück im Februar (M). Löst das leere Nest auf, das sonst wie eine Enttäuschung wirkt.
-2. **Otter-Faden:** „Das ist kein Otter“ — Nutrias aus Südamerika, bewusst zum Unterscheiden gezeigt (K) → Otter-Tunnel: in den 1980ern aus den Elsässer Flüssen verschwunden, hier 1991 Frankreichs erste Otterzucht, 1998 die erste Auswilderung (L) → dann Stille, wenn der Otter auftaucht.
-3. **Tiere, die hier ein zweites Zuhause bekommen:** Florida-Schildkröten — ausgesetzte Haustiere, die der Park aufnimmt (E/F); Feldhamster-Zucht seit 2006 (J).
+**Zwei Fäden, je mit Frage und Auflösung:** Storch (Gründung → „Und der Storch? Ist zurück“ → leeres Nest als Pointe) und Otter (Nutria-Verwechslung → „mit etwas Geduld“ → Otter erscheint still → Rückkehr-Satz greift „verschwunden“ aus dem Storch-Faden auf). Die Schildkröten sind ein Einzelsatz mit Haltung. **Gestrichen gegenüber Version 1:** Jahreszahlen (1976/1991/1998), Feldhamster (nicht im Bild), „Labyrinth der Sinne“, regionale Rassen, Saisondatum, Parkfläche — interessant, aber kein Mehrwert in der Szene. Alles, was der Review Check sagt (kleine Kinder, kein Zoo, Schatten, Fütterungszeiten, Französisch, Preis), kommt im Hauptteil nicht vor.
 
-**Was bewusst nicht im Hauptteil gesagt wird** (steht im Review-Check-Voice-over, keine Dopplung): kleine Kinder/Mitmachstationen, „kein klassischer Zoo“, Schatten, Fütterungszeiten + nur Französisch, Preis.
+## 2. Humor, Animation, Stille (Effektmarker)
 
-**Stil-Vorschlag:** ruhig, informativ, persönlich in der „Wir“-Form nur bei eigenen Erlebnissen; kurze Sätze; Zahlen sparsam (höchstens eine pro Szene). Sprechanteil Hauptteil ≈ 45–55 % — der Park lebt von Originalton (Wasser, Enten, Kinder) und Tiermomenten.
+| Marker | Moment | Lösung | Warum |
+|---|---|---|---|
+| M27 Parkplatz | Animation 01 „Los geht's“ (fertig) | kein Text, P1 beginnt erst danach | die Animation ist der Startschuss |
+| M05 Nachzüglerin | kleine Schildkröte schwimmt hinterher | **Animation + SFX allein**, P2 endet vorher | Pointe ist im Bild; ein Satz würde sie vorwegnehmen |
+| M06 Koi | Kinderhände im Wasser | **Originalton** | Erlebnis wirkt über Lachen und Wasser |
+| M07 Wassertropfen | Schild an der Efeuwand | Animation, kein Text | kurzer Übergang |
+| M10 Forscherwand | Skelett, Gläser, Röhren | Animation, kein Text | Bilder sind selbst erklärend |
+| M12 Frösche | auf dem Seerosenblatt | Animation; P4 („Ein Otter? Nein – eine Nutria.“) endet vorher | Sprach-Gag und Bild-Gag nicht stapeln |
+| M13 Otter | taucht hinter Algen auf | **Stille/Musik**; P5 „mit etwas Geduld“ bereitet vor | die Belohnung braucht keinen Kommentar |
+| M14 Storchennest | leeres Nest | **Text bereitet vor, Pause trägt die Pointe**: „Das Nest? // (Animation) Leer. Ab in den Süden.“ | Humor durch Timing; SFX erst nach der Frage |
+| M23 Schwäne | putzen sich | Animation/SFX, kein Text | |
+| M15 Enten | Ente badet | **Originalton** (Planschen) | |
+| M24/M25/M18 | Riech-Deckel, Zaun, Wackelbrücke | P8 kündigt an, danach nur Animation/SFX | Aufzählung „riechen, tasten, balancieren“ = Vorschau, die Bilder lösen ein |
+| M22 Schwein | Schwein am Stall | P9 „Hier hat's jemand eilig.“ bereitet vor, Pointe = Animation/SFX | im Schnitt prüfen, ob das Schwein dort läuft — sonst Alternative „Und hier wohnt der Chef.“ |
+| M26 Ziege | wird gestreichelt | Originalton/Musik | Abschied vom Rundgang |
 
-## 2. Szenenübersicht (Timeline-Zeiten des aktuellen Entwurfs)
+## 3. Aufnahmehinweise
 
-Verfügbare Sprechdauer = Szenendauer − 0,3 s Einstieg − 0,5 s Ausklang − bewusst frei gehaltene Zeit; ≈ 2,4 Wörter/s.
+- **Energie:** wach und zugewandt wie im Gespräch mit Freunden, nicht moderiert; kurze Sätze locker, Pointen trocken. Lieber jeden Satz einzeln mehrmals aufnehmen als den ganzen Text am Stück.
+- **Zeichen:** **fett** = Betonung, `/` = kurze Pause (≈ 0,3 s), `//` = lange Pause (≈ 0,8 s).
+- **Reserve:** jede Passage hat mindestens 0,5 s bzw. 15 % Luft bei 2,4 Wörtern/s — natürliches Tempo reicht, nicht hetzen. Wird ein Satz länger, gilt: Szene in CapCut verlängern oder Satz kürzen, nie schneller sprechen.
+- **Review Check:** die Texte RV0–RV5 ersetzen die Entwürfe in `REVIEW_CHECK.md` §14 (gekürzt auf das Zeitfenster je Abschnitt; Zitate werden nie vorgelesen). Nach der Aufnahme `voiceOverDauer` je Abschnitt prüfen (S8).
 
-| Zeitbereich | Szeneninhalt | Vorgeschlagenes Erzählthema | Inhaltlicher Mehrwert | Verfügbare Sprechdauer | Bewusste Sprechpausen |
-|---|---|---|---|---|---|
-| 00:00:00:00–00:00:09:21 · A Hook (Seg. 1–6) | Stör im Aquarium, Trittsteine, Otter, Barsch, schwarze Schwäne, Schildkröten | **kein Sprechertext** (§4) | Neugier über Bild und Musik | 0 s | ganz — Musik, Whooshes |
-| (neu, ~6,7 s) Markenintro | TASAN-Intro nach dem Hook (parallele Branding-Session, noch nicht im Schnitt) | kein Sprechertext | Kennung | 0 s | ganz — Klanglogo |
-| 00:00:09:21–00:00:28:18 · B Route Check (Seg. 7) | Karte, Anfahrt, Parkplatz/Bus-Infos | Lage in den Weinbergen zwischen Riquewihr und Ribeauvillé, gut mit den Weindörfern kombinierbar; **Saison: Winterpause, 2027 wieder ab 20. März** | Orientierung + entscheidende Planungsinfo, die nicht in der Grafik steht; Grafik-Zahlen werden nicht vorgelesen | ≈ 15 s (36 Wörter) | erste ~3 s (Grafik baut sich auf), Pause, wenn die Fahrzeiten erscheinen |
-| 00:00:28:18–00:00:36:09 · C Ankunft (Seg. 8–10) | Eingangsschild, Parkplatz im Baumschatten | Hunde bleiben draußen — kostenlose Hundeplätze am Eingang | praktische Info, die Familien mit Hund vorher wissen müssen | ≈ 5 s (11 Wörter), vor oder nach dem Overlay | 00:00:31:26–00:00:33:26 frei für Overlay 01 „Los geht's!“ |
-| 00:00:36:09–00:00:44:00 · D Weiden und Teiche (Seg. 11–12) | Weidenteich, Weg durchs Laub | **Storchen-Faden, Frage:** 1976 gegründet — als „Storchenpark“, für einen einzigen Vogel; heute 5 Hektar Naturpark | Einordnung, was dieser Park ist; Spannungsbogen bis I/M | ≈ 7 s (16 Wörter) | Ausklang über dem Teichbild |
-| 00:00:44:00–00:00:53:05 · E Schildkröten (Seg. 13–15) | Schildkröten am Ufer und auf dem Stamm, kleine Nachzüglerin schwimmt heran | **Florida-Schildkröten:** ehemalige Haustiere, oft ausgesetzt; der Park nimmt sie seit 2001 auf | überraschender Hintergrund, Haltung „nicht aussetzen“ | ≈ 5 s (11 Wörter) | 00:00:49:19–00:00:53:05 Nachzüglerin (Marker 05) ohne Sprache |
-| 00:00:53:05–00:00:59:23 · F Wasservögel (Seg. 16–17) | Enten am Ufer | Fortsetzung E: mehrere Hundert Schildkröten seit 2005 — ausgesetzt verdrängen sie heimische Arten (Europäische Sumpfschildkröte) | Abschluss des Gedankens, konkreter Naturschutz-Bezug | ≈ 6 s (13 Wörter), optional | Ausklang mit Entengeräusch |
-| 00:00:59:23–00:01:07:09 · G Koi-Teich (Seg. 18–19) | Kinder halten Hände ins Wasser, Koi kommen | **kein Sprechertext** | Erlebnismoment wirkt über Originalton (Wasser, Kinder) | 0 s | ganz (Marker 06) |
-| 00:01:07:09–00:01:10:21 · H Wasser-Station (Seg. 20) | Wassertropfen-Schild an der Efeuwand | kein Sprechertext (Übergang) | Atempause zwischen Erlebnis und Storch-Thema | 0 s (2,6 s möglich) | ganz (Marker 07) |
-| 00:01:10:21–00:01:18:15 · I Storchenwiese (Seg. 21–22) | Gräser, Wiese mit weißen Vögeln in der Ferne | **Storchen-Faden, Antwort:** 1976 nur noch 9 wilde Storchenpaare im Elsass → Zucht und Auswilderung bis 2015 beendet, weil sich eine wilde Kolonie in den Weiden niedergelassen hat (rund 60 Nester) | erklärt, warum die Störche frei herumlaufen; die Vögel sind im Bild klein — der Text gibt ihnen Bedeutung | ≈ 7 s (16 Wörter) | kurzer Ausklang |
-| 00:01:18:15–00:01:28:29 · J Lernstationen (Seg. 23–26) | Storchenskelett-Tafel, Gläser, Insektenröhren (Libelle, Skarabäus, Eidechse, Tausendfüßler) | **Tier, das man nicht sieht:** Feldhamster — der Park züchtet ihn seit 2006, seit 2018 werden Tiere ausgewildert | Hintergrund, den man vor Ort leicht übersieht | ≈ 8 s (18 Wörter) | 2 s über den Röhren (Marker 10) |
-| 00:01:28:29–00:01:37:00 · K Nutrias + Seerosen (Seg. 27–28) | Nager fressen Gemüse auf dem Stein; Seerosenteich | **Otter-Faden, Frage:** „Kein Otter“ — Nutrias, aus Südamerika für Pelz eingeführt; gezeigt, damit man sie vom Otter unterscheiden lernt; Überleitung „den echten suchen wir gleich“ | korrigiert eine typische Verwechslung, baut Erwartung auf | ≈ 5 s (12 Wörter), kann vom Nutria-Bild in den Teich laufen | Seerosenteich mit Fröschen (Marker 12) ohne Sprache |
-| 00:01:37:00–00:01:51:12 · L Otter-Tunnel (Seg. 29–33) | Otter-Schild, Tunnel mit Unterwasserfenstern, Otter schwimmt (Seg. 31–33, zwei Kombinationsclips nicht lesbar) | **Otter-Faden, Antwort:** in den 1980ern aus den Elsässer Flüssen verschwunden; hier 1991 Frankreichs erste Otterzucht, 1998 die erste Auswilderung in Frankreich | großer Hintergrund in einem Satz; lädt den Otter-Moment emotional auf | ≈ 7 s (15 Wörter), nur Seg. 29–30 | ab ~00:01:41:19: Otter schwimmt (Marker 13) — Stille/Musik |
-| 00:01:51:12–00:01:59:11 · M Storchennest vom Turm (Seg. 34–35) | großes leeres Nest in der Weide, danach schwarze Schwäne im Gras | **Storchen-Faden, Auflösung:** das Nest ist leer, weil die Störche Anfang September schon Richtung Süden ziehen; zurück im Februar → wer Störche im Nest sehen will, kommt zwischen Frühjahr und Sommer | macht aus dem leeren Nest eine Information + Besuchstipp | ≈ 5 s (12 Wörter), Text darf über den Schnitt in die Schwäne laufen | Schwäne putzen sich (Marker 23) ohne Sprache |
-| 00:01:59:11–00:02:05:02 · N Enten im Bach (Seg. 36) | Ente badet und schlägt mit den Flügeln | **kein Sprechertext** | Originalton (Planschen), Humor | 0 s | ganz (Marker 15) |
-| 00:02:05:02–00:02:20:12 · O Sinnespfad (Seg. 37–42) | Riech-Station mit Deckeln, Barfußpfad am Holzzaun, Wackelbrücke über grünem Wasser | kurz: der Park nennt das „Labyrinth der Sinne“ — riechen, tasten, balancieren (nur benennen, nicht beschreiben) | Name + Zweck; Rest gehört dem Erlebnis | ≈ 8 s (20 Wörter), empfohlen nur ~4 s | Deckel (Marker 24), Zaun (Marker 25), Brücke (Marker 18) ohne Sprache |
-| 00:02:20:12–00:02:30:26 · P Mini-Farm: Schweine (Seg. 43–46) | Stall, Schwein trabt und wühlt | **Mini-Farm:** alte Haustierrassen aus der Region (Elsässer Hühner und Gänse) — seit 2019 auch Zwergschweine | regionale Einordnung, kleine Pointe | ≈ 7 s (15 Wörter) | Schwein (Marker 22) ohne Sprache |
-| 00:02:30:26–00:02:37:11 · Q Mini-Farm: Ziegen (Seg. 47–48) | Kinderhand streichelt die Ziege, Zwergziege im Stall | **kein Sprechertext** | Erlebnismoment, Abschied vom Rundgang | 0 s | ganz (Marker 26) |
-| 00:02:37:11–00:03:19:21 · R Review Check (Seg. 49 + Overlay 42,3 s) | Rückweg zum Auto (16,7 s), darüber Review-Check-Overlay | **Review-Check-Voice-over v4** (Intro + 5 Erkenntnisse, `REVIEW_CHECK.md`), danach optional euer Fazit („Und wie war es bei uns?“) | Abschluss mit Besuchererfahrungen | ≈ 41 s (Texte stehen schon) | Zitat-Karten werden nie vorgelesen (§14.4) |
+## 4. Sprechertexte (automatisch erzeugt)
 
-**Summe:** ≈ 199,7 s Timeline (plus Markenintro); Sprechertext im Hauptteil (B–Q, 147,7 s) höchstens ≈ 80 s ≈ 55 % (bei knapper Formulierung eher 45 %), davon 6 Szenen ganz ohne Sprache (A, G, H, N, Q + Markenintro); im Review Check ≈ 35 s.
+<!-- narration_plan:start -->
+Automatisch erzeugt von `scripts/narration/narration_plan.py plan --write` aus Entwurf `1124` (30 fps, 00:03:25:12); Sprechtempo 2.4 Wörter/s. Nicht von Hand ändern — Texte und Anker stehen in `narration_scenes.json`.
 
-## 3. Musik und Originalton (Vorbereitung S9)
+**Sprechanteil Hauptteil** (00:00:32:18–00:02:41:11, 128.8 s): 41.0 s ≈ **32 %** (Ziel 25–35 %, Standards §15).
 
-- **Musikorientiert:** Hook + Route Check (Musik liegt schon, „Elegant Travel Background“ bis 00:00:28:18), Otter-Moment (L), Ende des Rundgangs (Q).
-- **Erzählungsorientiert:** D–F, I–M, P — leise Musik unter dem Sprechertext, Platz für die Stimme.
-- **Originalton führen:** G Koi/Kinder, N Enten, Q Ziegen; Musik dort zurücknehmen oder aussetzen.
+### Szenen
 
-## 4. Abhängigkeiten und offene Punkte
+| Szene | Zeitbereich | Dauer | Effektmarker (am Inhalt) | Sprechertext |
+|---|---|---|---|---|
+| A Hook | 00:00:00:00–00:00:09:21 | 9.7 s | – | — still: Hook ohne Sprechertext (§4), Musik + Whooshes |
+| B Route Check | 00:00:09:21–00:00:28:18 | 18.9 s | – | RC1, RC2 |
+| B2 Markenintro | 00:00:28:18–00:00:32:18 | 4.0 s | – | — still: Klanglogo |
+| C Ankunft: Eingang, Parkplatz | 00:00:32:18–00:00:40:09 | 7.7 s | M27 00:00:35:26 | P1 |
+| D Weiden und Teiche | 00:00:40:09–00:00:48:00 | 7.7 s | – | P1 |
+| E Schildkröten | 00:00:48:00–00:00:57:05 | 9.2 s | M05 00:00:53:19 | P2 |
+| F Wasservögel | 00:00:57:05–00:01:03:23 | 6.6 s | – | — still: Nachzüglerin-Pointe (M05) ausklingen lassen, Entengeräusche |
+| G Koi-Teich mit Kindern | 00:01:03:23–00:01:11:09 | 7.5 s | M06 00:01:03:23 | — still: Erlebnis, Originalton Wasser + Kinder (M06) |
+| H Wasser-Station | 00:01:11:09–00:01:14:21 | 3.4 s | M07 00:01:11:09 | — still: Übergang, Animation M07 |
+| I Storchenwiese | 00:01:14:21–00:01:22:15 | 7.8 s | – | P3 |
+| J Forscherwand und Insektenröhren | 00:01:22:15–00:01:32:29 | 10.5 s | M10 00:01:22:15 | — still: Bilder sprechen für sich, Animation M10; Feldhamster gestrichen (nicht im Bild) |
+| K Nutrias und Seerosen | 00:01:32:29–00:01:41:00 | 8.0 s | M12 00:01:38:11 | P4 |
+| L Otter-Tunnel | 00:01:41:00–00:01:55:12 | 14.4 s | M13 00:01:46:28 | P5, P6 |
+| M Storchennest und schwarze Schwäne | 00:01:55:12–00:02:03:11 | 8.0 s | M14 00:01:55:25, M23 00:02:00:21 | P7 |
+| N Enten im Bach | 00:02:03:11–00:02:09:02 | 5.7 s | M15 00:02:04:12 | — still: Planschen = Originalton (M15) |
+| O Sinnespfad und Wackelbrücke | 00:02:09:02–00:02:24:12 | 15.3 s | M24 00:02:14:03, M25 00:02:17:25, M18 00:02:22:13 | P8 |
+| P Mini-Bauernhof: Schweine | 00:02:24:12–00:02:34:26 | 10.5 s | M22 00:02:30:15 | P9 |
+| Q Mini-Bauernhof: Ziegen | 00:02:34:26–00:02:41:11 | 6.5 s | M26 00:02:37:03 | — still: Streicheln = Erlebnis (M26), Abschied vom Rundgang |
+| R Rückweg + Review Check | 00:02:41:11–00:03:25:12 | 44.0 s | – | RV0, RV1, RV2, RV3, RV4, RV5 |
 
-- **Markenintro** (parallele Session) kommt nach dem Hook und verschiebt alle Zeiten ab B um seine Dauer; die Szenen sind an Clips verankert — nach dem Einfügen `narration_plan.py plan naturoparc` neu laufen lassen.
-- **Review Check:** das Overlay (42,3 s) läuft **25,6 s über die letzte Videoszene hinaus** (00:02:54:03–00:03:19:21 ohne Bild) → Hintergrundaufnahmen in CapCut ergänzen (Vorschläge je Abschnitt in `REVIEW_CHECK.md`: `0052`, `0041`, `0042`, `0037`, `0002`) oder Szene R verlängern.
-- **Route Check:** Dauer 18,9 s bleibt vorläufig; nach der Aufnahme an den Sprechtext anpassen (S8).
-- **Kombinationsclips** Seg. 32–33 (Otter-Tunnel) sind im Entwurf nicht lesbar; Annahme: weiterer Otter-Tunnel — bitte bestätigen.
-- **Fazit** des Nutzers nach dem Review Check: optional, nur wenn ihr es sprecht (nie erfinden).
-- **Zu bestätigen:** Störche auf der Wiese (I) sind im Bild klein und nicht sicher bestimmbar — der Text spricht über die Kolonie, nicht über „diese Störche“.
+### Sprechertexte
 
-## 5. Quellen (abgerufen 2026-12-02)
+| # | Zeitbereich | Szene | Sprechertext | Wörter | geschätzt | verfügbar | Reserve | Energie / Emotion | Animation / Marker |
+|---|---|---|---|---|---|---|---|---|---|
+| RC1 | 00:00:11:06–00:00:16:03 | B | Unser Ziel: / ein Tierpark mitten in den **Elsässer Weinbergen**. | 9 | 4.0 s | 4.9 s | +0.9 s ✓ | neugierig, Aufbruch; Lächeln in der Stimme | spricht, während Titel und Ort erscheinen; endet vor „Parkplatz kostenlos“ |
+| RC2 | 00:00:20:15–00:00:28:09 | B | Gut zu wissen: / **Hunde** müssen draußen bleiben – / und im **Winter** hat der Park geschlossen. | 14 | 6.4 s | 7.8 s | +1.4 s ✓ | sachlich-freundlich, kurzer Tipp unter Freunden | Fahrzeiten erscheinen nur im Bild, nicht vorlesen |
+| P1 | 00:00:38:06–00:00:47:04 | C/D | Angefangen hat hier alles mit **einem** Vogel: / dem **Storch**. // Der war im Elsass damals fast **verschwunden**. | 16 | 7.8 s | 8.9 s | +1.2 s ✓ | ruhig erzählend, kleine Spannung — öffnet den Storchen-Faden | nach Animation 01 (M27), erst wenn sie fertig ist |
+| P2 | 00:00:48:09–00:00:53:16 | E | Viele dieser Schildkröten waren mal **Haustiere**. / Hier dürfen sie **bleiben**. | 10 | 4.5 s | 5.2 s | +0.8 s ✓ | warm, leicht schmunzelnd | danach Stille: Nachzüglerin (M05) ist die Pointe — Animation + SFX, kein Kommentar |
+| P3 | 00:01:15:00–00:01:22:00 | I | Und der Storch? / Ist **zurück**: / Dutzende wilde Paare brüten hier – **freiwillig**. | 11 | 5.2 s | 7.0 s | +1.8 s ✓ | aufgeweckt, kleine Pointe auf „freiwillig“ | nach M07; schließt den Faden aus P1 |
+| P4 | 00:01:33:05–00:01:36:08 | K | Ein **Otter**? / Nein – eine **Nutria**. | 5 | 2.4 s | 3.1 s | +0.7 s ✓ | verschmitzt, Frage und Antwort knapp | Seerosen danach ohne Sprache, Frösche (M12) als Animation |
+| P5 | 00:01:41:06–00:01:46:02 | L | Den **echten** gibt's im Tunnel – / mit etwas **Geduld**. | 8 | 3.6 s | 4.9 s | +1.2 s ✓ | leise, gespannt | endet, wenn der Otter auftaucht; M13 = Stille/Musik, die Belohnung |
+| P6 | 00:01:48:20–00:01:54:29 | L | Auch Otter waren im Elsass **verschwunden**. / Die ersten Rückkehrer kamen von **hier**. | 12 | 5.3 s | 6.3 s | +1.0 s ✓ | ruhig, ein Hauch Stolz | nach dem Otter-Moment, über den Tunnelbildern (Kombinationsclips: Inhalt vom Nutzer bestätigen) |
+| P7 | 00:01:55:16–00:02:00:10 | M | Das Nest? // **Leer**. / Ab in den **Süden**.<br>*Alternative:* Das Nest? // **Leer**. / Störche im Nest gibt's hier im **Frühling** und **Sommer**. (Besuchertipp statt Gag, ≈ 1,5 s länger — nur, wenn die Schwäne-Szene länger stehen bleibt) | 7 | 4.0 s | 4.8 s | +0.8 s ✓ | trocken-humorvoll; „Leer“ kurz und tief | M14: die lange Pause ist die Bühne für die Animation (z. B. „leer“-Gag) — SFX erst nach „Das Nest?“ · im Fenster: Marker 14 |
+| P8 | 00:02:09:11–00:02:13:26 | O | Jetzt sind **wir** dran: / riechen, / tasten, / **balancieren**. | 7 | 3.8 s | 4.5 s | +0.7 s ✓ | energisch, Aufzählung mit Schwung, steigend | danach Stille: Deckel (M24), Zaun (M25), Wackelbrücke (M18) leben von Animation/SFX |
+| P9 | 00:02:24:21–00:02:30:10 | P | Letzte Station: / der Mini-Bauernhof. // Hier hat's jemand **eilig**.<br>*Alternative:* Letzte Station: / der Mini-Bauernhof. // Und hier wohnt der **Chef**. (falls das Schwein im Bild nicht läuft) | 8 | 4.4 s | 5.6 s | +1.2 s ✓ | locker, Augenzwinkern | bereitet M22 (Schwein) vor; Pointe = Animation/SFX, nicht weiterreden |
+| RV0 | 00:02:41:17–00:02:46:08 | R | Lohnt sich der Ausflug? / Wir haben **Hunderte** Bewertungen gelesen. | 9 | 4.0 s | 4.7 s | +0.7 s ✓ | direkt, neugierig — neuer Abschnitt | Review-Check-Intro |
+| RV1 | 00:02:46:17–00:02:51:11 | R | Das größte Lob kommt von Familien mit **kleinen** Kindern. | 9 | 3.8 s | 4.8 s | +1.1 s ✓ | positiv, warm | Abschnitt 1; danach ≥ 1,5 s nur Musik zum Lesen des Zitats |
+| RV2 | 00:02:53:02–00:02:58:29 | R | Kein klassischer **Zoo** – / und nicht jedes Tier lässt sich **blicken**. | 10 | 4.5 s | 5.9 s | +1.4 s ✓ | ehrlich, ruhig | Abschnitt 2 |
+| RV3 | 00:03:00:20–00:03:05:29 | R | Ideal bei **Hitze**. / Über **Regentage** schreibt kaum jemand. | 8 | 3.6 s | 5.3 s | +1.7 s ✓ | leicht, sachlich | Abschnitt 3 |
+| RV4 | 00:03:07:20–00:03:14:17 | R | **Tipp**: Fütterungen laufen zu festen Zeiten. / Erklärt wird allerdings nur auf **Französisch**. | 12 | 5.3 s | 6.9 s | +1.6 s ✓ | hilfsbereit, Tipp betonen | Abschnitt 4 |
+| RV5 | 00:03:16:11–00:03:22:02 | R | Zwölf fünfzig für Erwachsene. / Wer nur kurz bleibt, zahlt **viel**. | 10 | 4.5 s | 5.7 s | +1.2 s ✓ | nüchtern, ehrlich, ohne Wertung in der Stimme | Abschnitt 5; danach euer Fazit nur, wenn ihr es selbst sprecht |
+<!-- narration_plan:end -->
+
+## 5. Offene Punkte
+
+- **Kombinationsclips** 00:01:48:11–00:01:55:12 (P6) sind im Entwurf nicht lesbar — P6 setzt Bilder aus dem Otter-Tunnel voraus.
+- **P9:** läuft das Schwein in 00:02:24–00:02:30 sichtbar? Sonst die Alternative.
+- **Fazit nach dem Review Check:** nur wenn ihr es selbst sprecht (nie erfinden); dafür müsste die letzte Szene über 00:03:25:12 hinaus verlängert werden.
+- **Effektmarker** stehen in CapCut 13–34 Frames vor ihrem Inhalt (Marker-Check 2026-12-03) — nicht jetzt verschieben, erst in S11 nach dem Music Cut.
+- **Saison:** RC2 sagt nur „im Winter geschlossen“ (zeitlos); genaue Daten vor Veröffentlichung auf naturoparc.fr prüfen, falls im Text/Beschreibung erwähnt.
+
+## 6. Faktenquellen (abgerufen 2026-12-02)
 
 | Aussage | Quelle |
 |---|---|
@@ -77,9 +122,3 @@ Verfügbare Sprechdauer = Szenendauer − 0,3 s Einstieg − 0,5 s Ausklang − 
 | Winterpause, Wiedereröffnung 20. März 2027 | naturoparc.fr (Startseite, Stand 2026-12-02 — vor Veröffentlichung erneut prüfen) |
 
 Nicht verwendet (nicht belegt): Gesamtzahl der Störche im Park, aktuelle Paarzahl im Elsass, Fischarten im Aquarium (Stör nur aus dem Bild), Herkunft der schwarzen Schwäne, Otter-Futtermenge.
-
-## 6. Fragen zur Freigabe
-
-1. **Perspektive:** „Wir“-Form bei eigenen Erlebnissen (empfohlen) oder durchgehend neutral?
-2. **Dichte:** ≈ 45–55 % Sprechanteil im Hauptteil mit sechs stillen Szenen — passt das, oder lieber weniger (nur Storch- und Otter-Faden)?
-3. **Themen:** alle drei Fäden (Storch, Otter, aufgenommene Tiere) — oder einen streichen? Saison-Hinweis im Route Check ja/nein?

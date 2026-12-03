@@ -20,7 +20,7 @@ Process navigator: the user should never have to work out which step is due. Wor
 4. Answer, short:
    - **Stage** (S-number + name) and the evidence (parallel stages/workstreams in one line),
    - **Next task** with the rule that selected it, **who does it** (user / Claude), and what Claude can start right now,
-   - the **stage's questions** from the process doc, only for the due stage, with 2–3 concrete options (e.g. S7: narration style, perspective, length, key messages; S9: music character per section, which sequences stay without music),
+   - the **stage's questions** from the process doc, only for the due stage, with 2–3 concrete options (e.g. S7: key messages, own experiences and verdict — the narration style itself is fixed in standards §15; S9: music character per section, which sequences stay without music),
    - 2–3 relevant entries from `docs/LEARNINGS.md` for this stage,
    - what comes after (one line).
 5. End with: "Soll ich loslegen?" and, when confirmed, run the step. Update `Process step`/resume point in `PROJECT_STATUS.md` only after the step is actually done.
@@ -30,7 +30,8 @@ Process navigator: the user should never have to work out which step is due. Wor
 - S3/S14: `/my-review-roughcut` (Story Cut review; final round in S14).
 - S4: hook per standards §4 → `HOOK.md`; music for the hook may be chosen here (music-led sequence); `music_cut.py analyze <file>` helps cut it on the music.
 - S5/S6: `/my-remotion-library` → `/my-motion-design` (§13); Route Check `scripts/new-route-check.py`; Review Check `/my-review-check`.
-- S7: narration per standards §15 → `NARRATION.md` (scene analysis, timed text with emphasis, pauses, estimated duration).
+- After any cut change (any stage S3–S14): `python3 scripts/capcut-draft/timeline_sync.py <slug>` first — re-analyse only segments reported *neu/getrimmt*, reuse everything *verschoben*; `--accept` after the analysis.
+- S7: narration per standards §15 (binding TASAN style, 25–35 % speech in the main part, humour plan per effect marker) → texts + content anchors in `analysis/<slug>/narration_scenes.json`, `python3 scripts/narration/narration_plan.py plan <slug> --write` until no warning → `NARRATION.md`; one preferred version per passage, read the whole text as one story.
 - S8: after recording: read voice-over clip positions from the draft, adapt graphic durations (Route Check `timing`, Review Check `voiceOverDauer`), re-render.
 - S10: `python3 scripts/music-cut/music_cut.py recommend <slug> --md analysis/<slug>/MUSIC_CUT.md`, then weigh every row against picture content, motion, narration and dramaturgy before showing the user the useful ones (standards §16).
 - S11/S12: `marker_check.py`, `effect_markers.json`, `/my-playful-animation` (standards §12, §17).
