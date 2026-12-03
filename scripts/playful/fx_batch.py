@@ -19,6 +19,8 @@ Usage:  python3 scripts/playful/fx_batch.py <slug> <command> [ids...]
   scene (one reel block each, files <name>_sfx-<key>.wav); after the user's choice copy the chosen one to "sfx".
   Sound block "sample" = piece of a real recording from the library (sfx_samples.py, sfx_library.json, sfx_fetch.py).
   all      sfx table proxies reel render
+  insert   CapCut insertion table of the APPROVED effects with the final file names (re-reads the draft)
+           -> stdout + analysis/<slug>/EFFECTS.md (block fx_insert) + out/<slug>/overlays/final/EINFUEGEN.md
   export   FINAL (only after the user's approval): ProRes 4444 alpha 3840x2160 (--scale=2) per id, empty audio removed,
            alpha check, WAV copied                                                    -> out/<slug>/overlays/final/
 Nothing here writes into the CapCut draft or touches original footage; out/ is not committed (family footage).
@@ -282,6 +284,58 @@ def cmd_export(c, ids):
             shutil.copy(src, os.path.join(final, os.path.basename(src)))
 
 
+INS_START, INS_END = "<!-- fx_insert:start -->", "<!-- fx_insert:end -->"
+
+
+def final_file(c, e, suffix):
+    """Final file of an effect: <name><suffix> or, for older approved exports with another name, any <slug>-overlay-<nn>_*<suffix>."""
+    final = os.path.join(REPO, "out", c.slug, "overlays", "final")
+    want = c.name(e) + suffix
+    if os.path.isfile(os.path.join(final, want)):
+        return want
+    pre = f"{c.slug}-overlay-{e['id'][2:]}_"
+    hits = sorted(f for f in os.listdir(final) if f.startswith(pre) and f.endswith(suffix) and "_tmp" not in f and not f.endswith("_preview.mp4")) if os.path.isdir(final) else []
+    hits = [f for f in hits if suffix != ".mov" or f.count("_") == want.count("_")] or hits
+    return hits[0] if hits else None
+
+
+def cmd_insert(c, ids):
+    fps = c.draft["fps"]
+    lines = [INS_START, f"Automatisch erzeugt von `scripts/playful/fx_batch.py {c.slug} insert` aus Entwurf `{os.path.basename(c.info['draft'])}` "
+             f"({int(fps)} fps, {c.tc(c.draft['duration'])}). Nur freigegebene Effekte; Dateien in `out/{c.slug}/overlays/final/`. "
+             "Zeiten = Timeline jetzt (Inhalt-Anker), nicht die CapCut-Marker.", "",
+             "| Nr. | Effekt | **Einfügen bei** | Ende | Dauer | Animation (Overlay-Spur) | Soundeffekt (Audiospur) | Hinweis |",
+             "|---|---|---|---|---|---|---|---|"]
+    for e, t0, seg in rows(c):
+        if e.get("status") != "approved":
+            continue
+        mov = final_file(c, e, ".mov") if e["kind"] in ("animation", "approved") else None
+        wav = final_file(c, e, "_sfx.wav")
+        dur = e["duration"]
+        sfx_len = None
+        if wav:
+            with wave.open(os.path.join(REPO, "out", c.slug, "overlays", "final", wav)) as w:
+                sfx_len = w.getnframes() / w.getframerate()
+        d_txt = f"{dur / FPS:.2f} s ({dur} F)" + (f"; Ton {sfx_len:.1f} s" if sfx_len else "")
+        end = c.tc(t0 + dur / FPS) if t0 is not None else "–"
+        lines.append(f"| {e['id'][2:]} | {e['title']} | **{c.tc(t0) if t0 is not None else 'nicht im Schnitt'}** | {end} | {d_txt} | "
+                     f"{('`' + mov + '`') if mov else ('– (nur Ton)' if e['kind'] == 'sfx' else '**fehlt**')} | {('`' + wav + '`') if wav else '**fehlt**'} | {e.get('insertNote', '')} |")
+    lines.append(INS_END)
+    text = "\n".join(lines)
+    print(text)
+    path = os.path.join(REPO, "analysis", c.slug, "EFFECTS.md")
+    if os.path.isfile(path):
+        doc = open(path, encoding="utf-8").read()
+        if INS_START in doc:
+            doc = doc[: doc.index(INS_START)] + text + doc[doc.index(INS_END) + len(INS_END):]
+        else:
+            doc = doc.rstrip() + "\n\n## CapCut-Einfügetabelle (finale Dateien, automatisch)\n\n" + text + "\n"
+        open(path, "w", encoding="utf-8").write(doc)
+    final = os.path.join(REPO, "out", c.slug, "overlays", "final")
+    if os.path.isdir(final):
+        open(os.path.join(final, "EINFUEGEN.md"), "w", encoding="utf-8").write(f"# {c.slug} — Effekte in CapCut einfügen\n\n" + text + "\n")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) < 3 or sys.argv[1] in ("-h", "--help"):
@@ -291,7 +345,7 @@ def main():
     cmd, ids = sys.argv[2], sys.argv[3:]
     steps = ["sfx", "table", "proxies", "reel", "render"] if cmd == "all" else [cmd]
     for s in steps:
-        {"sfx": cmd_sfx, "table": cmd_table, "proxies": cmd_proxies, "reel": cmd_reel, "render": cmd_render, "export": cmd_export}[s](c, ids)
+        {"sfx": cmd_sfx, "table": cmd_table, "proxies": cmd_proxies, "reel": cmd_reel, "render": cmd_render, "export": cmd_export, "insert": cmd_insert}[s](c, ids)
     return 0
 
 
