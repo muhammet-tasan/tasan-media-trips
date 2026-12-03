@@ -1,0 +1,471 @@
+{
+  "_doc": "NaturOparC effects (stage S8 creative effects, 2026-12-03). ONE source for picture AND sound: elements are rendered by src/components/playful/PlayfulScene.tsx, sfx events by scripts/playful/fx_batch.py (blocks in scripts/playful/sfx_blocks.py). 'anchor' = content anchor 'clip@second in the original clip' of effect frame 0 (never a timeline time; optional 'after' = another anchor, for clips used twice, e.g. hook + main part): fx_batch.py resolves it against the saved CapCut draft, so insertion times follow every cut change. Canvas 1920x1080, frames at 30 fps. kind: animation | sfx | none | approved (existing component). Never delete entries; status: draft (built, waiting for the user's joint review) | approved | rejected | none.",
+  "slug": "naturoparc",
+  "fps": 30,
+  "effects": [
+    {
+      "id": "fx01",
+      "marker": "Marker 27",
+      "name": "los-gehts",
+      "title": "Parkplatz: Los geht's",
+      "kind": "approved",
+      "component": "NaturoparcParkingStartV6",
+      "anchor": "0004@2.27",
+      "duration": 60,
+      "status": "approved",
+      "sfxFile": "parking-start-v6-sfx.wav",
+      "vo": "P1 beginnt erst danach"
+    },
+    {
+      "id": "fx02",
+      "marker": "Marker 05",
+      "name": "ausgebucht",
+      "title": "Schildkröte: Ausgebucht",
+      "kind": "animation",
+      "anchor": "0014@29.03",
+      "duration": 66,
+      "status": "draft",
+      "priority": "A",
+      "idea": "Die kleine Schildkröte kommt am voll besetzten Baumstamm an — nach P2 („Hier dürfen sie bleiben.“) trocken: „Ausgebucht.“ Hotel-Humor statt Sprechblase.",
+      "track": [],
+      "elements": [
+        {
+          "type": "dots",
+          "path": [[1110, 425], [1135, 385], [1155, 360], [1175, 330]],
+          "startAt": 6,
+          "exitFrom": 50,
+          "track": [[0, 0, 0], [66, 40, 60]]
+        },
+        {
+          "type": "phrase",
+          "words": [["Ausgebucht", 12]],
+          "accent": [".", 18],
+          "exitFrom": 54,
+          "x": 1150,
+          "y": 250,
+          "size": 108
+        }
+      ],
+      "sfx": {
+        "seed": 5,
+        "length": 2.0,
+        "events": [
+          [2, "drip", [520, 0.45]],
+          [6, "air", [0.45, 1200, 0.16]],
+          [18, "pluck", [587.33, 0.5, 0.3]],
+          [21, "pluck", [440.0, 0.6, 0.24]]
+        ]
+      }
+    },
+    {
+      "id": "fx03",
+      "marker": "Marker 06",
+      "name": "koi",
+      "title": "Koi-Fütterung",
+      "kind": "none",
+      "anchor": "0017@0.0",
+      "duration": 90,
+      "status": "none",
+      "idea": "Bewusst kein Effekt: Erlebnis wirkt über Originalton (Wasser, Kinder) — NARRATION.md §2."
+    },
+    {
+      "id": "fx04",
+      "marker": "Marker 07",
+      "name": "tropfen",
+      "title": "Wassertropfen-Schild",
+      "kind": "animation",
+      "anchor": "0021@2.6",
+      "duration": 44,
+      "status": "draft",
+      "priority": "C",
+      "idea": "Ein Tropfen fällt genau in den gemalten Tropfen des Schilds, Wellenringe laufen über das Schild hinaus — das Schild wird kurz zu Wasser. Leiser Übergang ohne Text.",
+      "track": [[0, 0, 0], [44, -12, 8]],
+      "elements": [
+        {
+          "type": "drop",
+          "x": 1226,
+          "y0": 150,
+          "y1": 345,
+          "at": 4,
+          "hang": 6,
+          "fall": 9,
+          "size": 58,
+          "ring": 170,
+          "flat": 1,
+          "splash": false
+        }
+      ],
+      "sfx": {
+        "seed": 7,
+        "length": 1.5,
+        "events": [
+          [19, "drip", [760, 0.8]],
+          [20, "pluck", [523.25, 0.7, 0.18]]
+        ]
+      }
+    },
+    {
+      "id": "fx05",
+      "marker": "Marker 10",
+      "name": "storch-von-innen",
+      "title": "Forscherwand: Storch, von innen",
+      "kind": "animation",
+      "anchor": "0027@0.1",
+      "duration": 60,
+      "status": "draft",
+      "priority": "B",
+      "idea": "Museums-Anmerkung: oranger Punkt auf dem Storchenskelett, feine Linie, Beschriftung „Storch, von innen.“ — greift den Storchen-Faden (P1/P3) auf, ohne Sprechertext. Dunkle Schrift mit hellem Halo (Ausnahme §12.1: weiße Infotafel).",
+      "elements": [
+        {
+          "type": "pin",
+          "x": 845,
+          "y": 270,
+          "to": [985, 330],
+          "at": 2,
+          "exitFrom": 28,
+          "track": [[0, 0, 0], [28, 10, 0], [40, -320, 0]]
+        },
+        {
+          "type": "phrase",
+          "words": [["Storch,", 6], ["von", 10], ["innen.", 14]],
+          "exitFrom": 50,
+          "x": 1000,
+          "y": 300,
+          "size": 72,
+          "rotate": -1,
+          "tone": "deep",
+          "track": [[0, 0, 0], [30, 0, 0], [60, -140, 0]]
+        }
+      ],
+      "sfx": {
+        "seed": 9,
+        "length": 1.6,
+        "events": [
+          [2, "pluck", [783.99, 0.35, 0.22]],
+          [4, "air", [0.35, 1600, 0.12]]
+        ]
+      }
+    },
+    {
+      "id": "fx06",
+      "marker": "Marker 12",
+      "name": "froschkonzert",
+      "title": "Frösche: Quartett",
+      "kind": "animation",
+      "anchor": "0034@1.9",
+      "duration": 60,
+      "status": "draft",
+      "priority": "A",
+      "idea": "Vier winzige Frösche auf dem Seerosenblatt — nacheinander „singt“ jeder einen Ton: vier Noten ploppen auf, zusammen ein Dur-Akkord, die letzte in Orange. Zeigt die Frösche, die man sonst übersieht; kein Text, der Ton ist die Pointe.",
+      "elements": [
+        {
+          "type": "notes",
+          "items": [[1166, 790, 4], [1226, 778, 10], [1330, 818, 16], [1392, 846, 22]],
+          "exitFrom": 44,
+          "size": 84,
+          "accentLast": true
+        }
+      ],
+      "sfx": {
+        "seed": 11,
+        "length": 2.0,
+        "events": [
+          [4, "pluck", [523.25, 0.55, 0.26]],
+          [10, "pluck", [659.25, 0.55, 0.24]],
+          [16, "pluck", [783.99, 0.6, 0.24]],
+          [22, "pluck", [1046.5, 0.8, 0.26]],
+          [44, "air", [0.5, 1400, 0.1]]
+        ]
+      }
+    },
+    {
+      "id": "fx07",
+      "marker": "Marker 13",
+      "name": "otter-swish",
+      "title": "Otter: nur Ton",
+      "kind": "sfx",
+      "anchor": "0037@3.1",
+      "after": "0035@14.9",
+      "duration": 36,
+      "status": "draft",
+      "priority": "B",
+      "idea": "Die Belohnung nach „mit etwas Geduld“ braucht kein Bild-Effekt (NARRATION §2: Stille/Musik): nur ein weiches Unterwasser-Wischen auf dem Schwanzschlag und zwei leise Blasen.",
+      "elements": [],
+      "sfx": {
+        "seed": 13,
+        "length": 1.3,
+        "events": [
+          [0, "air", [0.7, 800, 0.4]],
+          [8, "bubble", [330, 0.45]],
+          [13, "bubble", [420, 0.32]]
+        ]
+      }
+    },
+    {
+      "id": "fx08",
+      "marker": "Marker 14",
+      "name": "storch-abflug",
+      "title": "Storchennest: Abflug",
+      "kind": "animation",
+      "anchor": "0039@73.97",
+      "duration": 36,
+      "status": "draft",
+      "priority": "A",
+      "idea": "In der Pause nach „Das Nest? //“ hebt ein gezeichneter Storch genau jetzt aus dem Nest ab und fliegt mit oranger Spur aus dem Bild — dann „Leer. Ab in den Süden.“ Bild bereitet die Pointe vor, Sprache löst sie auf.",
+      "elements": [
+        {
+          "type": "bird",
+          "path": [[1400, 820], [1290, 600], [900, 300], [340, 70]],
+          "at": 0,
+          "dur": 34,
+          "size": 250,
+          "scaleEnd": 0.55,
+          "flapFrames": 8,
+          "trail": true
+        }
+      ],
+      "sfx": {
+        "seed": 17,
+        "length": 1.4,
+        "events": [
+          [0, "flap", [0.8]],
+          [8, "flap", [0.62]],
+          [16, "flap", [0.46]],
+          [2, "air", [0.8, 1000, 0.22]]
+        ]
+      }
+    },
+    {
+      "id": "fx09",
+      "marker": "Marker 23",
+      "name": "frisur-sitzt",
+      "title": "Schwarze Schwäne: Frisur sitzt",
+      "kind": "animation",
+      "anchor": "0041@19.57",
+      "duration": 60,
+      "status": "draft",
+      "priority": "B",
+      "idea": "Die Schwäne putzen ihr Gefieder: drei kleine Glanz-Funken an den Köpfen, dann „Frisur sitzt.“ auf dem Rasen. Achtung Dichte: nur ~3 s nach dem Storch-Abflug (fx08) — wenn beides zu viel ist, diesen Effekt streichen.",
+      "elements": [
+        {
+          "type": "sparkles",
+          "items": [[896, 505, 6, 40], [962, 540, 9, 26], [1512, 510, 12, 34]],
+          "exitFrom": 46
+        },
+        {
+          "type": "phrase",
+          "words": [["Frisur", 14], ["sitzt.", 18]],
+          "exitFrom": 50,
+          "x": 230,
+          "y": 860,
+          "size": 120
+        }
+      ],
+      "sfx": {
+        "seed": 19,
+        "length": 1.9,
+        "events": [
+          [6, "pluck", [1318.5, 0.4, 0.16]],
+          [9, "pluck", [1568.0, 0.4, 0.14]],
+          [12, "pluck", [2093.0, 0.45, 0.12]],
+          [14, "air", [0.4, 1300, 0.14]]
+        ]
+      }
+    },
+    {
+      "id": "fx10",
+      "marker": "Marker 15",
+      "name": "enten",
+      "title": "Enten im Bach",
+      "kind": "none",
+      "anchor": "0042@3.0",
+      "duration": 90,
+      "status": "none",
+      "idea": "Bewusst kein Effekt: Planschen = Originalton (NARRATION §2); die Enten sind klein im Bild, ein Overlay würde sie verdecken."
+    },
+    {
+      "id": "fx11",
+      "marker": "Marker 24",
+      "name": "riechen",
+      "title": "Sinnespfad: riechen",
+      "kind": "animation",
+      "anchor": "0043@4.33",
+      "duration": 50,
+      "status": "draft",
+      "priority": "A",
+      "idea": "Erste Einlösung von „riechen, tasten, balancieren“: aus dem Gitterloch steigen drei geschwungene Duftlinien, dazu zwei Schnüffler. Kein Text — die Aufzählung in P8 hat ihn schon geliefert.",
+      "track": [[0, 0, 0], [30, -60, 10], [50, -80, 20]],
+      "elements": [
+        {
+          "type": "scent",
+          "x": 730,
+          "y": 560,
+          "at": 2,
+          "exitFrom": 34,
+          "count": 3,
+          "length": 300,
+          "angle": 45,
+          "spread": 36
+        }
+      ],
+      "sfx": {
+        "seed": 23,
+        "length": 1.8,
+        "events": [
+          [6, "sniff", [0.7, 0.16]],
+          [13, "sniff", [0.55, 0.2]],
+          [2, "air", [0.9, 900, 0.16]]
+        ]
+      }
+    },
+    {
+      "id": "fx12",
+      "marker": "Marker 25",
+      "name": "tasten",
+      "title": "Sinnespfad: tasten (barfuß)",
+      "kind": "animation",
+      "anchor": "0044@8.47",
+      "duration": 48,
+      "status": "draft",
+      "priority": "A",
+      "idea": "Zweite Einlösung: nackte Fußabdrücke laufen über die Tastpfad-Streifen; beim dritten Schritt (auf den hellen Steinen) zucken drei orange Striche — „autsch“, ohne Wort. Reimt sich auf die Schuhabdrücke von „Los geht's“ (fx01).",
+      "elements": [
+        {
+          "type": "bareprints",
+          "items": [[1330, 960, -61, 1, 0, 58], [1130, 850, -61, 0, 8, 54], [930, 725, -61, 1, 16, 50]],
+          "exitFrom": 34,
+          "ouch": 2,
+          "tone": "ivory"
+        }
+      ],
+      "sfx": {
+        "seed": 29,
+        "length": 1.7,
+        "events": [
+          [0, "step", [0.7, 1.1, 0.1]],
+          [8, "step", [0.6, 1.05, 0.12]],
+          [16, "step", [0.55, 1.12, 0.3]],
+          [18, "pluck", [880.0, 0.22, 0.2]],
+          [19.5, "pluck", [1174.66, 0.25, 0.16]]
+        ]
+      }
+    },
+    {
+      "id": "fx13",
+      "marker": "Marker 18",
+      "name": "ganz-ruhig",
+      "title": "Wackelbrücke: Ganz ruhig…",
+      "kind": "animation",
+      "anchor": "0052@9.7",
+      "duration": 54,
+      "status": "draft",
+      "priority": "A",
+      "idea": "Dritte Einlösung mit Dreh: die schwimmende Trittplatte bekommt Wackel-Bögen, und der Satz „Ganz ruhig…“ balanciert selbst (gedämpftes Schaukeln), bis er steht. Liegt auf der Trittstein-Einstellung direkt nach dem Marker (Seg. 43), weil der Marker selbst 2 Frames vor dem Schnitt sitzt.",
+      "elements": [
+        {
+          "type": "wobble",
+          "x": 668,
+          "y": 420,
+          "w": 200,
+          "h": 62,
+          "at": 2,
+          "exitFrom": 44
+        },
+        {
+          "type": "phrase",
+          "words": [["Ganz", 8], ["ruhig", 12]],
+          "accent": ["…", 17],
+          "exitFrom": 46,
+          "x": 1180,
+          "y": 600,
+          "size": 112,
+          "rotate": 0,
+          "wobble": {
+            "from": 12,
+            "to": 46,
+            "amp": 7,
+            "cycles": 2.5
+          }
+        }
+      ],
+      "sfx": {
+        "seed": 31,
+        "length": 1.8,
+        "events": [
+          [2, "creak", [0.55, 0.6, 9, 20]],
+          [22, "creak", [0.4, 0.4, 14, 7]],
+          [17, "pluck", [440.0, 0.5, 0.2]]
+        ]
+      }
+    },
+    {
+      "id": "fx14",
+      "marker": "Marker 22",
+      "name": "eilig",
+      "title": "Schwein: eilig",
+      "kind": "animation",
+      "anchor": "0053@17.27",
+      "duration": 36,
+      "status": "draft",
+      "priority": "B",
+      "idea": "Ironie: direkt nach „Hier hat's jemand eilig.“ bekommt das gemächlich schlendernde Schwein drei Tempo-Linien. Bild und Text widersprechen sich absichtlich — funktioniert nur mit der ursprünglichen P9-Fassung (Empfehlung: „eilig“ behalten, Alternative „Chef“ nicht nötig).",
+      "elements": [
+        {
+          "type": "speed",
+          "x": 1060,
+          "y": 690,
+          "at": 2,
+          "exitFrom": 24,
+          "count": 3,
+          "length": 120,
+          "gap": 22,
+          "angle": -4,
+          "track": [[0, 0, 0], [18, -30, 16], [36, -60, 28]],
+          "thick": 8
+        }
+      ],
+      "sfx": {
+        "seed": 37,
+        "length": 1.3,
+        "events": [
+          [2, "air", [0.35, 1600, 0.3]],
+          [6, "air", [0.3, 1300, 0.2]],
+          [4, "step", [0.35, 1.25, 0.06]],
+          [12, "step", [0.3, 1.3, 0.06]]
+        ]
+      }
+    },
+    {
+      "id": "fx15",
+      "marker": "Marker 26",
+      "name": "weiterkraulen",
+      "title": "Ziege: Weiterkraulen!",
+      "kind": "animation",
+      "anchor": "0054@1.6",
+      "duration": 60,
+      "status": "draft",
+      "priority": "B",
+      "idea": "Die Ziege drückt den Kopf durchs Gatter und lässt sich kraulen — ihr Wunsch als Schlüsselsatz: „Weiterkraulen!“. Letzter Gag des Rundgangs, danach Abschied mit Originalton.",
+      "elements": [
+        {
+          "type": "phrase",
+          "words": [["Weiterkraulen", 6]],
+          "accent": ["!", 12],
+          "exitFrom": 50,
+          "x": 1080,
+          "y": 650,
+          "size": 100
+        }
+      ],
+      "sfx": {
+        "seed": 41,
+        "length": 1.9,
+        "events": [
+          [6, "air", [0.4, 1200, 0.14]],
+          [12, "pluck", [659.25, 0.5, 0.26]],
+          [13.2, "pluck", [830.61, 0.55, 0.2]]
+        ]
+      }
+    }
+  ]
+}

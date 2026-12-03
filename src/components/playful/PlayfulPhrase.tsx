@@ -3,7 +3,7 @@
 // orange lands last (small overshoot). Position/rotation via `style` (absolute left/top, transform).
 import React from 'react';
 import { loadFont } from '@remotion/google-fonts/Outfit';
-import { CURVE, PLAYFUL, extrudeShadow, prog } from './tokens';
+import { CURVE, PLAYFUL, extrudeShadow, haloShadow, prog } from './tokens';
 
 const outfit = loadFont('normal', { weights: ['600', '700'], subsets: ['latin', 'latin-ext'] });
 export const PLAYFUL_FONT = outfit.fontFamily;
@@ -14,8 +14,10 @@ export const PlayfulPhrase: React.FC<{
 	accent?: { text: string; at: number };
 	exitFrom: number;
 	size?: number;
+	/** 'ivory' (default, approved) or 'deep' = Deep-Forest text with ivory halo, only on very light ground (§12.1 exception). */
+	tone?: 'ivory' | 'deep';
 	style?: React.CSSProperties;
-}> = ({ frame, words, accent, exitFrom, size = PLAYFUL.type.size, style }) => {
+}> = ({ frame, words, accent, exitFrom, size = PLAYFUL.type.size, tone = 'ivory', style }) => {
 	const out = 1 - CURVE.exit(prog(frame, exitFrom, exitFrom + 8));
 	const bang = accent ? CURVE.settle(prog(frame, accent.at, accent.at + 10)) : 0;
 	return (
@@ -26,8 +28,8 @@ export const PlayfulPhrase: React.FC<{
 				fontSize: size,
 				letterSpacing: PLAYFUL.type.tracking,
 				lineHeight: 1,
-				color: PLAYFUL.color.ivory,
-				textShadow: extrudeShadow(),
+				color: tone === 'deep' ? PLAYFUL.color.deep : PLAYFUL.color.ivory,
+				textShadow: tone === 'deep' ? haloShadow() : extrudeShadow(),
 				whiteSpace: 'nowrap',
 				...style,
 			}}

@@ -8,7 +8,10 @@ Usage in a scene script:
     from sfx_blocks import seed, step, air, pluck, mix, write
     seed(8)
     write("out.wav", mix(1.7, [(0, step(0.85, 0.98, 0.28)), (12, air(0.45, 1300, 0.16)), (19, pluck(659.25, 0.55, 0.28))]))
-Blocks: step (soft gravel footstep), air (low-passed airy movement), pluck (kalimba/marimba-like tone).
+Blocks: step (soft gravel footstep), air (low-passed airy movement), pluck (kalimba/marimba-like tone);
+added 2026-12-03 (S8 batch, same character): drip (water "plip"), bubble (soft underwater bloop), sniff (short nose
+sniff), flap (soft wing beat), creak (small wooden creak). Scenes are configured as event lists in
+src/<slug>/overlays/effects.json and rendered by scripts/playful/fx_batch.py (no per-scene script needed any more).
 """
 import os
 import wave
@@ -67,6 +70,58 @@ def pluck(f, dur, gain):
     t = np.arange(n) / SR
     y = (np.sin(2 * np.pi * f * t) + 0.1 * np.sin(2 * np.pi * f * 4.0 * t) * np.exp(-28 * t)) * np.exp(-8.5 * t) * np.minimum(1, t / 0.006)
     return gain * y
+
+
+def drip(f0, gain):
+    """Water drop 'plip': sine with a fast upward glide (f0 -> ~2.2 f0), very short; f0 400-900 Hz."""
+    n = int(0.14 * SR)
+    t = np.arange(n) / SR
+    f = f0 * (1 + 1.2 * (1 - np.exp(-t / 0.018)))
+    return gain * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.034) * np.minimum(1, t / 0.002)
+
+
+def bubble(f0, gain):
+    """Soft underwater bloop: low sine gliding up with a little wobble; f0 250-500 Hz."""
+    n = int(0.16 * SR)
+    t = np.arange(n) / SR
+    f = f0 * (1 + 0.6 * (1 - np.exp(-t / 0.05))) * (1 + 0.04 * np.sin(2 * np.pi * 38 * t))
+    return gain * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.05) * np.minimum(1, t / 0.006)
+
+
+def sniff(gain, dur):
+    """Short nose sniff: band-limited noise (~600-2400 Hz) with a quick swell, dur 0.12-0.22 s."""
+    n = int(dur * SR)
+    noise = rng.standard_normal(n)
+    band = lowpass(noise, 2400) - lowpass(noise, 600)
+    x = np.arange(n) / n
+    band *= np.sin(np.pi * np.minimum(1, x * 1.25)) ** 1.5
+    return gain * band / np.max(np.abs(band))
+
+
+def flap(gain):
+    """Soft wing beat: low-passed noise whoosh (~0.12 s) on a faint low thump."""
+    n = int(0.14 * SR)
+    t = np.arange(n) / SR
+    noise = lowpass(rng.standard_normal(n), 900)
+    noise /= np.max(np.abs(noise))
+    env = np.minimum(1, t / 0.012) * np.exp(-t / 0.045)
+    thump = np.sin(2 * np.pi * 85 * t) * np.exp(-t / 0.03)
+    return gain * (0.8 * noise * env + 0.35 * thump)
+
+
+def creak(gain, dur, rate0, rate1):
+    """Small wooden creak: a train of tiny clicks (rate0 -> rate1 per second) through two wood resonances."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    rate = rate0 + (rate1 - rate0) * t / dur
+    phase = np.cumsum(rate) / SR
+    clicks = np.zeros(n)
+    clicks[np.flatnonzero(np.diff(np.floor(phase), prepend=0) > 0)] = 1.0
+    k = np.arange(int(0.03 * SR)) / SR
+    res = (np.sin(2 * np.pi * 380 * k) + 0.6 * np.sin(2 * np.pi * 610 * k)) * np.exp(-k / 0.008)
+    y = np.convolve(clicks * (0.7 + 0.3 * rng.random(n)), res)[:n]
+    y *= np.sin(np.pi * t / dur) ** 0.8
+    return gain * y / (np.max(np.abs(y)) or 1)
 
 
 def mix(length, parts):

@@ -7,6 +7,8 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { ParkingStartV6, PARKING_V6_DURATION } from './ParkingStartV6';
+import { NaturoparcFx, NaturoparcFxReview, fxMetadata, reviewMetadata } from './Effects';
+import { REVIEW_H, REVIEW_W } from '../../components/playful/EffectReview';
 import { ParkingStartPreviewV6, PARKING_V6_PREVIEW_DURATION } from './ParkingStartPreviewV6';
 import { ParkingStart, PARKING_START_DURATION } from './archive/ParkingStart';
 import { ParkingStartPreview, PARKING_PREVIEW_DURATION } from './archive/ParkingStartPreview';
@@ -28,6 +30,10 @@ export const OverlaysRoot: React.FC = () => (
 	<>
 		<Composition id="NaturoparcParkingStartV6" component={ParkingStartV6} durationInFrames={PARKING_V6_DURATION} fps={30} width={W} height={H} />
 		<Composition id="NaturoparcParkingStartV6Preview" component={ParkingStartPreviewV6} durationInFrames={PARKING_V6_PREVIEW_DURATION} fps={30} width={W} height={H} />
+
+		{/* S8 effects (config: effects.json, renderer: components/playful/PlayfulScene.tsx) */}
+		<Composition id="NaturoparcFx" component={NaturoparcFx} calculateMetadata={fxMetadata} durationInFrames={60} fps={30} width={W} height={H} defaultProps={{ id: 'fx02' }} />
+		<Composition id="NaturoparcFxReview" component={NaturoparcFxReview} calculateMetadata={reviewMetadata} durationInFrames={30} fps={30} width={REVIEW_W} height={REVIEW_H} defaultProps={{ data: null }} />
 
 		{/* history (archive/): superseded comparison versions */}
 		<Composition id="NaturoparcParkingStart" component={ParkingStart} durationInFrames={PARKING_START_DURATION} fps={30} width={W} height={H} />

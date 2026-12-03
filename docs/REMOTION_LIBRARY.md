@@ -19,7 +19,10 @@ Nur **verfügbare, eigenständig nutzbare** Komponenten, ohne Technik. Neue frei
 | Designelemente | ShoePrint | Gedrückter, zweifarbiger Schuhabdruck (links/rechts) für Schrittspuren (Playful-Stil) |
 | Animationseffekte | SteppingDots | Orange Punkte poppen nacheinander entlang einer Kurve auf und verbinden eine Illustration mit dem Satz (Playful-Stil) |
 | Animationseffekte | DustPuff | Weiche Staubwolke bei Bodenkontakt, wie bei jedem Schritt (Playful-Stil) |
-| Soundeffekte | Playful-Klangbaukasten | Weiche, selbst erzeugte Klänge: Kies-Schritte, Luftbewegung, kleiner harmonischer Akzent (Playful-Stil) |
+| Soundeffekte | Playful-Klangbaukasten | Weiche, selbst erzeugte Klänge: Kies-Schritte, Luftbewegung, kleiner harmonischer Akzent; seit 2026-12-03 auch Wassertropfen, Blase, Schnüffeln, Flügelschlag, Holzknarzen (Playful-Stil) |
+| Szenen | PlayfulScene *(Entwurf)* | Baut einen kurzen Spaß-/Hinweis-Effekt nur aus einer Liste in einer JSON-Datei zusammen (Satz, Punkte, Noten, Tropfen, Duftlinien, Tempo-Linien, Funken, fliegender Storch, Barfußspuren, Beschriftungs-Pin, Wackel-Bögen), auch einem Tier oder Kameraschwenk folgend — neue Effekte ohne neuen Code |
+| Designelemente | MusicNote, WaterDrop, Sparkle, BareFootPrint, FlyingStork *(Entwurf)* | Kleine gedrückte Motive im Playful-Stil: Musiknote, Wassertropfen, Glanz-Funke, nackter Fußabdruck, fliegender Storch |
+| Szenen | EffectReview *(Werkzeug)* | Prüf-Video: alle Effekte eines Videos nacheinander über den echten Szenen, nummeriert, mit Ton, geplantem Sprechertext und Zeitbalken — zum Beurteilen in einem Durchgang |
 
 Status: ✅ verfügbar (konfigurierbar, wiederverwendbar) · 🧪 vorhanden, aber videospezifisch/intern (nur nach Refactoring oder als Vorlage nutzbar) · 📋 geplant (existiert nicht).
 Alle Kompositionen: Export-Standard `PRODUCTION_STANDARDS` §10 (4K UHD, 30 fps, H.264 CRF 16, Rec. 709, AAC 48 kHz; in `remotion.config.ts`; 1080p-Szenen mit `--scale=2`), MP4 über `npx remotion render src/index.ts <CompositionId> out/<slug>/<CompositionId>.mp4`; Einzelbild `npx remotion still …`. Registrierung in `src/Root.tsx`. Design-/Timing-Standards und Nutzerpräferenzen: `docs/BROLL_GUIDELINES.md` (§13 Route Check, §14 bewährte Muster).
@@ -200,4 +203,24 @@ Regeln, Farben, Typografie, Bewegung, Ton und Export: `docs/PRODUCTION_STANDARDS
 - **Pilot/Referenz:** `src/naturoparc/overlays/ParkingStartV6.tsx` (Komposition `NaturoparcParkingStartV6`, 1920×1080, 60 Frames @30 fps). **Eigener Einstieg** `src/naturoparc/overlays/index.ts` / `OverlaysRoot.tsx`, damit das gemeinsame `src/Root.tsx` unberührt bleibt (beim gemeinsamen Closeout dort eintragen). Vorschau über echtem Material: Komposition `NaturoparcParkingStartV6Preview` mit `--public-dir` (Proxy `seg9.mp4` + SFX, nicht committet). Archiv V1–V5: `src/naturoparc/overlays/archive/`, nur Vergleich.
 - **Render:** `npx remotion render src/naturoparc/overlays/index.ts NaturoparcParkingStartV6 <out>.mov --config=remotion.alpha.config.ts`, danach `ffmpeg -i in.mov -an -c:v copy out.mov`; Prüfung und Dateinamen: §12.11.
 - **Verifikation beim Auslagern (2026-11-29):** `ParkingStartV6` rendert nach dem Herauslösen der Komponenten pixelgleich (5 Frames) und der Ton bytegleich.
-- **Einschränkungen:** nur Schuhabdruck als Illustration; weitere Motive (Pfote, Welle, Noten, Blasen, Pfeile) werden bei der nächsten Szene nach §12.3 gebaut. Schrift lädt über `@remotion/google-fonts` (Internet beim Rendern).
+- **Einschränkungen:** Schrift lädt über `@remotion/google-fonts` (Internet beim Rendern).
+
+### 🧪 PlayfulScene + Effekt-Batch (NaturOparC S8, 2026-12-03; Entwurf, wartet auf die gemeinsame Beurteilung)
+- **Pfad:** `src/components/playful/PlayfulScene.tsx` (Renderer), `shapes.tsx` (Motive), `EffectReview.tsx` (Prüf-Reel), Konfiguration pro Video `src/<slug>/overlays/effects.json`, dünner Wrapper `src/<slug>/overlays/Effects.tsx` (Kompositionen `<Slug>Fx` mit Prop `id`, transparent; `<Slug>FxReview`, 1280×720, liest `reel.json` aus dem `--public-dir`). Batch: `scripts/playful/fx_batch.py`, Werte ändern: `scripts/playful/fx_config.py`.
+- **Elementtypen** (Positionen in px auf 1920×1080, Zeiten in Frames @30; jedes Element optional `track` = `[[frame, dx, dy], …]` für Schwenks/bewegte Tiere; zusätzlich `track` für den ganzen Effekt):
+  - `phrase` — `PlayfulPhrase` (`words [[text, frame]]`, `accent`, `exitFrom`, `x`, `y`, `size`, `rotate`, `tone: ivory|deep`, `wobble {from,to,amp,cycles}` = gedämpftes Balancieren)
+  - `dots` — `SteppingDots` (`path` 4 Punkte, `startAt`, `exitFrom`, `count`, `radius`)
+  - `notes` — Musiknoten (`items [[x,y,frame]]`, `size`, `accentLast`)
+  - `drop` — fallender Tropfen mit Wellenringen (`x`, `y0`, `y1`, `at`, `hang`, `fall`, `size`, `ring`, `flat` 0,32 = Wasserfläche / 1 = Kreis, `splash`)
+  - `scent` — aufsteigende Duft-/Dampflinien (`x`, `y`, `at`, `exitFrom`, `count`, `length`, `angle`, `spread`, `wave`)
+  - `speed` — Tempo-Linien (`x`, `y`, `at`, `exitFrom`, `count`, `length`, `gap`, `angle`, `thick`)
+  - `sparkles` — Glanz-Funken (`items [[x,y,frame,size]]`, `exitFrom`)
+  - `bird` — fliegender Storch mit Flügelschlag und Punktspur (`path` 4 Punkte, `at`, `dur`, `size`, `scaleEnd`, `flapFrames`, `trail`)
+  - `bareprints` — Barfußspur (`items [[x,y,rot,right,frame,width]]`, `exitFrom`, `ouch` = Index mit drei orangen „Autsch“-Strichen, `tone: green|ivory`)
+  - `pin` — Beschriftungs-Pin: oranger Punkt + Linie (`x`, `y`, `to`, `at`, `exitFrom`, `color`)
+  - `wobble` — Wackel-Bögen links/rechts eines Objekts (`x`, `y`, `w`, `h`, `at`, `exitFrom`)
+- **Motive** (`shapes.tsx`, nur Token-Farben): `MusicNote`, `WaterDrop`, `Sparkle`, `BareFootPrint` (`tone`), `FlyingStork` (`flap` −1…1). `PlayfulPhrase` hat seit 2026-12-03 optional `tone: 'deep'` (Deep-Forest-Text mit Ivory-Halo `haloShadow()` für weiße Tafeln, §12.1-Ausnahme); Standard unverändert (Overlay 01 bildgleich).
+- **Ton:** `effects.json` → `sfx {seed, length, events [[frame, block, [args]]]}`; Blöcke `step`, `air`, `pluck`, `drip`, `bubble`, `sniff`, `flap`, `creak` (`sfx_blocks.py`, −14 dBFS Spitze).
+- **Beispiel:** `{ "type": "phrase", "words": [["Frisur", 14], ["sitzt.", 18]], "exitFrom": 50, "x": 230, "y": 860, "size": 120 }`.
+- **Befehle:** `python3 scripts/playful/fx_batch.py <slug> all` (SFX, Tabelle, Proxies, Reel, Einzelvorschauen) · `… export <ids>` (ProRes 4444 Alpha 3840×2160 nach Freigabe) · `python3 scripts/playful/fx_config.py <slug> <id> <element> key=value`.
+- **Einschränkungen:** Tracking ist von Hand (Keyframes aus Einzelbildern), keine automatische Bewegungsverfolgung; dünne/grüne Elemente auf dunklem, unruhigem Grund verschwinden (Ivory + Deep-Schatten wählen); `FlyingStork` ist bei > 250 px noch nicht detailgeprüft. Status 🧪 bis zur Freigabe durch den Nutzer, danach ✅.

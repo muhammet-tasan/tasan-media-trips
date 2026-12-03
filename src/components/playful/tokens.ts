@@ -51,3 +51,6 @@ export const CURVE = {
 
 /** Solid "extrude" shadow that gives light text its edge on bright footage (no text box needed). */
 export const extrudeShadow = (deep: string = PLAYFUL.color.deep) => `0 2px 0 ${deep}, 0 4px 0 ${deep}, 0 6px 0 ${deep}, 0 12px 18px rgba(20,35,30,0.38)`;
+
+/** Ivory halo for Deep-Forest text on very light ground (white info boards): the §12.1 exception, never the default. */
+export const haloShadow = (ivory: string = PLAYFUL.color.ivory) => `0 0 2px ${ivory}, 0 0 6px ${ivory}, 0 0 14px ${ivory}, 0 2px 0 ${ivory}`;

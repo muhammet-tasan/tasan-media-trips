@@ -101,9 +101,11 @@ Automatisch erzeugt von `scripts/narration/narration_plan.py plan --write` aus E
 ## 5. Offene Punkte
 
 - **Kombinationsclips** 00:01:48:11–00:01:55:12 (P6) sind im Entwurf nicht lesbar — P6 setzt Bilder aus dem Otter-Tunnel voraus.
-- **P9:** laut `MARKER_ANALYSIS.md` (2026-11-28) geht das Schwein an M22 **langsam, Schnauze am Boden** — „Hier hat's jemand eilig“ passt nicht. Empfehlung: Alternative „Und hier wohnt der **Chef**.“ übernehmen (Nutzerentscheid offen, 2026-12-03).
+- **P9:** laut `MARKER_ANALYSIS.md` (2026-11-28) geht das Schwein an M22 **langsam, Schnauze am Boden** — „Hier hat's jemand eilig“ passt nicht. Empfehlung: Alternative „Und hier wohnt der **Chef**.“ übernehmen (Nutzerentscheid offen, 2026-12-03). **Neue Empfehlung aus der Effektphase S8 (2026-12-03, ersetzt die vorige):** die ursprüngliche Fassung „Hier hat's jemand **eilig**.“ behalten — Effekt 14 gibt dem langsamen Schwein Tempo-Linien, die Ironie wird so eindeutig; bei der Aufnahme so platzieren, dass „eilig“ unmittelbar vor 00:02:30:12 endet (Einsatz ≈ 00:02:25:20 statt 00:02:24:21). Beide Fassungen bleiben erhalten; Entscheidung beim Nutzer (`EFFECTS.md` Nr. 14).
 - **Fazit nach dem Review Check:** nur wenn ihr es selbst sprecht (nie erfinden); dafür müsste die letzte Szene über 00:03:25:12 hinaus verlängert werden.
-- **Effektmarker** stehen in CapCut 13–34 Frames vor ihrem Inhalt (Marker-Check 2026-12-03) — nicht jetzt verschieben, erst in S11 nach dem Music Cut.
+- **Effektmarker** stehen in CapCut 13–34 Frames vor ihrem Inhalt (Marker-Check 2026-12-03) — nicht verschieben; die Effekte sind am Inhalt verankert, Einfügezeiten liefert `fx_batch.py naturoparc table` (nach Aufnahme und Music Cut neu, Stufe S12).
+- **P7 (aus Effektphase S8):** die lange Pause „//“ nach „Das Nest?“ bei der Aufnahme wirklich ≈ 0,8 s halten — in ihr fliegt der gezeichnete Storch aus dem Nest (Effekt 08); die Alternative mit Frühling/Sommer passt nicht zum Abflug-Gag.
+- **Effekte S8 (2026-12-03):** 11 Animationen + 1 reiner Soundeffekt gebaut, Zusammenspiel mit jeder Passage in `analysis/naturoparc/EFFECTS.md`; außer P9/P7 (oben) erfordert kein Effekt eine Textänderung. Texte dieses Dokuments sind unverändert.
 - **Saison:** RC2 sagt nur „im Winter geschlossen“ (zeitlos); genaue Daten vor Veröffentlichung auf naturoparc.fr prüfen, falls im Text/Beschreibung erwähnt.
 
 ## 6. Faktenquellen (abgerufen 2026-12-02)
