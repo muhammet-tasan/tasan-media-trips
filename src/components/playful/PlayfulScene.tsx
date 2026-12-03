@@ -1,13 +1,13 @@
 // Config-driven renderer for short playful overlays (TASAN Playful Documentary Style, PRODUCTION_STANDARDS §12).
 // One effect = a list of typed elements (phrase, dots, notes, drop, scent, speed, sparkles, bird, bareprints, pin,
-// wobble) with positions in px on a 1920x1080 canvas and timing in frames at 30 fps. New effects are written as JSON
+// wobble, hearts) with positions in px on a 1920x1080 canvas and timing in frames at 30 fps. New effects are written as JSON
 // config (e.g. src/<slug>/overlays/effects.json), not as new code. `track` = piecewise-linear [frame, dx, dy] offsets
 // so an element follows a camera pan or a moving animal. Transparent background; footage is never part of it.
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { PlayfulPhrase } from './PlayfulPhrase';
 import { SteppingDots } from './SteppingDots';
-import { BareFootPrint, FlyingStork, MusicNote, Sparkle, WaterDrop } from './shapes';
+import { BareFootPrint, FlyingStork, Heart, MusicNote, Sparkle, WaterDrop } from './shapes';
 import { CURVE, PLAYFUL, prog } from './tokens';
 
 type XY = [number, number];
@@ -16,7 +16,7 @@ type Base = { track?: Track; note?: string };
 export type PlayfulElement =
 	| (Base & { type: 'phrase'; words: [string, number][]; accent?: [string, number]; exitFrom: number; x: number; y: number; size?: number; rotate?: number; tone?: 'ivory' | 'deep'; wobble?: { from: number; to: number; amp: number; cycles: number } })
 	| (Base & { type: 'dots'; path: [XY, XY, XY, XY]; startAt: number; exitFrom: number; count?: number; radius?: number })
-	| (Base & { type: 'notes'; items: [number, number, number][]; exitFrom: number; size?: number; accentLast?: boolean })
+	| (Base & { type: 'notes'; items: ([number, number, number] | [number, number, number, number, number])[]; exitFrom: number; size?: number; accentLast?: boolean; ping?: boolean })
 	| (Base & { type: 'drop'; x: number; y0: number; y1: number; at: number; hang?: number; fall?: number; size?: number; ring?: number; flat?: number; splash?: boolean })
 	| (Base & { type: 'scent'; x: number; y: number; at: number; exitFrom: number; count?: number; length?: number; angle?: number; spread?: number; wave?: number })
 	| (Base & { type: 'speed'; x: number; y: number; at: number; exitFrom: number; count?: number; length?: number; gap?: number; angle?: number; thick?: number })
@@ -24,7 +24,8 @@ export type PlayfulElement =
 	| (Base & { type: 'bird'; path: [XY, XY, XY, XY]; at: number; dur: number; size?: number; scaleEnd?: number; flapFrames?: number; trail?: boolean })
 	| (Base & { type: 'bareprints'; items: [number, number, number, number, number, number][]; exitFrom: number; ouch?: number; tone?: 'green' | 'ivory' })
 	| (Base & { type: 'pin'; x: number; y: number; to: XY; at: number; exitFrom: number; color?: string })
-	| (Base & { type: 'wobble'; x: number; y: number; w: number; at: number; exitFrom: number; h?: number });
+	| (Base & { type: 'wobble'; x: number; y: number; w: number; at: number; exitFrom: number; h?: number })
+	| (Base & { type: 'hearts'; items: [number, number, number, number][]; exitFrom: number; rise?: number; sway?: number; accent?: number });
 
 export type PlayfulEffect = { id: string; duration: number; track?: Track; elements: PlayfulElement[] };
 
@@ -77,16 +78,30 @@ const Element: React.FC<{ el: PlayfulElement; f: number }> = ({ el, f }) => {
 			const size = el.size ?? 66;
 			return (
 				<>
-					{el.items.map(([x, y, at], i) => {
+					{el.items.map(([x0, y0, at, dx = 0, dy = 0], i) => {
 						if (f < at) return null;
+						// optional travel: the note pops out of the source (e.g. one frog) and floats to source + (dx, dy)
+						const travel = CURVE.enter(prog(f, at, at + 12));
+						const x = x0 + dx * travel;
+						const y = y0 + dy * travel;
 						const s = CURVE.settle(prog(f, at, at + 9));
 						const o = out(f, el.exitFrom + i * 2, 9);
 						const rise = 14 * CURVE.enter(prog(f, at, at + 14)) + 26 * prog(f, el.exitFrom + i * 2, el.exitFrom + i * 2 + 9);
 						const accent = el.accentLast && i === el.items.length - 1;
+						const tp = prog(f, at, at + 10);
+						const ping =
+							el.ping && tp < 1 ? (
+								<svg key={`p${i}`} width={1} height={1} style={abs(x0, y0, { overflow: 'visible', filter: `drop-shadow(0 2px 0 ${C.deep})` })}>
+									<circle cx={0} cy={0} r={8 + 26 * CURVE.enter(tp)} fill="none" stroke={C.ivory} strokeWidth={3.5 - 2 * tp} opacity={1 - tp} />
+								</svg>
+							) : null;
 						return (
-							<div key={i} style={abs(x - size * 0.33, y - size - rise, { transform: `rotate(${7 * Math.sin((f - at) / 5 + i)}deg) scale(${0.4 + 0.6 * s})`, transformOrigin: '30% 85%' })}>
+							<React.Fragment key={i}>
+							{ping}
+							<div style={abs(x - size * 0.33, y - size - rise, { transform: `rotate(${7 * Math.sin((f - at) / 5 + i)}deg) scale(${0.4 + 0.6 * s})`, transformOrigin: '30% 85%' })}>
 								<MusicNote size={size} color={accent ? C.orange : C.ivory} opacity={Math.min(1, prog(f, at, at + 3) * 1.3) * o} />
 							</div>
+							</React.Fragment>
 						);
 					})}
 				</>
@@ -288,6 +303,28 @@ const Element: React.FC<{ el: PlayfulElement; f: number }> = ({ el, f }) => {
 							);
 						}),
 					)}
+				</>
+			);
+		}
+		case 'hearts': {
+			// items [x, y, at, size]: each heart pops (settle) at its source, rises softly with a gentle sway and fades out
+			const rise = el.rise ?? 150;
+			const sway = el.sway ?? 10;
+			const accent = el.accent ?? 1;
+			return (
+				<>
+					{el.items.map(([x, y, at, size], i) => {
+						if (f < at) return null;
+						const s = CURVE.settle(prog(f, at, at + 10));
+						const up = rise * CURVE.sweep(prog(f, at, el.exitFrom + 10 + i * 3));
+						const dx = sway * Math.sin((f - at) / 7 + i * 1.3);
+						const o = Math.min(1, prog(f, at, at + 4) * 1.3) * out(f, el.exitFrom + i * 3, 10);
+						return (
+							<div key={i} style={abs(x - size / 2 + dx, y - size * 0.45 - up, { transform: `scale(${0.3 + 0.7 * s}) rotate(${4 * Math.sin((f - at) / 9 + i)}deg)` })}>
+								<Heart size={size} color={i === accent ? C.orange : C.ivory} opacity={o} />
+							</div>
+						);
+					})}
 				</>
 			);
 		}

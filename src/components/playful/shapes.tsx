@@ -53,6 +53,18 @@ export const Sparkle: React.FC<{ size: number; color?: string; opacity?: number 
 	);
 };
 
+/** Heart (affection, "enjoys it"): rounded, slightly asymmetric, deep depth layer + small ivory glint. `size` = width in px. */
+export const Heart: React.FC<{ size: number; color?: string; opacity?: number }> = ({ size, color = c.orange, opacity = 1 }) => {
+	const d = 'M0 15 C-9 9 -19 1 -19 -7 C-19 -14 -13 -18 -8 -18 C-4 -18 -1 -15 0 -11 C1 -15 4 -18 8.5 -18 C14 -18 19 -13.5 19 -7 C19 1 9 9 0 15 Z';
+	return (
+		<svg width={size} height={size * 0.9} viewBox="-20 -19 40 36" style={{ overflow: 'visible', display: 'block', opacity, filter: SOFT }}>
+			<path d={d} fill={c.deep} transform="translate(1.1 2)" />
+			<path d={d} fill={color} />
+			<path d="M-13 -9 C-13 -12 -11 -14 -8.5 -14" stroke={c.ivory} strokeWidth={2.2} strokeLinecap="round" fill="none" opacity={color === c.ivory ? 0 : 0.8} />
+		</svg>
+	);
+};
+
 /** Bare footprint (true left/right), toes up; pressed green like ShoePrint, or ivory on dark ground. `width` = sole width in px. */
 export const BareFootPrint: React.FC<{ width: number; right?: boolean; opacity?: number; tone?: 'green' | 'ivory' }> = ({ width, right = false, opacity = 1, tone = 'green' }) => {
 	const sole = 'M-3 -34 C10 -35 17 -24 15 -10 C13 2 9 8 10 20 C11 33 6 44 -2 44 C-11 44 -15 33 -13 20 C-12 9 -15 0 -16 -12 C-17 -26 -12 -33 -3 -34 Z';

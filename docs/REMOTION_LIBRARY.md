@@ -210,7 +210,7 @@ Regeln, Farben, Typografie, Bewegung, Ton und Export: `docs/PRODUCTION_STANDARDS
 - **Elementtypen** (Positionen in px auf 1920×1080, Zeiten in Frames @30; jedes Element optional `track` = `[[frame, dx, dy], …]` für Schwenks/bewegte Tiere; zusätzlich `track` für den ganzen Effekt):
   - `phrase` — `PlayfulPhrase` (`words [[text, frame]]`, `accent`, `exitFrom`, `x`, `y`, `size`, `rotate`, `tone: ivory|deep`, `wobble {from,to,amp,cycles}` = gedämpftes Balancieren)
   - `dots` — `SteppingDots` (`path` 4 Punkte, `startAt`, `exitFrom`, `count`, `radius`)
-  - `notes` — Musiknoten (`items [[x,y,frame]]`, `size`, `accentLast`)
+  - `notes` — Musiknoten (`items [[x,y,frame]]` oder `[[x,y,frame,dx,dy]]` = Note steigt vom Tier/Ursprung zu x+dx/y+dy, `size`, `accentLast`, `ping` = feiner Ring am Ursprung im Moment des Tons, z. B. Froschchor)
   - `drop` — fallender Tropfen mit Wellenringen (`x`, `y0`, `y1`, `at`, `hang`, `fall`, `size`, `ring`, `flat` 0,32 = Wasserfläche / 1 = Kreis, `splash`)
   - `scent` — aufsteigende Duft-/Dampflinien (`x`, `y`, `at`, `exitFrom`, `count`, `length`, `angle`, `spread`, `wave`)
   - `speed` — Tempo-Linien (`x`, `y`, `at`, `exitFrom`, `count`, `length`, `gap`, `angle`, `thick`)
@@ -219,8 +219,9 @@ Regeln, Farben, Typografie, Bewegung, Ton und Export: `docs/PRODUCTION_STANDARDS
   - `bareprints` — Barfußspur (`items [[x,y,rot,right,frame,width]]`, `exitFrom`, `ouch` = Index mit drei orangen „Autsch“-Strichen, `tone: green|ivory`)
   - `pin` — Beschriftungs-Pin: oranger Punkt + Linie (`x`, `y`, `to`, `at`, `exitFrom`, `color`)
   - `wobble` — Wackel-Bögen links/rechts eines Objekts (`x`, `y`, `w`, `h`, `at`, `exitFrom`)
-- **Motive** (`shapes.tsx`, nur Token-Farben): `MusicNote`, `WaterDrop`, `Sparkle`, `BareFootPrint` (`tone`), `FlyingStork` (`flap` −1…1). `PlayfulPhrase` hat seit 2026-12-03 optional `tone: 'deep'` (Deep-Forest-Text mit Ivory-Halo `haloShadow()` für weiße Tafeln, §12.1-Ausnahme); Standard unverändert (Overlay 01 bildgleich).
-- **Ton:** `effects.json` → `sfx {seed, length, events [[frame, block, [args]]]}`; Blöcke `step`, `air`, `pluck`, `drip`, `bubble`, `sniff`, `flap`, `creak` (`sfx_blocks.py`, −14 dBFS Spitze).
+  - `hearts` — sanft aufsteigende Herzen mit leichtem Schaukeln (`items [[x,y,frame,size]]`, `exitFrom`, `rise`, `sway`, `accent` = Index des orangen Herzens), für „genießt es“-Momente
+- **Motive** (`shapes.tsx`, nur Token-Farben): `MusicNote`, `WaterDrop`, `Sparkle`, `BareFootPrint` (`tone`), `FlyingStork` (`flap` −1…1), `Heart` (seit Runde 2). `PlayfulPhrase` hat seit 2026-12-03 optional `tone: 'deep'` (Deep-Forest-Text mit Ivory-Halo `haloShadow()` für weiße Tafeln, §12.1-Ausnahme); Standard unverändert (Overlay 01 bildgleich).
+- **Ton:** `effects.json` → `sfx {seed, length, events [[frame, block, [args]]]}`; Blöcke `step`, `air`, `pluck`, `drip`, `bubble`, `sniff`, `flap`, `creak`, `croak`, `grunt`, `splash`, `chime` (`sfx_blocks.py`, −14 dBFS Spitze).
 - **Beispiel:** `{ "type": "phrase", "words": [["Frisur", 14], ["sitzt.", 18]], "exitFrom": 50, "x": 230, "y": 860, "size": 120 }`.
-- **Befehle:** `python3 scripts/playful/fx_batch.py <slug> all` (SFX, Tabelle, Proxies, Reel, Einzelvorschauen) · `… export <ids>` (ProRes 4444 Alpha 3840×2160 nach Freigabe) · `python3 scripts/playful/fx_config.py <slug> <id> <element> key=value`.
+- **Befehle:** `python3 scripts/playful/fx_batch.py <slug> all` (SFX, Tabelle, Proxies, Reel, Einzelvorschauen) · Änderungsrunde nach dem Review: `… sfx|reel|render <ids>` → nur diese Effekte, Prüfvideo `<slug>-effects-review-changes_720p.mp4` (Freigegebenes wird nicht neu gerendert; je Effekt optional `review {clipVolume, pre, post}`) · `… export <ids>` (ProRes 4444 Alpha 3840×2160 nach Freigabe) · `python3 scripts/playful/fx_config.py <slug> <id> <element> key=value`.
 - **Einschränkungen:** Tracking ist von Hand (Keyframes aus Einzelbildern), keine automatische Bewegungsverfolgung; dünne/grüne Elemente auf dunklem, unruhigem Grund verschwinden (Ivory + Deep-Schatten wählen); `FlyingStork` ist bei > 250 px noch nicht detailgeprüft. Status 🧪 bis zur Freigabe durch den Nutzer, danach ✅.

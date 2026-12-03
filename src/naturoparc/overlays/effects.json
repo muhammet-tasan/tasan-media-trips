@@ -1,5 +1,5 @@
 {
-  "_doc": "NaturOparC effects (stage S8 creative effects, 2026-12-03). ONE source for picture AND sound: elements are rendered by src/components/playful/PlayfulScene.tsx, sfx events by scripts/playful/fx_batch.py (blocks in scripts/playful/sfx_blocks.py). 'anchor' = content anchor 'clip@second in the original clip' of effect frame 0 (never a timeline time; optional 'after' = another anchor, for clips used twice, e.g. hook + main part): fx_batch.py resolves it against the saved CapCut draft, so insertion times follow every cut change. Canvas 1920x1080, frames at 30 fps. kind: animation | sfx | none | approved (existing component). Never delete entries; status: draft (built, waiting for the user's joint review) | approved | rejected | none.",
+  "_doc": "NaturOparC effects (stage S8 creative effects, 2026-12-03). ONE source for picture AND sound: elements are rendered by src/components/playful/PlayfulScene.tsx, sfx events by scripts/playful/fx_batch.py (blocks in scripts/playful/sfx_blocks.py). 'anchor' = content anchor 'clip@second in the original clip' of effect frame 0 (never a timeline time; optional 'after' = another anchor, for clips used twice, e.g. hook + main part): fx_batch.py resolves it against the saved CapCut draft, so insertion times follow every cut change. Canvas 1920x1080, frames at 30 fps. kind: animation | sfx | none | approved (existing component). Never delete entries; status: draft (built or revised, waiting for the user's review) | approved | rejected | none. Optional per effect: \"feedback\" (user review, verbatim gist), \"review\" {clipVolume, pre, post} for the review reel only.",
   "slug": "naturoparc",
   "fps": 30,
   "effects": [
@@ -14,7 +14,8 @@
       "duration": 60,
       "status": "approved",
       "sfxFile": "parking-start-v6-sfx.wav",
-      "vo": "P1 beginnt erst danach"
+      "vo": "P1 beginnt erst danach",
+      "feedback": "Nutzer-Review 2026-12-03: unverändert freigegeben."
     },
     {
       "id": "fx02",
@@ -24,7 +25,7 @@
       "kind": "animation",
       "anchor": "0014@29.03",
       "duration": 66,
-      "status": "draft",
+      "status": "approved",
       "priority": "A",
       "idea": "Die kleine Schildkröte kommt am voll besetzten Baumstamm an — nach P2 („Hier dürfen sie bleiben.“) trocken: „Ausgebucht.“ Hotel-Humor statt Sprechblase.",
       "track": [],
@@ -55,7 +56,8 @@
           [18, "pluck", [587.33, 0.5, 0.3]],
           [21, "pluck", [440.0, 0.6, 0.24]]
         ]
-      }
+      },
+      "feedback": "Nutzer-Review 2026-12-03: unverändert freigegeben."
     },
     {
       "id": "fx03",
@@ -72,14 +74,14 @@
       "id": "fx04",
       "marker": "Marker 07",
       "name": "tropfen",
-      "title": "Wassertropfen-Schild",
+      "title": "Wassertropfen-Schild: Trinkpause",
       "kind": "animation",
       "anchor": "0021@2.6",
-      "duration": 44,
+      "duration": 64,
       "status": "draft",
       "priority": "C",
-      "idea": "Ein Tropfen fällt genau in den gemalten Tropfen des Schilds, Wellenringe laufen über das Schild hinaus — das Schild wird kurz zu Wasser. Leiser Übergang ohne Text.",
-      "track": [[0, 0, 0], [44, -12, 8]],
+      "idea": "Ein Tropfen fällt genau in den gemalten Tropfen des Schilds, Wellenringe laufen über das Schild hinaus — das Schild wird kurz zu Wasser. Leiser Übergang ohne Text. Runde 2: nach dem Aufprall „Trinkpause.“ neben dem Schild (Wunsch des Nutzers).",
+      "track": [[0, 0, 0], [64, -17, 12]],
       "elements": [
         {
           "type": "drop",
@@ -93,16 +95,28 @@
           "ring": 170,
           "flat": 1,
           "splash": false
+        },
+        {
+          "type": "phrase",
+          "words": [["Trinkpause", 22]],
+          "accent": [".", 27],
+          "exitFrom": 54,
+          "x": 1330,
+          "y": 470,
+          "size": 92
         }
       ],
       "sfx": {
         "seed": 7,
-        "length": 1.5,
+        "length": 2.2,
         "events": [
           [19, "drip", [760, 0.8]],
-          [20, "pluck", [523.25, 0.7, 0.18]]
+          [20, "pluck", [523.25, 0.7, 0.18]],
+          [22, "air", [0.4, 1300, 0.12]],
+          [27, "pluck", [659.25, 0.4, 0.14]]
         ]
-      }
+      },
+      "feedback": "Nutzer-Review 2026-12-03: gut; kurzen Text „Trinkpause“ ergänzen."
     },
     {
       "id": "fx05",
@@ -144,62 +158,74 @@
           [2, "pluck", [783.99, 0.35, 0.22]],
           [4, "air", [0.35, 1600, 0.12]]
         ]
-      }
+      },
+      "feedback": "Nutzer-Review 2026-12-03: gut; prüfen, ob das „Euiii!“ des Kindes aus dem Originalton hörbar eingebunden werden kann.",
+      "review": {
+        "clipVolume": 1.0,
+        "post": 2.0
+      },
+      "originalSound": "„Euiii!“ des Kindes = Originalton des Clips 0027 in CapCut (nicht im Overlay): an dieser Stelle Originalton nicht absenken, SFX im Mix darunter. Claude analysiert keinen Ton — Lage des Rufs bestätigt der Nutzer (Review-Reel: Originalton hier mit voller Lautstärke, 2 s mehr Nachlauf)."
     },
     {
       "id": "fx06",
-      "marker": "Marker 12",
-      "name": "froschkonzert",
-      "title": "Frösche: Quartett",
+      "marker": "Marker 29",
+      "name": "froschchor",
+      "title": "Frösche: Froschchor",
       "kind": "animation",
-      "anchor": "0034@1.9",
-      "duration": 60,
+      "anchor": "0034@1.93",
+      "duration": 66,
       "status": "draft",
       "priority": "A",
-      "idea": "Vier winzige Frösche auf dem Seerosenblatt — nacheinander „singt“ jeder einen Ton: vier Noten ploppen auf, zusammen ein Dur-Akkord, die letzte in Orange. Zeigt die Frösche, die man sonst übersieht; kein Text, der Ton ist die Pointe.",
+      "idea": "Froschchor: die Frösche auf dem mittleren Seerosenblatt quaken nacheinander fünfmal, leicht unterschiedlich in Tonhöhe und Rhythmus (kleine Melodie, das letzte „Quak“ tief und länger als Pointe). Bei jedem Quak ein feiner Ring genau am Frosch, aus dem eine Note aufsteigt (letzte in Orange); Ring/Note und Ton auf denselben Frame. Folgt dem Kameraschwenk (gemessen).",
       "elements": [
         {
           "type": "notes",
-          "items": [[1166, 790, 4], [1226, 778, 10], [1330, 818, 16], [1392, 846, 22]],
-          "exitFrom": 44,
-          "size": 84,
-          "accentLast": true
+          "items": [[815, 517, 4, -90, -60], [833, 502, 11, -20, -110], [862, 525, 17, 60, -100], [837, 535, 24, 70, 140], [918, 557, 34, 110, -50]],
+          "exitFrom": 50,
+          "size": 80,
+          "accentLast": true,
+          "ping": true
         }
       ],
       "sfx": {
         "seed": 11,
-        "length": 2.0,
+        "length": 2.4,
         "events": [
-          [4, "pluck", [523.25, 0.55, 0.26]],
-          [10, "pluck", [659.25, 0.55, 0.24]],
-          [16, "pluck", [783.99, 0.6, 0.24]],
-          [22, "pluck", [1046.5, 0.8, 0.26]],
-          [44, "air", [0.5, 1400, 0.1]]
+          [4, "croak", [205, 0.75, 0.18, -0.06]],
+          [11, "croak", [235, 0.7, 0.16, -0.05]],
+          [17, "croak", [190, 0.8, 0.2, -0.08]],
+          [24, "croak", [255, 0.7, 0.15, -0.04]],
+          [34, "croak", [150, 0.9, 0.3, -0.15]]
         ]
-      }
+      },
+      "feedback": "Nutzer-Review 2026-12-03: Marker neu gesetzt (≈00:01:38:11, jetzt Marker 29); ca. fünf Frösche in Bildmitte; fünf rhythmisch-melodische „Quak“, Bild exakt an den Fröschen und synchron zum Ton.",
+      "track": [[0, 0, 0], [14, 28, 10], [29, 62, 24], [44, 78, 28], [66, 85, 24]]
     },
     {
       "id": "fx07",
       "marker": "Marker 13",
-      "name": "otter-swish",
-      "title": "Otter: nur Ton",
+      "name": "otter-belohnung",
+      "title": "Otter: Wasser + Glanzklang",
       "kind": "sfx",
       "anchor": "0037@3.1",
       "after": "0035@14.9",
       "duration": 36,
       "status": "draft",
       "priority": "B",
-      "idea": "Die Belohnung nach „mit etwas Geduld“ braucht kein Bild-Effekt (NARRATION §2: Stille/Musik): nur ein weiches Unterwasser-Wischen auf dem Schwanzschlag und zwei leise Blasen.",
+      "idea": "Belohnung für die Geduld, nur Ton (das Bild gehört dem Otter): natürlicher kleiner Platscher genau auf dem Schwanzschlag mit ein paar Tropfen, darüber ein leiser gläserner Glanzklang (drei weiche Glockentöne E–H–E, aufsteigend) auf einem sanften Luftschwell. Kein Applaus, keine Fanfare.",
       "elements": [],
       "sfx": {
         "seed": 13,
-        "length": 1.3,
+        "length": 2.2,
         "events": [
-          [0, "air", [0.7, 800, 0.4]],
-          [8, "bubble", [330, 0.45]],
-          [13, "bubble", [420, 0.32]]
+          [0, "splash", [0.85, 0.45]],
+          [2, "air", [0.9, 2000, 0.1]],
+          [6, "chime", [659.25, 0.32, 1.4]],
+          [10, "chime", [987.77, 0.26, 1.3]],
+          [14, "chime", [1318.51, 0.2, 1.2]]
         ]
-      }
+      },
+      "feedback": "Nutzer-Review 2026-12-03: bisheriger Effekt gefällt nicht; hochwertiger, natürlicher Wasser-/Wow-Moment als kleine Belohnung, nicht kitschig."
     },
     {
       "id": "fx08",
@@ -243,7 +269,7 @@
       "kind": "animation",
       "anchor": "0041@19.57",
       "duration": 60,
-      "status": "draft",
+      "status": "approved",
       "priority": "B",
       "idea": "Die Schwäne putzen ihr Gefieder: drei kleine Glanz-Funken an den Köpfen, dann „Frisur sitzt.“ auf dem Rasen. Achtung Dichte: nur ~3 s nach dem Storch-Abflug (fx08) — wenn beides zu viel ist, diesen Effekt streichen.",
       "elements": [
@@ -270,7 +296,8 @@
           [12, "pluck", [2093.0, 0.45, 0.12]],
           [14, "air", [0.4, 1300, 0.14]]
         ]
-      }
+      },
+      "feedback": "Nutzer-Review 2026-12-03: unverändert freigegeben."
     },
     {
       "id": "fx10",
@@ -291,7 +318,7 @@
       "kind": "animation",
       "anchor": "0043@4.33",
       "duration": 50,
-      "status": "draft",
+      "status": "approved",
       "priority": "A",
       "idea": "Erste Einlösung von „riechen, tasten, balancieren“: aus dem Gitterloch steigen drei geschwungene Duftlinien, dazu zwei Schnüffler. Kein Text — die Aufzählung in P8 hat ihn schon geliefert.",
       "track": [[0, 0, 0], [30, -60, 10], [50, -80, 20]],
@@ -316,7 +343,8 @@
           [13, "sniff", [0.55, 0.2]],
           [2, "air", [0.9, 900, 0.16]]
         ]
-      }
+      },
+      "feedback": "Nutzer-Review 2026-12-03: unverändert freigegeben."
     },
     {
       "id": "fx12",
@@ -326,7 +354,7 @@
       "kind": "animation",
       "anchor": "0044@8.47",
       "duration": 48,
-      "status": "draft",
+      "status": "approved",
       "priority": "A",
       "idea": "Zweite Einlösung: nackte Fußabdrücke laufen über die Tastpfad-Streifen; beim dritten Schritt (auf den hellen Steinen) zucken drei orange Striche — „autsch“, ohne Wort. Reimt sich auf die Schuhabdrücke von „Los geht's“ (fx01).",
       "elements": [
@@ -348,19 +376,20 @@
           [18, "pluck", [880.0, 0.22, 0.2]],
           [19.5, "pluck", [1174.66, 0.25, 0.16]]
         ]
-      }
+      },
+      "feedback": "Nutzer-Review 2026-12-03: unverändert freigegeben."
     },
     {
       "id": "fx13",
       "marker": "Marker 18",
-      "name": "ganz-ruhig",
-      "title": "Wackelbrücke: Ganz ruhig…",
+      "name": "wackelig",
+      "title": "Wackelbrücke: Achtung, wackelig!",
       "kind": "animation",
       "anchor": "0052@9.7",
       "duration": 54,
       "status": "draft",
       "priority": "A",
-      "idea": "Dritte Einlösung mit Dreh: die schwimmende Trittplatte bekommt Wackel-Bögen, und der Satz „Ganz ruhig…“ balanciert selbst (gedämpftes Schaukeln), bis er steht. Liegt auf der Trittstein-Einstellung direkt nach dem Marker (Seg. 43), weil der Marker selbst 2 Frames vor dem Schnitt sitzt.",
+      "idea": "Dritte Einlösung mit Dreh: die schwimmende Trittplatte bekommt Wackel-Bögen, und der Satz „Achtung, wackelig!“ balanciert selbst (gedämpftes Schaukeln), bis er steht. Liegt auf der Trittstein-Einstellung direkt nach dem Marker (Seg. 43), weil der Marker selbst 2 Frames vor dem Schnitt sitzt. Runde 2: „Achtung, wackelig!“ statt „Ganz ruhig…“ — benennt nur die Gefahr, verrät nicht, was danach passiert; „Balance gefragt!“ verworfen, weil P8 „balancieren“ schon sagt.",
       "elements": [
         {
           "type": "wobble",
@@ -373,12 +402,12 @@
         },
         {
           "type": "phrase",
-          "words": [["Ganz", 8], ["ruhig", 12]],
-          "accent": ["…", 17],
+          "words": [["Achtung,", 8], ["wackelig", 13]],
+          "accent": ["!", 18],
           "exitFrom": 46,
-          "x": 1180,
-          "y": 600,
-          "size": 112,
+          "x": 860,
+          "y": 640,
+          "size": 96,
           "rotate": 0,
           "wobble": {
             "from": 12,
@@ -394,21 +423,22 @@
         "events": [
           [2, "creak", [0.55, 0.6, 9, 20]],
           [22, "creak", [0.4, 0.4, 14, 7]],
-          [17, "pluck", [440.0, 0.5, 0.2]]
+          [18, "pluck", [440.0, 0.5, 0.2]]
         ]
-      }
+      },
+      "feedback": "Nutzer-Review 2026-12-03: „Ganz ruhig…“ gefällt nicht; kurzer humorvoller Text, Spannung ohne Spoiler."
     },
     {
       "id": "fx14",
       "marker": "Marker 22",
       "name": "eilig",
-      "title": "Schwein: eilig",
+      "title": "Schwein: eilig (+ Grunzen)",
       "kind": "animation",
       "anchor": "0053@17.27",
       "duration": 36,
       "status": "draft",
       "priority": "B",
-      "idea": "Ironie: direkt nach „Hier hat's jemand eilig.“ bekommt das gemächlich schlendernde Schwein drei Tempo-Linien. Bild und Text widersprechen sich absichtlich — funktioniert nur mit der ursprünglichen P9-Fassung (Empfehlung: „eilig“ behalten, Alternative „Chef“ nicht nötig).",
+      "idea": "Ironie: direkt nach „Hier hat's jemand eilig.“ bekommt das gemächlich schlendernde Schwein drei Tempo-Linien. Bild und Text widersprechen sich absichtlich — funktioniert nur mit der ursprünglichen P9-Fassung (Empfehlung: „eilig“ behalten, Alternative „Chef“ nicht nötig). Runde 2: zwei zufriedene Grunzer (kurz, dann kürzer) statt der Schritt-Geräusche — das gemütliche Schwein kommentiert die Tempo-Linien selbst.",
       "elements": [
         {
           "type": "speed",
@@ -428,44 +458,45 @@
         "seed": 37,
         "length": 1.3,
         "events": [
-          [2, "air", [0.35, 1600, 0.3]],
-          [6, "air", [0.3, 1300, 0.2]],
-          [4, "step", [0.35, 1.25, 0.06]],
-          [12, "step", [0.3, 1.3, 0.06]]
+          [2, "air", [0.35, 1600, 0.22]],
+          [3, "grunt", [0.85, 0.3, 90]],
+          [13, "grunt", [0.6, 0.2, 101]]
         ]
-      }
+      },
+      "feedback": "Nutzer-Review 2026-12-03: Tempo-Linien bleiben; natürliches, nicht zu lautes Schweinegrunzen ergänzen."
     },
     {
       "id": "fx15",
       "marker": "Marker 26",
-      "name": "weiterkraulen",
-      "title": "Ziege: Weiterkraulen!",
+      "name": "herzen",
+      "title": "Ziege: Herzen beim Kraulen",
       "kind": "animation",
       "anchor": "0054@1.6",
       "duration": 60,
       "status": "draft",
       "priority": "B",
-      "idea": "Die Ziege drückt den Kopf durchs Gatter und lässt sich kraulen — ihr Wunsch als Schlüsselsatz: „Weiterkraulen!“. Letzter Gag des Rundgangs, danach Abschied mit Originalton.",
+      "idea": "Die Ziege genießt das Kraulen: drei kleine Herzen steigen sanft neben ihrem Kopf auf (zwei Elfenbein, das mittlere größere in Orange), leichtes Schaukeln, dann ausblenden. Kein Text. Ton: drei sehr leise Glockentöne C–E–G auf einem weichen Luftschwell.",
       "elements": [
         {
-          "type": "phrase",
-          "words": [["Weiterkraulen", 6]],
-          "accent": ["!", 12],
-          "exitFrom": 50,
-          "x": 1080,
-          "y": 650,
-          "size": 100
+          "type": "hearts",
+          "items": [[1250, 640, 6, 84], [1380, 590, 12, 124], [1200, 540, 20, 70]],
+          "exitFrom": 46,
+          "rise": 200,
+          "sway": 10,
+          "accent": 1
         }
       ],
       "sfx": {
         "seed": 41,
-        "length": 1.9,
+        "length": 2.2,
         "events": [
-          [6, "air", [0.4, 1200, 0.14]],
-          [12, "pluck", [659.25, 0.5, 0.26]],
-          [13.2, "pluck", [830.61, 0.55, 0.2]]
+          [4, "air", [0.8, 1100, 0.12]],
+          [6, "chime", [523.25, 0.22, 1.2]],
+          [12, "chime", [659.25, 0.26, 1.2]],
+          [19, "chime", [783.99, 0.2, 1.1]]
         ]
-      }
+      },
+      "feedback": "Nutzer-Review 2026-12-03: Text vollständig entfernen; liebevolle, kurze Animation (z. B. aufsteigende Herzen), warm, nicht kitschig."
     }
   ]
 }

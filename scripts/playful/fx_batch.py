@@ -10,8 +10,11 @@ Usage:  python3 scripts/playful/fx_batch.py <slug> <command> [ids...]
   sfx      WAV per effect (48 kHz, 16 bit, stereo; blocks from sfx_blocks.py)      -> out/<slug>/overlays/effects/sfx/
   table    insertion table (content anchor -> timeline now) -> stdout + analysis/<slug>/EFFECTS.md (auto block)
   proxies  720p/30 fps proxies of the timeline segments around every effect (cached) -> out/<slug>/overlays/effects/public/
-  reel     reel.json for the review composition (video order, labels, planned voice-over from narration_plan)
+  reel     reel.json for the review composition (video order, labels, planned voice-over from narration_plan);
+           with ids: only these effects (a change round)
   render   review reel (720p, with sound) + one preview per effect                  -> out/<slug>/overlays/effects/preview/
+           with ids: reel <slug>-effects-review-changes_720p.mp4 + previews of these ids only (approved ones untouched)
+  Per effect optional "review": {"clipVolume": 0..1, "pre": s, "post": s} (louder original sound / more context in the reel).
   all      sfx table proxies reel render
   export   FINAL (only after the user's approval): ProRes 4444 alpha 3840x2160 (--scale=2) per id, empty audio removed,
            alpha check, WAV copied                                                    -> out/<slug>/overlays/final/
@@ -34,7 +37,8 @@ FFMPEG = os.path.join(REPO, "node_modules", "@remotion", "compositor-win32-x64-m
 FPS = 30
 PRE, POST, CARD = 1.2, 0.8, 15  # review context before/after an effect (s), number card (frames)
 BLOCK_START, BLOCK_END = "<!-- fx_batch:start -->", "<!-- fx_batch:end -->"
-BLOCKS = {"step": sb.step, "air": sb.air, "pluck": sb.pluck, "drip": sb.drip, "bubble": sb.bubble, "sniff": sb.sniff, "flap": sb.flap, "creak": sb.creak}
+BLOCKS = {"step": sb.step, "air": sb.air, "pluck": sb.pluck, "drip": sb.drip, "bubble": sb.bubble, "sniff": sb.sniff, "flap": sb.flap, "creak": sb.creak,
+          "croak": sb.croak, "grunt": sb.grunt, "splash": sb.splash, "chime": sb.chime}
 
 
 def ff(*args):
@@ -131,7 +135,8 @@ def cmd_table(c, ids):
 
 def window(c, e, t0):
     dur = e["duration"] / FPS
-    ws, we = (t0 - 0.5, t0 + dur) if e["kind"] == "none" else (t0 - PRE, t0 + dur + POST)
+    r = e.get("review", {})
+    ws, we = (t0 - 0.5, t0 + dur) if e["kind"] == "none" else (t0 - r.get("pre", PRE), t0 + dur + r.get("post", POST))
     return max(0.0, ws), min(c.main[-1]["end"], we)
 
 
@@ -179,7 +184,7 @@ def cmd_reel(c, ids):
     blocks = []
     kinds = {"animation": "Animation", "sfx": "nur Soundeffekt", "none": "bewusst kein Effekt", "approved": "freigegeben"}
     for e, t0, seg in rows(c):
-        if t0 is None:
+        if t0 is None or (ids and e["id"] not in ids):
             continue
         ws, we = window(c, e, t0)
         clips = []
@@ -198,7 +203,7 @@ def cmd_reel(c, ids):
             "num": e["id"][2:], "id": e["id"], "label": f"{e['marker']} · {e['title']}",
             "sub": f"Inhalt jetzt {c.tc(t0)} · Seg. {seg} · {kinds.get(e['kind'], e['kind'])} {dur_s} · Prio {e.get('priority', '–')}",
             "note": (idea[:150] + "…") if len(idea) > 150 else idea,
-            "duration": CARD + round((we - ws) * FPS), "card": CARD, "clips": clips,
+            "duration": CARD + round((we - ws) * FPS), "card": CARD, "clips": clips, "clipVolume": e.get("review", {}).get("clipVolume", 0.55),
             "effectAt": CARD + round((t0 - ws) * FPS), "effectDur": e["duration"],
             "hasVisual": e["kind"] in ("animation", "approved"),
             "sfx": e["id"] + ".wav" if os.path.isfile(os.path.join(c.pub, e["id"] + ".wav")) else None,
@@ -211,7 +216,7 @@ def cmd_reel(c, ids):
 
 
 def cmd_render(c, ids):
-    reel = os.path.join(c.base, "preview", f"{c.slug}-effects-review_720p.mp4")
+    reel = os.path.join(c.base, "preview", f"{c.slug}-effects-review{'-changes' if ids else ''}_720p.mp4")
     entry = os.path.join("src", c.slug, "overlays", "index.ts")
     comp = "".join(w.capitalize() for w in c.slug.split("-")) + "FxReview"
     subprocess.run(f'npx remotion render {entry} {comp} "{reel}" --public-dir="{c.pub}" --log=error', shell=True, check=True, cwd=REPO)

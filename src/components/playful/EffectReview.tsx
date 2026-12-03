@@ -17,6 +17,8 @@ export type ReviewBlock = {
 	duration: number;
 	card: number;
 	clips: ReviewClip[];
+	/** original-sound level of the footage in this block (default 0.55; 1 = judge the original sound, e.g. a child's voice) */
+	clipVolume?: number;
 	effectAt: number;
 	effectDur: number;
 	hasVisual: boolean;
@@ -40,7 +42,7 @@ const Block: React.FC<{ b: ReviewBlock; renderEffect: (id: string) => React.Reac
 			<div style={{ position: 'absolute', left: BOX.x, top: BOX.y, width: BOX.w, height: BOX.h, overflow: 'hidden', background: '#000' }}>
 				{b.clips.map((c, i) => (
 					<Sequence key={i} from={c.at} durationInFrames={c.dur}>
-						<OffthreadVideo src={staticFile(c.src)} startFrom={c.from} volume={0.55} style={{ width: BOX.w, height: BOX.h }} />
+						<OffthreadVideo src={staticFile(c.src)} startFrom={c.from} volume={b.clipVolume ?? 0.55} style={{ width: BOX.w, height: BOX.h }} />
 					</Sequence>
 				))}
 				{b.hasVisual ? (
