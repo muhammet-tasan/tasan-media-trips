@@ -24,7 +24,7 @@ export type PlayfulElement =
 	| (Base & { type: 'bird'; path: [XY, XY, XY, XY]; at: number; dur: number; size?: number; scaleEnd?: number; flapFrames?: number; trail?: boolean })
 	| (Base & { type: 'bareprints'; items: [number, number, number, number, number, number][]; exitFrom: number; ouch?: number; tone?: 'green' | 'ivory' })
 	| (Base & { type: 'pin'; x: number; y: number; to: XY; at: number; exitFrom: number; color?: string })
-	| (Base & { type: 'wobble'; x: number; y: number; w: number; at: number; exitFrom: number; h?: number })
+	| (Base & { type: 'wobble'; x: number; y: number; w: number; at: number; exitFrom: number; h?: number; wEnd?: number })
 	| (Base & { type: 'hearts'; items: [number, number, number, number][]; exitFrom: number; rise?: number; sway?: number; accent?: number });
 
 export type PlayfulEffect = { id: string; duration: number; track?: Track; elements: PlayfulElement[] };
@@ -287,14 +287,16 @@ const Element: React.FC<{ el: PlayfulElement; f: number }> = ({ el, f }) => {
 			);
 		}
 		case 'wobble': {
-			const h = el.h ?? 56;
+			// wEnd: half-width at exitFrom (perspective: the object grows/shrinks while the camera moves); h scales along
+			const w = el.wEnd ? el.w + (el.wEnd - el.w) * prog(f, el.at, el.exitFrom) : el.w;
+			const h = (el.h ?? 56) * (w / el.w);
 			const o = Math.min(1, prog(f, el.at, el.at + 4) * 1.3) * out(f, el.exitFrom, 7);
 			const jig = Math.sin(((f - el.at) / 5) * Math.PI);
 			return (
 				<>
 					{[-1, 1].map((side) =>
 						[0, 1].map((k) => {
-							const x = el.x + side * (el.w + k * 16 + 5 * jig * side);
+							const x = el.x + side * (w + k * 16 + 5 * jig * side);
 							const hh = h * (1 - k * 0.3);
 							return (
 								<svg key={`${side}${k}`} width={24} height={hh} viewBox={`0 0 24 ${hh}`} style={abs(x - 12, el.y - hh / 2, { overflow: 'visible', opacity: o, filter: LIFT, transform: side < 0 ? 'scaleX(-1)' : undefined })}>

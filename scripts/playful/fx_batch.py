@@ -15,6 +15,9 @@ Usage:  python3 scripts/playful/fx_batch.py <slug> <command> [ids...]
   render   review reel (720p, with sound) + one preview per effect                  -> out/<slug>/overlays/effects/preview/
            with ids: reel <slug>-effects-review-changes_720p.mp4 + previews of these ids only (approved ones untouched)
   Per effect optional "review": {"clipVolume": 0..1, "pre": s, "post": s} (louder original sound / more context in the reel).
+  Per effect optional "sfxVariants": [{"key": "a", "label": "...", "sfx": {...}}, ...] = sound alternatives for the SAME
+  scene (one reel block each, files <name>_sfx-<key>.wav); after the user's choice copy the chosen one to "sfx".
+  Sound block "sample" = piece of a real recording from the library (sfx_samples.py, sfx_library.json, sfx_fetch.py).
   all      sfx table proxies reel render
   export   FINAL (only after the user's approval): ProRes 4444 alpha 3840x2160 (--scale=2) per id, empty audio removed,
            alpha check, WAV copied                                                    -> out/<slug>/overlays/final/
@@ -29,6 +32,7 @@ sys.path.insert(0, os.path.join(REPO, "scripts"))
 sys.path.insert(0, os.path.join(REPO, "scripts", "capcut-draft"))
 sys.path.insert(0, os.path.join(REPO, "scripts", "narration"))
 import sfx_blocks as sb  # noqa: E402
+import sfx_samples as ss  # noqa: E402
 import draft_reader as dr  # noqa: E402
 import narration_plan as npl  # noqa: E402
 from video_assets import to_timecode  # noqa: E402
@@ -38,7 +42,8 @@ FPS = 30
 PRE, POST, CARD = 1.2, 0.8, 15  # review context before/after an effect (s), number card (frames)
 BLOCK_START, BLOCK_END = "<!-- fx_batch:start -->", "<!-- fx_batch:end -->"
 BLOCKS = {"step": sb.step, "air": sb.air, "pluck": sb.pluck, "drip": sb.drip, "bubble": sb.bubble, "sniff": sb.sniff, "flap": sb.flap, "creak": sb.creak,
-          "croak": sb.croak, "grunt": sb.grunt, "splash": sb.splash, "chime": sb.chime}
+          "croak": sb.croak, "grunt": sb.grunt, "splash": sb.splash, "chime": sb.chime,
+          "sample": ss.sample}
 
 
 def ff(*args):
@@ -82,16 +87,20 @@ class Ctx:
         return [e for e in self.cfg["effects"] if not ids or e["id"] in ids]
 
 
+def build_sfx(c, s, base, pub_name):
+    sb.seed(s.get("seed", 8))
+    parts = [(fr, BLOCKS[b](*args)) for fr, b, args in s["events"]]
+    path = os.path.join(c.base, "sfx", base + ".wav")
+    sb.write(path, sb.mix(s["length"], parts))
+    shutil.copy(path, os.path.join(c.pub, pub_name))
+
+
 def cmd_sfx(c, ids):
     for e in c.effects(ids):
-        if not e.get("sfx"):
-            continue
-        s = e["sfx"]
-        sb.seed(s.get("seed", 8))
-        parts = [(fr, BLOCKS[b](*args)) for fr, b, args in s["events"]]
-        path = os.path.join(c.base, "sfx", c.name(e) + "_sfx.wav")
-        sb.write(path, sb.mix(s["length"], parts))
-        shutil.copy(path, os.path.join(c.pub, e["id"] + ".wav"))
+        if e.get("sfx"):
+            build_sfx(c, e["sfx"], c.name(e) + "_sfx", e["id"] + ".wav")
+        for v in e.get("sfxVariants", []):
+            build_sfx(c, v["sfx"], f"{c.name(e)}_sfx-{v['key']}", f"{e['id']}-{v['key']}.wav")
     # approved component effects bring their own (approved) sound
     for e in c.effects(ids):
         if e.get("sfxFile"):
@@ -199,14 +208,18 @@ def cmd_reel(c, ids):
                 vo.append({"text": f"{p['id']}: {clean_vo(p['text'])}", "at": max(CARD, at), "dur": round(p["est"] * FPS) - max(0, CARD - at)})
         dur_s = f"{e['duration'] / FPS:.1f} s" if e["kind"] != "none" else ""
         idea = e.get("idea", "")
-        blocks.append({
-            "num": e["id"][2:], "id": e["id"], "label": f"{e['marker']} · {e['title']}",
+        variants = e.get("sfxVariants") or [None]
+        for v in variants:
+            blocks.append({
+            "num": e["id"][2:] + (v["key"].upper() if v else ""), "id": e["id"],
+            "label": f"{e['marker']} · {e['title']}" + (f" · Variante {v['key'].upper()}: {v['label']}" if v else ""),
+            "preview": c.name(e) + (f"_variante-{v['key']}" if v else "") + "_preview720.mp4",
             "sub": f"Inhalt jetzt {c.tc(t0)} · Seg. {seg} · {kinds.get(e['kind'], e['kind'])} {dur_s} · Prio {e.get('priority', '–')}",
-            "note": (idea[:150] + "…") if len(idea) > 150 else idea,
+            "note": (v.get("note", "") if v else "") or ((idea[:150] + "…") if len(idea) > 150 else idea),
             "duration": CARD + round((we - ws) * FPS), "card": CARD, "clips": clips, "clipVolume": e.get("review", {}).get("clipVolume", 0.55),
             "effectAt": CARD + round((t0 - ws) * FPS), "effectDur": e["duration"],
             "hasVisual": e["kind"] in ("animation", "approved"),
-            "sfx": e["id"] + ".wav" if os.path.isfile(os.path.join(c.pub, e["id"] + ".wav")) else None,
+            "sfx": (f"{e['id']}-{v['key']}.wav" if v else e["id"] + ".wav") if os.path.isfile(os.path.join(c.pub, f"{e['id']}-{v['key']}.wav" if v else e["id"] + ".wav")) else None,
             "vo": vo,
         })
     data = {"title": f"{c.slug} effects review", "blocks": blocks}
@@ -226,7 +239,7 @@ def cmd_render(c, ids):
     for b in data["blocks"]:
         e = effects[b["id"]]
         if e["kind"] in ("animation", "sfx") and (not ids or e["id"] in ids):
-            out = os.path.join(c.base, "preview", c.name(e) + "_preview720.mp4")
+            out = os.path.join(c.base, "preview", b.get("preview") or c.name(e) + "_preview720.mp4")
             ff("-ss", f"{(at + b['card']) / FPS:.3f}", "-t", f"{(b['duration'] - b['card']) / FPS:.3f}", "-i", reel,
                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", out)
         at += b["duration"]

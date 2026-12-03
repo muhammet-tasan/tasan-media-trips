@@ -4,7 +4,9 @@ Stand 2026-12-03 · Entwurf `1124` (gespeichert 2026-12-03 20:46, 30 fps, 3:25:1
 
 **Ausnahme nur für dieses Video (Nutzerentscheid 2026-12-03):** Voice-over-Aufnahme (S9), Musikauswahl (S10) und Music Cut (S11) werden **nach** der Effektphase nachgeholt — nicht erledigt, nicht gestrichen. Effekte sind deshalb am Inhalt verankert; nach Aufnahme und Music Cut liefert `fx_batch.py naturoparc table` die neuen Einfügezeiten, ohne neu zu rendern.
 
-**Stand nach der gemeinsamen Beurteilung (Nutzer, 2026-12-03, Nummern = Prüfvideo):** freigegeben unverändert 01, 02, 09, 11, 12; freigegeben mit Ergänzung 04, 05; überarbeitet 06, 07, 13, 14, 15 (Runde 2, wartet auf Freigabe); 03 und 10 bewusst ohne Effekt; 08 vom Nutzer nicht erwähnt (unverändert, Entwurf). **Prüfvideo Runde 2** (nur die geänderten 04, 05, 06, 07, 13, 14, 15, 31 s): `out/naturoparc/overlays/effects/preview/naturoparc-effects-review-changes_720p.mp4`. Details: Abschnitt „Beurteilung und Runde 2“.
+**Stand nach Beurteilung 2 (Nutzer, 2026-12-04):** freigegeben 01, 02, 04, 09, 11, 12, 15; **gestrichen 05** (Entwurf bleibt, kein Export); Runde 3 wartet auf Freigabe: 06 (nur Ton neu: echte Froschaufnahme), 07 (drei Klangvarianten A/B/C zur Wahl), 13 (Tracking der Wackel-Bögen), 14 (echtes Schweine-Oink); 03/10 ohne Effekt, 08 weiter nicht erwähnt (Entwurf). **Prüfvideo Runde 3** (06, 07 A–C, 13, 14; 26 s): `out/naturoparc/overlays/effects/preview/naturoparc-effects-review-changes_720p.mp4`. Details: Abschnitt „Beurteilung 2 und Runde 3“.
+
+Stand nach der ersten gemeinsamen Beurteilung (Nutzer, 2026-12-03, Nummern = Prüfvideo): freigegeben unverändert 01, 02, 09, 11, 12; freigegeben mit Ergänzung 04, 05; überarbeitet 06, 07, 13, 14, 15 (Runde 2, wartet auf Freigabe); 03 und 10 bewusst ohne Effekt; 08 vom Nutzer nicht erwähnt (unverändert, Entwurf). **Prüfvideo Runde 2** (nur die geänderten 04, 05, 06, 07, 13, 14, 15, 31 s): `out/naturoparc/overlays/effects/preview/naturoparc-effects-review-changes_720p.mp4`. Details: Abschnitt „Beurteilung und Runde 2“.
 
 Runde 1 — Vorschau zum Beurteilen in einem Durchgang: `out/naturoparc/overlays/effects/preview/naturoparc-effects-review_720p.mp4` (63 s, alle 15 Marker in Videoreihenfolge, nummeriert, mit Soundeffekten, Originalton leise darunter, geplanter Sprechertext als Textzeile unter dem Bild, oranger Balken = Effektdauer). Einzelvorschauen `…/preview/naturoparc-overlay-<nn>_<name>_preview720.mp4`, Töne `out/naturoparc/overlays/effects/sfx/naturoparc-overlay-<nn>_<name>_sfx.wav`.
 
@@ -34,7 +36,7 @@ Zeiten = Timeline jetzt (Entwurf 1124); Position im 1920×1080-Bild.
 **04 · M07 Wassertropfen-Schild „Trinkpause.“** (`0021@2.6`, 00:01:11:24–00:01:13:26, 2,1 s, Prio C)
 - *Idee:* ein gezeichneter Tropfen fällt von oben genau in den gemalten Tropfen des Schilds, zwei Wellenringe laufen über das Schild hinaus — das Schild wird kurz zu Wasser; **Runde 2 (Nutzerwunsch):** danach „Trinkpause.“ rechts unter dem Schild (1330, 470, 92 px), Dauer 2,1 s. *Wirkung:* leiser, eleganter Übergang zur Storchenwiese mit kleinem Augenzwinkern. *Position:* über dem Schild (x ≈ 1226), Ringe bis 170 px Radius. *Ton:* „plip“ + ein weicher tiefer Ton. *Sprechertext:* still (Szene H), P3 beginnt danach. *Technik:* `drop` (flat 1 = Kreisringe, ohne Spritzer). *Wiederverwendbar:* Wasser-/Tropfen-Akzent für jedes Wasser-Motiv. *Hinweis:* schwächster Kandidat — wenn das Video zu voll wirkt, zuerst streichen.
 
-**05 · M10 Forscherwand „Storch, von innen.“** (`0027@0.1`, 00:01:22:18–00:01:24:18, 2,0 s, Prio B)
+**05 · M10 Forscherwand „Storch, von innen.“** (`0027@0.1`, 00:01:22:18–00:01:24:18, 2,0 s, Prio B) — **gestrichen (Nutzer, 2026-12-04):** nicht im Video, nicht exportieren; Konfiguration bleibt als Entwurf (`status: rejected`).
 - *Szene:* Infotafel mit Storchenskelett, Kamera schwenkt nach ≈ 1,1 s zu den Gläsern. *Idee:* Museums-Anmerkung — oranger Punkt auf dem Brustkorb, feine Linie, Beschriftung „Storch, von innen.“; Punkt/Linie verlassen das Bild mit dem Schwenk, der Satz bleibt kurz länger. *Wirkung:* edukativ mit Augenzwinkern, verbindet den Storchen-Faden (P1/P3) ohne Sprechertext. *Position:* Punkt (845, 270), Text (1000, 300), 72 px. **Ausnahme §12.1:** dunkle Schrift mit hellem Halo, weil der Untergrund eine weiße Tafel ist (Ivory wäre unsichtbar). *Ton:* kleiner Akzentton + Luft. *Technik:* `pin` + `phrase` (`tone: deep`), Tracking mit dem Schwenk. **Runde 2 — „Euiii!“ des Kindes:** technisch problemlos, denn der Ruf ist Originalton von Clip 0027 und liegt in CapCut ohnehin unter dem Effekt; er gehört nicht ins Overlay. Umsetzung: an dieser Stelle Originalton **nicht absenken** (auch nicht durch Musik/Voice-over), Effekt-SFX im Mix leise darunter. Claude analysiert keinen Ton und kann die genaue Lage des Rufs nicht selbst bestimmen: im Prüfvideo Runde 2 läuft der Originalton hier mit voller Lautstärke und 2 s längerem Nachlauf. Liegt der Ruf außerhalb des geschnittenen Abschnitts, nennt der Nutzer die Sekunde im Rohclip; dann wird er als eigener Ton-Clip ausgeschnitten (ffmpeg, ohne Analyse) und an den Inhalt-Anker gelegt. *Wiederverwendbar:* Beschriftungs-Pin für Exponate, Tafeln, Sehenswürdigkeiten.
 
 **06 · M29 (vorher M12) Frösche „Froschchor“** (`0034@1.93`, 00:01:38:11–00:01:40:17, 2,2 s, Prio A) — *Runde 2*
@@ -84,6 +86,19 @@ Rückmeldung des Nutzers zum Prüfvideo Runde 1 (Nummern = Prüfvideo):
 
 **Technische QA Runde 2** (Einzelbilder aus dem Prüfvideo, kein Hören): Ringe treffen die Frösche über den ganzen Schwenk; Noten im ersten Versuch zu weit ins helle Schilf und eine Note über den Fröschen → Wege verkürzt, 80 px, vierte Note unter das Blatt; Herzen im ersten Versuch zu klein und auf dem Horn → rechts daneben auf den Sand, 70–124 px. Töne: Pegel/Länge gemessen (−14 dBFS Spitze), Tonhöhe der Quaks/Grunzer per Autokorrelation des eigenen synthetischen Signals geprüft; **gehört hat sie nur der Nutzer.**
 
+## Beurteilung 2 und Runde 3 (2026-12-04)
+
+| Nr. | Urteil | Umsetzung Runde 3 |
+|---|---|---|
+| 04, 15 | vollständig freigegeben | `approved`, nicht neu gerendert |
+| 05 | streichen | `rejected`, kein Export, Entwurf bleibt |
+| 06 | Bild/Tempo/Timing gut, Ton klingt nicht nach Frosch | Bild unverändert; Ton = fünf Rufe einer **echten Aufnahme** (BigSoundBank #0819 „One frog“, CC0), Frames 4 · 11 · 17 · 24 · 34 wie bisher, Tonhöhe je Ruf leicht verschoben (+1 · +3 · 0 · +4 · −3 Halbtöne, das letzte tiefer und länger) |
+| 07 | Wasser und Erfolgsklang gefallen nicht; drei Varianten erlaubt | derselbe **echte Platscher** (BigSoundBank #1531, CC0) auf dem Schwanzschlag + Akzent **A** echte Harfen-Welle (Mixkit) · **B** kurzer leiser Applaus einer kleinen Gruppe (BigSoundBank #0812, CC0) · **C** weicher Chor-Schimmer (Mixkit); Akzente auf gleiche Lautheit gebracht (RMS ≈ −36 bis −39 dBFS), damit der Vergleich fair ist. Im Prüfvideo als 07A/07B/07C mit derselben Szene hintereinander |
+| 13 | nur Tracking der „(( ))“ verbessern | 7 Hand-Keyframes aus Einzelbildern (Platte wandert ≈ 220 px nach unten), Breite wächst mit der Perspektive (`w` 190 → `wEnd` 232); Text/Stil/Ton unverändert |
+| 14 | klar erkennbares Schweine-„Oink“ | zwei kurze Laute aus einer **echten Aufnahme** (Mixkit „Pig grunting“), Luftzug leiser; Bild/Timing unverändert |
+
+Auswahl der Ausschnitte nur über die Pegel-Hüllkurve (Einsatz, Länge, Abstand zum Grundrauschen) — **ob es nach Frosch/Schwein klingt, beurteilt der Nutzer.** Herkunft und Lizenz aller externen Klänge: `scripts/playful/sfx_library.json`.
+
 ## Empfehlungen an Sprechertext und Schnitt (nichts davon ist umgesetzt — Nutzerentscheid)
 
 1. **P9:** „eilig“-Fassung behalten (Ironie mit Effekt 14), Einsatz ≈ 1 s später sprechen (s. o.). Variante „Chef“ bleibt in `narration_scenes.json`.
@@ -105,10 +120,10 @@ Automatisch erzeugt von `scripts/playful/fx_batch.py naturoparc table` aus Entwu
 | 01 | Marker 27 | Parkplatz: Los geht's | Animation + SFX (freigegeben) | `0004@2.27` | 00:00:35:26 | 2.00 s (60 F) | 10 | `naturoparc-overlay-01_los-gehts` | – | approved |
 | 02 | Marker 05 | Schildkröte: Ausgebucht | Animation + SFX | `0014@29.03` | 00:00:54:01 | 2.20 s (66 F) | 16 | `naturoparc-overlay-02_ausgebucht` | A | approved |
 | 03 | Marker 06 | Koi-Fütterung | kein Effekt | `0017@0.0` | 00:01:03:23 | – | 19 | – | – | none |
-| 04 | Marker 07 | Wassertropfen-Schild: Trinkpause | Animation + SFX | `0021@2.6` | 00:01:11:24 | 2.13 s (64 F) | 21 | `naturoparc-overlay-04_tropfen` | C | draft |
-| 05 | Marker 10 | Forscherwand: Storch, von innen | Animation + SFX | `0027@0.1` | 00:01:22:18 | 2.00 s (60 F) | 24 | `naturoparc-overlay-05_storch-von-innen` | B | draft |
+| 04 | Marker 07 | Wassertropfen-Schild: Trinkpause | Animation + SFX | `0021@2.6` | 00:01:11:24 | 2.13 s (64 F) | 21 | `naturoparc-overlay-04_tropfen` | C | approved |
+| 05 | Marker 10 | Forscherwand: Storch, von innen | Animation + SFX | `0027@0.1` | 00:01:22:18 | 2.00 s (60 F) | 24 | `naturoparc-overlay-05_storch-von-innen` | B | rejected |
 | 06 | Marker 29 | Frösche: Froschchor | Animation + SFX | `0034@1.93` | 00:01:38:11 | 2.20 s (66 F) | 29 | `naturoparc-overlay-06_froschchor` | A | draft |
-| 07 | Marker 13 | Otter: Wasser + Glanzklang | nur SFX | `0037@3.1` | 00:01:47:05 | 1.20 s (36 F) | 32 | `naturoparc-overlay-07_otter-belohnung` | B | draft |
+| 07 | Marker 13 | Otter: Wasser + Wow (3 Klangvarianten) | nur SFX | `0037@3.1` | 00:01:47:05 | 1.20 s (36 F) | 32 | `naturoparc-overlay-07_otter-belohnung` | B | draft |
 | 08 | Marker 14 | Storchennest: Abflug | Animation + SFX | `0039@73.97` | 00:01:56:12 | 1.20 s (36 F) | 35 | `naturoparc-overlay-08_storch-abflug` | A | draft |
 | 09 | Marker 23 | Schwarze Schwäne: Frisur sitzt | Animation + SFX | `0041@19.57` | 00:02:01:04 | 2.00 s (60 F) | 36 | `naturoparc-overlay-09_frisur-sitzt` | B | approved |
 | 10 | Marker 15 | Enten im Bach | kein Effekt | `0042@3.0` | 00:02:04:12 | – | 37 | – | – | none |
@@ -116,5 +131,5 @@ Automatisch erzeugt von `scripts/playful/fx_batch.py naturoparc table` aus Entwu
 | 12 | Marker 25 | Sinnespfad: tasten (barfuß) | Animation + SFX | `0044@8.47` | 00:02:17:06 | 1.60 s (48 F) | 40 | `naturoparc-overlay-12_tasten` | A | approved |
 | 13 | Marker 18 | Wackelbrücke: Achtung, wackelig! | Animation + SFX | `0052@9.7` | 00:02:22:18 | 1.80 s (54 F) | 43 | `naturoparc-overlay-13_wackelig` | A | draft |
 | 14 | Marker 22 | Schwein: eilig (+ Grunzen) | Animation + SFX | `0053@17.27` | 00:02:30:12 | 1.20 s (36 F) | 46 | `naturoparc-overlay-14_eilig` | B | draft |
-| 15 | Marker 26 | Ziege: Herzen beim Kraulen | Animation + SFX | `0054@1.6` | 00:02:36:14 | 2.00 s (60 F) | 48 | `naturoparc-overlay-15_herzen` | B | draft |
+| 15 | Marker 26 | Ziege: Herzen beim Kraulen | Animation + SFX | `0054@1.6` | 00:02:36:14 | 2.00 s (60 F) | 48 | `naturoparc-overlay-15_herzen` | B | approved |
 <!-- fx_batch:end -->

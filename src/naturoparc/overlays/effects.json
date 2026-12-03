@@ -78,7 +78,7 @@
       "kind": "animation",
       "anchor": "0021@2.6",
       "duration": 64,
-      "status": "draft",
+      "status": "approved",
       "priority": "C",
       "idea": "Ein Tropfen fällt genau in den gemalten Tropfen des Schilds, Wellenringe laufen über das Schild hinaus — das Schild wird kurz zu Wasser. Leiser Übergang ohne Text. Runde 2: nach dem Aufprall „Trinkpause.“ neben dem Schild (Wunsch des Nutzers).",
       "track": [[0, 0, 0], [64, -17, 12]],
@@ -116,7 +116,7 @@
           [27, "pluck", [659.25, 0.4, 0.14]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: gut; kurzen Text „Trinkpause“ ergänzen."
+      "feedback": "Nutzer-Review 2026-12-03: gut; kurzen Text „Trinkpause“ ergänzen. | Nutzer-Review 2 (2026-12-04): vollständig freigegeben."
     },
     {
       "id": "fx05",
@@ -126,7 +126,7 @@
       "kind": "animation",
       "anchor": "0027@0.1",
       "duration": 60,
-      "status": "draft",
+      "status": "rejected",
       "priority": "B",
       "idea": "Museums-Anmerkung: oranger Punkt auf dem Storchenskelett, feine Linie, Beschriftung „Storch, von innen.“ — greift den Storchen-Faden (P1/P3) auf, ohne Sprechertext. Dunkle Schrift mit hellem Halo (Ausnahme §12.1: weiße Infotafel).",
       "elements": [
@@ -159,7 +159,7 @@
           [4, "air", [0.35, 1600, 0.12]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: gut; prüfen, ob das „Euiii!“ des Kindes aus dem Originalton hörbar eingebunden werden kann.",
+      "feedback": "Nutzer-Review 2026-12-03: gut; prüfen, ob das „Euiii!“ des Kindes aus dem Originalton hörbar eingebunden werden kann. | Nutzer-Review 2 (2026-12-04): vollständig streichen, nicht exportieren; Entwurf bleibt erhalten, im aktuellen Video nicht verwenden.",
       "review": {
         "clipVolume": 1.0,
         "post": 2.0
@@ -190,42 +190,76 @@
       "sfx": {
         "seed": 11,
         "length": 2.4,
+        "source": "echte Aufnahme: BigSoundBank #0819 „One frog“ (CC0), fünf Rufe, je leicht in der Tonhöhe verschoben (Runde 2: synthetisches croak, abgelehnt)",
         "events": [
-          [4, "croak", [205, 0.75, 0.18, -0.06]],
-          [11, "croak", [235, 0.7, 0.16, -0.05]],
-          [17, "croak", [190, 0.8, 0.2, -0.08]],
-          [24, "croak", [255, 0.7, 0.15, -0.04]],
-          [34, "croak", [150, 0.9, 0.3, -0.15]]
+          [4, "sample", ["bsb-0819-one-frog", 8.44, 0.3, 0.85, 1, 0.004, 0.04, 120]],
+          [11, "sample", ["bsb-0819-one-frog", 8.78, 0.31, 0.8, 3, 0.004, 0.04, 120]],
+          [17, "sample", ["bsb-0819-one-frog", 9.12, 0.28, 0.9, 0, 0.004, 0.04, 120]],
+          [24, "sample", ["bsb-0819-one-frog", 6.37, 0.31, 0.8, 4, 0.004, 0.04, 120]],
+          [34, "sample", ["bsb-0819-one-frog", 7.6, 0.34, 1.0, -3, 0.004, 0.06, 120]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: Marker neu gesetzt (≈00:01:38:11, jetzt Marker 29); ca. fünf Frösche in Bildmitte; fünf rhythmisch-melodische „Quak“, Bild exakt an den Fröschen und synchron zum Ton.",
+      "feedback": "Nutzer-Review 2026-12-03: Marker neu gesetzt (≈00:01:38:11, jetzt Marker 29); ca. fünf Frösche in Bildmitte; fünf rhythmisch-melodische „Quak“, Bild exakt an den Fröschen und synchron zum Ton. | Nutzer-Review 2 (2026-12-04): Bild, Reihenfolge, Tempo, Timing gut; nur der Ton überzeugt nicht (klingt nicht nach Frosch) → fünf natürliche, erkennbare Froschlaute, leicht verschiedene Tonhöhe, keine Synthesizer.",
       "track": [[0, 0, 0], [14, 28, 10], [29, 62, 24], [44, 78, 28], [66, 85, 24]]
     },
     {
       "id": "fx07",
       "marker": "Marker 13",
       "name": "otter-belohnung",
-      "title": "Otter: Wasser + Glanzklang",
+      "title": "Otter: Wasser + Wow (3 Klangvarianten)",
       "kind": "sfx",
       "anchor": "0037@3.1",
       "after": "0035@14.9",
       "duration": 36,
       "status": "draft",
       "priority": "B",
-      "idea": "Belohnung für die Geduld, nur Ton (das Bild gehört dem Otter): natürlicher kleiner Platscher genau auf dem Schwanzschlag mit ein paar Tropfen, darüber ein leiser gläserner Glanzklang (drei weiche Glockentöne E–H–E, aufsteigend) auf einem sanften Luftschwell. Kein Applaus, keine Fanfare.",
+      "idea": "Belohnung für die Geduld, nur Ton (das Bild gehört dem Otter). Runde 3: echte Aufnahmen statt Synthese — derselbe natürliche Platscher genau auf dem Schwanzschlag, danach je Variante ein anderer kurzer Wow-Akzent (A Harfe, B leiser Applaus, C Chor-Schimmer). Der Nutzer wählt eine; sie wird dann nach „sfx“ übernommen.",
       "elements": [],
-      "sfx": {
-        "seed": 13,
-        "length": 2.2,
-        "events": [
-          [0, "splash", [0.85, 0.45]],
-          [2, "air", [0.9, 2000, 0.1]],
-          [6, "chime", [659.25, 0.32, 1.4]],
-          [10, "chime", [987.77, 0.26, 1.3]],
-          [14, "chime", [1318.51, 0.2, 1.2]]
-        ]
-      },
-      "feedback": "Nutzer-Review 2026-12-03: bisheriger Effekt gefällt nicht; hochwertiger, natürlicher Wasser-/Wow-Moment als kleine Belohnung, nicht kitschig."
+      "feedback": "Nutzer-Review 2026-12-03: bisheriger Effekt gefällt nicht; hochwertiger, natürlicher Wasser-/Wow-Moment als kleine Belohnung, nicht kitschig. | Nutzer-Review 2 (2026-12-04): Wasser und Erfolgsklang gefallen beide nicht; Sound komplett neu: realistisches Wasser + kurzer hochwertiger Wow-/Erfolgsmoment, überraschend, emotional, nicht kindisch/kitschig, keine künstlichen Glocken; ausnahmsweise drei Varianten zum Vergleich; Otter bleibt visuell im Mittelpunkt.",
+      "sfxVariants": [
+        {
+          "key": "a",
+          "label": "Platscher + Harfe",
+          "note": "Echter Platscher (BigSoundBank, CC0) + echte Harfen-Welle (Mixkit): ruhig, elegant, „Belohnung“.",
+          "sfx": {
+            "seed": 13,
+            "length": 2.6,
+            "events": [
+              [0, "sample", ["bsb-1531-splash-small-3", 0.0, 1.3, 0.9, 0, 0.003, 0.3, 60]],
+              [5, "sample", ["mixkit-3062-harp-sweep", 0.0, 2.0, 1.0, 0, 0.01, 0.45, 0]]
+            ]
+          }
+        },
+        {
+          "key": "b",
+          "label": "Platscher + leiser Applaus",
+          "note": "Echter Platscher + kurzer, leiser Applaus einer kleinen Gruppe (BigSoundBank, CC0), sanft eingeblendet: Publikum freut sich mit.",
+          "sfx": {
+            "seed": 13,
+            "length": 2.6,
+            "events": [
+              [0, "sample", ["bsb-1531-splash-small-3", 0.0, 1.3, 0.9, 0, 0.003, 0.3, 60]],
+              [8, "sample", ["bsb-0812-applause-small", 0.5, 2.1, 1.0, 0, 0.35, 0.6, 0]]
+            ]
+          }
+        },
+        {
+          "key": "c",
+          "label": "Platscher + Chor-Schimmer",
+          "note": "Echter Platscher + kurzer, weicher Chor-„Aah“-Schimmer (Mixkit): filmischer Staun-Moment.",
+          "sfx": {
+            "seed": 13,
+            "length": 2.6,
+            "events": [
+              [0, "sample", ["bsb-1531-splash-small-3", 0.0, 1.3, 0.9, 0, 0.003, 0.3, 60]],
+              [5, "sample", ["mixkit-1463-choir-shine", 0.03, 2.0, 0.5, 0, 0.02, 0.45, 0]]
+            ]
+          }
+        }
+      ],
+      "review": {
+        "post": 1.6
+      }
     },
     {
       "id": "fx08",
@@ -389,16 +423,18 @@
       "duration": 54,
       "status": "draft",
       "priority": "A",
-      "idea": "Dritte Einlösung mit Dreh: die schwimmende Trittplatte bekommt Wackel-Bögen, und der Satz „Achtung, wackelig!“ balanciert selbst (gedämpftes Schaukeln), bis er steht. Liegt auf der Trittstein-Einstellung direkt nach dem Marker (Seg. 43), weil der Marker selbst 2 Frames vor dem Schnitt sitzt. Runde 2: „Achtung, wackelig!“ statt „Ganz ruhig…“ — benennt nur die Gefahr, verrät nicht, was danach passiert; „Balance gefragt!“ verworfen, weil P8 „balancieren“ schon sagt.",
+      "idea": "Dritte Einlösung mit Dreh: die schwimmende Trittplatte bekommt Wackel-Bögen, und der Satz „Achtung, wackelig!“ balanciert selbst (gedämpftes Schaukeln), bis er steht. Liegt auf der Trittstein-Einstellung direkt nach dem Marker (Seg. 43), weil der Marker selbst 2 Frames vor dem Schnitt sitzt. Runde 2: „Achtung, wackelig!“ statt „Ganz ruhig…“ — benennt nur die Gefahr, verrät nicht, was danach passiert; „Balance gefragt!“ verworfen, weil P8 „balancieren“ schon sagt. Runde 3: Bögen per Hand-Tracking (7 Keyframes aus Einzelbildern) auf der vorderen Trittplatte, Breite wächst mit der Perspektive (wEnd).",
       "elements": [
         {
           "type": "wobble",
-          "x": 668,
-          "y": 420,
-          "w": 200,
+          "x": 690,
+          "y": 336,
+          "w": 190,
           "h": 62,
           "at": 2,
-          "exitFrom": 44
+          "exitFrom": 44,
+          "wEnd": 232,
+          "track": [[0, 0, 0], [9, -15, 18], [18, -30, 54], [27, -24, 99], [36, -6, 144], [45, 24, 189], [54, 60, 219]]
         },
         {
           "type": "phrase",
@@ -426,7 +462,7 @@
           [18, "pluck", [440.0, 0.5, 0.2]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: „Ganz ruhig…“ gefällt nicht; kurzer humorvoller Text, Spannung ohne Spoiler."
+      "feedback": "Nutzer-Review 2026-12-03: „Ganz ruhig…“ gefällt nicht; kurzer humorvoller Text, Spannung ohne Spoiler. | Nutzer-Review 2 (2026-12-04): Text und Animation gut; nur die „(( ))“-Zeichen sollen auf derselben Trittplatte bleiben (mit der Kamera mitbewegen, Perspektive berücksichtigen)."
     },
     {
       "id": "fx14",
@@ -456,14 +492,15 @@
       ],
       "sfx": {
         "seed": 37,
-        "length": 1.3,
+        "length": 1.4,
+        "source": "echte Aufnahme: Mixkit „Pig grunting“ (#3, Mixkit SFX Free License), zwei kurze Laute (Runde 2: synthetisches grunt, abgelehnt)",
         "events": [
-          [2, "air", [0.35, 1600, 0.22]],
-          [3, "grunt", [0.85, 0.3, 90]],
-          [13, "grunt", [0.6, 0.2, 101]]
+          [2, "air", [0.35, 1600, 0.12]],
+          [3, "sample", ["mixkit-0003-pig-grunting", 8.51, 0.36, 0.9, 0, 0.004, 0.05, 0]],
+          [14, "sample", ["mixkit-0003-pig-grunting", 8.89, 0.52, 0.75, 0, 0.004, 0.08, 0]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: Tempo-Linien bleiben; natürliches, nicht zu lautes Schweinegrunzen ergänzen."
+      "feedback": "Nutzer-Review 2026-12-03: Tempo-Linien bleiben; natürliches, nicht zu lautes Schweinegrunzen ergänzen. | Nutzer-Review 2 (2026-12-04): Bild bleibt; Ton soll eindeutig ein typisches, humorvolles Schweine-„Oink“ sein, kein abstraktes/schwer erkennbares Grunzen; echte Aufnahme erlaubt."
     },
     {
       "id": "fx15",
@@ -473,7 +510,7 @@
       "kind": "animation",
       "anchor": "0054@1.6",
       "duration": 60,
-      "status": "draft",
+      "status": "approved",
       "priority": "B",
       "idea": "Die Ziege genießt das Kraulen: drei kleine Herzen steigen sanft neben ihrem Kopf auf (zwei Elfenbein, das mittlere größere in Orange), leichtes Schaukeln, dann ausblenden. Kein Text. Ton: drei sehr leise Glockentöne C–E–G auf einem weichen Luftschwell.",
       "elements": [
@@ -496,7 +533,7 @@
           [19, "chime", [783.99, 0.2, 1.1]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: Text vollständig entfernen; liebevolle, kurze Animation (z. B. aufsteigende Herzen), warm, nicht kitschig."
+      "feedback": "Nutzer-Review 2026-12-03: Text vollständig entfernen; liebevolle, kurze Animation (z. B. aufsteigende Herzen), warm, nicht kitschig. | Nutzer-Review 2 (2026-12-04): vollständig freigegeben."
     }
   ]
 }
