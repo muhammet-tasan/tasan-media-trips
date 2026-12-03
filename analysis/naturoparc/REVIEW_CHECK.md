@@ -381,7 +381,7 @@ Nutzer: Entwurf gefällt grundsätzlich; jede Rezension standardmäßig 1 s (30 
 
 Lesefenster = Haltezeit − ca. 0,75 s (Zitat einblenden, Ausblendung). Alle unter 20 Z/s (übliche Obergrenze für Untertitel), aber knapper als v2 (~16 Z/s); dazu kommt der Überschrift-Vorlauf von 1,3 s. Falls ein Zitat im Studio zu kurz wirkt: nur diesen Abschnitt über `dauer` verlängern.
 
-**Export vorbereitet, nicht ausgeführt:** `scripts/review-check/export.py` (`mp4` deckend mit Footage 4K · `alpha` transparentes Overlay ProRes 4444 · `alpha-test` · `check`). **Alpha-Test gerendert** (nur Abschnitt 1, Frames 150–364): `out/naturoparc/review-check/ReviewCheck-NaturOparC-Transparent_alpha-test.mov` — ProRes 4444 (Profil 4), `yuva444p12le`, 1920×1080, 30 fps, 7,17 s, ohne Ton, 642 MB; Alpha 0…255, Bild 120: 18 % deckend (Karte, Überschrift), 82 % weich (Schatten, Abdunklung, Vignette). Keine Farbraum-Kennzeichnung im ProRes. In CapCut zu prüfen: Hintergrund durchsichtig, Kartenkanten sauber, Schatten und Abdunklung ohne Rand/Stufen, Namensmaske weich, Kartenfarbe wie im Studio.
+**Export vorbereitet, nicht ausgeführt:** `scripts/review-check/export.py` (`mp4` deckend mit Footage 4K · `alpha` transparentes Overlay ProRes 4444 · `alpha-test` · `check`). **Alpha-Test gerendert** (nur Abschnitt 1, Frames 150–364): `out/naturoparc/review-check/ReviewCheck-NaturOparC-Transparent_alpha-test.mov` (gelöscht 2026-12-03) — ProRes 4444 (Profil 4), `yuva444p12le`, 1920×1080, 30 fps, 7,17 s, ohne Ton, 642 MB; Alpha 0…255, Bild 120: 18 % deckend (Karte, Überschrift), 82 % weich (Schatten, Abdunklung, Vignette). Keine Farbraum-Kennzeichnung im ProRes. In CapCut zu prüfen: Hintergrund durchsichtig, Kartenkanten sauber, Schatten und Abdunklung ohne Rand/Stufen, Namensmaske weich, Kartenfarbe wie im Studio.
 
 ### 14.11 Entwurf v4 — transparent, ohne Fazit, modular exportierbar (2026-12-02)
 Nutzer: Fazit vollständig entfernen; nur noch die transparente Version (Footage, Hintergrundeffekte, Voice-over, Musik, Abmischung in CapCut); Exporte optimieren; modular exportieren; Timing und Gestaltung unverändert.
@@ -399,7 +399,7 @@ Nutzer: Fazit vollständig entfernen; nur noch die transparente Version (Footage
 | 5 Beim Preis scheiden sich die Geister | 1044–1269 (221 + 5 Frames Ausblendung = 7,53 s) | 226 = 7,53 s |
 
 - **Szenen aus §14.3** sind nur noch Vorschläge für den Schnitt in CapCut.
-- **Export:** siehe `docs/REMOTION_LIBRARY.md` (Formatvergleich) und `scripts/review-check/export.py`; Testdateien: `out/naturoparc/review-check/naturoparc-review-check_00-intro_1080p.mov`, `…_01-am-schoensten-mit-kleinen-kindern_1080p.mov` (ProRes 4444, 8-Bit-Alpha, bt709) und `…/vergleich/…_1080p_vp9.webm`. CapCut-Test offen.
+- **Export:** siehe `docs/REMOTION_LIBRARY.md` (Formatvergleich) und `scripts/review-check/export.py`; Testdateien: `out/naturoparc/review-check/naturoparc-review-check_00-intro_1080p.mov`, `…_01-am-schoensten-mit-kleinen-kindern_1080p.mov` (ProRes 4444, 8-Bit-Alpha, bt709) und `…/vergleich/…_1080p_vp9.webm`. CapCut-Test mit ProRes bestanden; Testdateien gelöscht 2026-12-03, finale Dateien §14.12.
 - **Hinweis Lesbarkeit:** Ohne die frühere Abdunklung hängt die Lesbarkeit der weißen Überschrift auf hellem Footage vom Textschatten ab — in CapCut ggf. Clip abdunkeln oder dunkler wählen (gestalterische Frage für die Freigabe).
 
 ### 14.12 Finaler Export (2026-12-02)
