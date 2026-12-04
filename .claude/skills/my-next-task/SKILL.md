@@ -35,7 +35,7 @@ Process navigator: the user should never have to work out which step is due. Wor
 - S8: creative effect phase via `/my-playful-animation` (batch): `marker_check.py` → all effects as config in `src/<slug>/overlays/effects.json` → `python3 scripts/playful/fx_batch.py <slug> all` → one joint review reel → fix only what the user flags → `fx_batch.py <slug> export <ids>`; text/pause/cut recommendations documented, never silent text changes (standards §17).
 - S9: after recording: read voice-over clip positions from the draft, adapt graphic durations (Route Check `timing`, Review Check `voiceOverDauer`), re-render; `fx_batch.py <slug> table` shows whether effects still sit on their content.
 - S11: `python3 scripts/music-cut/music_cut.py recommend <slug> --md analysis/<slug>/MUSIC_CUT.md`, then weigh every row against picture content, motion, narration and dramaturgy before showing the user the useful ones (standards §16).
-- S12: `timeline_sync.py` → `marker_check.py` → `fx_batch.py <slug> table` (new insertion times, no re-render) + rhythmic/music-dependent effects (standards §17.5/§17.8).
+- S12: **manual user step in CapCut (since 2026-12-05)** — never pick it as a Claude task; only remind the user and wait for "S12 done". On explicit request only: `timeline_sync.py` → `marker_check.py` → `fx_batch.py <slug> table` (standards §17.8).
 - S15: three variants for title/thumbnail/description, chapters. S16: `/my-retrospective`.
 
 ## Rules
