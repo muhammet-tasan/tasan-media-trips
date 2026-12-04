@@ -49,3 +49,6 @@ public/_footage/
 
 # External SFX downloads (scripts/playful/sfx_fetch.py; licences in scripts/playful/sfx_library.json) - not redistributed via the public repo
 sfx-library/
+
+# Thumbnail source stills from family footage (scripts/thumbnail/frames.py --publish), never commit
+public/_thumbnail/

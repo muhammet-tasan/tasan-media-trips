@@ -4,13 +4,13 @@ Sammlung von Erkenntnissen, Tipps und Tricks, die in jedem Video dazukommen. Wir
 
 Format: `- **Learning** — Warum/Wie. *(Quelle, Datum · Stufe)*`
 
-## Schnitt & Dramaturgie (Story Cut S2–S4, Music Cut S10)
+## Schnitt & Dramaturgie (Story Cut S2–S4, Music Cut S11)
 - **Starke, schnelle Tiermomente als Hook, nicht der lange Aufstieg** — der stärkste Bewegungsmoment soll nicht vor der Geschichte „verbraucht“ werden. *(NaturOparC, 2026-11-23 · S3)*
 - **Keine starren Sekundenregeln pro Einstellung** — Länge nach Inhalt/Handlung; ruhige Aufnahmen nur so lange, wie sie interessant bleiben. *(PRODUCTION_STANDARDS §5 · S3)*
 - **Rohschnitt kommt vom Nutzer, Review von Claude** — kreative Auswahl bleibt beim Nutzer; Claude findet übersehene Szenen und zeitbasierte Schwächen. *(2026-11-24 · S2/S3)*
 - **Schätzungen aus 2-s-Standbildern sind nicht bildgenau** — Zeitangaben als ±1–2 s behandeln; für schnelle Momente dichtere Frames (0,5 s) ziehen (so wurde ein Otter gefunden, der in 2-s-Bildern unsichtbar war). *(NaturOparC · S1/S3)*
 
-## Erzählung & Voice-over (S7/S8; bis 2026-12-02 S4/S5)
+## Erzählung & Voice-over (S7 Erzählung, S9 Aufnahme; bis 2026-12-02 S4/S5)
 - **Voice-over beschreibt nicht, was man sieht** — „hier sehen wir ein altes Auto“ ist schlecht; besser: warum es wichtig ist + praktische Besucher-Info. *(Mulhouse · S4)*
 - **Erst Schnitt, dann Erzählung, dann Grafiken** — Grafikdauer folgt dem Sprechtext, nicht umgekehrt. *(Mulhouse RouteCheck: von 8 s auf 16 s gewachsen, weil 8 s die Inhalte nicht trugen · S6)*
 - **Erzählfäden statt Einzelkommentare:** eine Frage früh stellen und an späterer Stelle auflösen (NaturOparC: Gründung „für den Storch“ → 9 Paare 1976 → leeres Nest = Zugzeit + Besuchstipp) hält Zuschauer und macht aus einer scheinbaren Enttäuschung im Bild eine Information. Themen, die schon der Review Check sagt, im Hauptteil nicht doppeln. *(NaturOparC · S7)*
@@ -116,7 +116,7 @@ Stil und Regeln: `docs/PRODUCTION_STANDARDS.md` §12 (aus sechs Iterationen V1�
 - **Weniger ist hochwertiger:** Beim Flug zum Wasserzeichen wählte der Nutzer die kürzere Bewegung (42 statt 54 Frames) mit gerader Bahn (bahn 0) und halbierter Bewegungsunschärfe statt der gekrümmten Bahn mit starken Effekten — komplexere Bahnen und stärkere Effekte sind nicht automatisch hochwertiger; mit der einfacheren Fassung beginnen und Effekte nur bei sichtbarem Mehrwert steigern. *(2026-12-01 · S7)*
 - **Abgeschnittener Glint im alten Intro = Crop-Rechteck** (20 px Feather, `overflow: hidden`), nicht das Licht selbst; weiche Abdunklung als vollflächiger Radialverlauf, der vor seinem Rand auf 0 läuft (Smootherstep-Stopps), zeigt weder Kante noch Banding. *(2026-11-30 · S7)*
 
-## Ton & Musik (S9/S10 Musik; Mix-Stufe S13 am 2026-12-05 gestrichen; bis 2026-12-02 S10)
+## Ton & Musik (S10 Musik, S11 Music Cut; Mix-Stufe am 2026-12-05 dauerhaft gestrichen; bis 2026-12-02 S10)
 - **Beat-Erkennung nur auf < 2 kHz** — Spectral Flux über alle Frequenzen rastete bei „Elegant Travel Background“ (100 BPM) auf den Offbeat-Hi-Hats ein (Median 290 ms neben CapCuts Beat-Raster); auf Bass/Mitten (< 2 kHz) stimmten 92 % der Beats auf ±50 ms (Median 19 ms). Tempo aus der Steigung des Beat-Rasters, nicht aus dem Median der Abstände (Frame-Quantisierung). *(Music Cut, 2026-12-02 · S10)*
 - **CapCut speichert Musikdatei und eigene Beat-Analyse im Entwurf** — `materials.audios[].path` (Cache `…/Cache/music/<hash>.mp3`), `materials.beats[].ai_beats.beats_path` (`.beat` = JSON `{"time": [ms…]}`), Quell-Offset und Timeline-Position im Audio-Segment → Music Cut ohne Export und ohne Nachfrage nach der Datei; CapCuts Raster dient als Gegenprobe. *(2026-12-02 · S9/S10)*
 - **Remotions ffmpeg hat keine Raw-PCM-Muxer** (`f32le`/`s16le` fehlen) → zum Analysieren als temporäre 16-Bit-WAV dekodieren; numpy reicht für BPM/Beats/Abschnitte, librosa/scipy sind nicht nötig. *(2026-12-02 · S10)*
@@ -136,6 +136,14 @@ Stil und Regeln: `docs/PRODUCTION_STANDARDS.md` §12 (aus sechs Iterationen V1�
 - **Besucherfragen über Kandidaten-Scoring wählen** — 8–12 Kandidaten nach 8 Kriterien (u. a. Material-Bezug) bewerten; eine Rezension, die nur Tiere aufzählt, informiert über das Erlebnis zu wenig; Wetter war bei NaturOparC das konsistenteste Praxis-Lob (Schatten, auch bei 36 °C mit Kleinkind), Regen kaum belegt. *(NaturOparC v2, 2026-12-02 · S0/S8)*
 - **Besucherfragen aus der Kritik ableiten, Zitate aus der Mitte wählen** — die entscheidungsrelevanten Fragen stecken in den wiederkehrenden Enttäuschungen (Preis, wenige Tiere, Dauer, Sprache), die aussagekräftigsten Zitate oft in 3–4-★-Rezensionen („schön, aber …“), nicht in polemischen 1-★- oder inhaltsleeren 5-★-Texten. Für ein deutschsprachiges Publikum ist „nur auf Französisch“ eine echte Entscheidungsinfo, die keine offizielle Quelle nennt. *(NaturOparC, 2026-12-01 · S0/S8)*
 
+## Thumbnail & Veröffentlichung (S13)
+- **Thumbnail-Kandidaten breit suchen, nicht nur im Hook:** das stärkste NaturOparC-Motiv (Stör mit Blick in die Kamera, Aquarium-Tunnel) war zwar Hook-Material, die beste Einzelaufnahme lag aber 2 s neben der Hook-Stelle; die Schildkröten-„Warteschlange“ (0014 @ 0,8 s) stand nirgends in den Notizen. Burst von 0,4 s um jeden Kandidaten + Schärfewert findet das schärfste Bild ohne Sichtung jedes Frames. *(NaturOparC · S13, 2026-12-05)*
+- **Schärfewerte nur innerhalb einer Motivgruppe vergleichen:** Unterwasseraufnahmen liegen um Faktor 30–50 unter Landaufnahmen und sind trotzdem die stärksten Motive. *(NaturOparC · S13)*
+- **Feedgrösse entscheidet:** eine 4er-Reihe kleiner Kreise war bei 168 px unlesbar, als 2×2-Tafel mit grosser Überschrift klar; dünne Nummernkreise verschwanden, gefüllte „Ticket“-Marken lesen sich. Kleine Signaturen (Ortsring 90 px) wirken im Feed wie ein Bildfehler → nur einsetzen, wo sie gross Teil der Gestaltung sind. *(NaturOparC · S13)*
+- **Remotions ffmpeg hat keinen `select`-Filter** → Frames im Burst über die Ausgaberate (`-r`) ausdünnen. *(NaturOparC · S13)*
+- **4K-Thumbnails sind klein:** 3840×2160-JPG q92 = 1–2 MB, also auch unter der alten 2-MB-Grenze; YouTube empfiehlt seit 2026 3840×2160, Limit 50 MB. *(Recherche 2026-12-05)*
+- **A/B-Test zählt Wiedergabezeit, nicht Klicks** — ein Thumbnail „gewinnt“ nur, wenn das Video sein Versprechen hält; Varianten müssen sich deutlich unterscheiden, sonst bleibt der Test ohne Ergebnis. *(YouTube Help, 2026-12-05)*
+
 ## Privatsphäre (alle Stufen)
 - **Gesichter sind nicht verboten** (fremde wie eigene, besonders von weitem oder kurz). Nur längere Nahaufnahmen der Familie vermeiden; Fokus auf Tätigkeit/Erlebnis. Nie als „nicht erlaubt“ begründen oder Szenen allein deswegen löschen/ersetzen. *(Nutzerklarstellung 2026-11-27 · PRODUCTION_STANDARDS §2 · S3/S11)*
 
@@ -145,7 +153,7 @@ Stil und Regeln: `docs/PRODUCTION_STANDARDS.md` §12 (aus sechs Iterationen V1�
 - **Ehrlich „nicht bestätigt“ sagen** (z. B. Tierart bei großer Entfernung) statt raten. *(NaturOparC · S1)*
 
 ## Werkzeuge & Prozess
-- **Produktionsreihenfolge S1–S16 mit zwei Schnittphasen** (Story Cut → Erzählung → Musik → Music Cut → Effekte): Effekte und Musik-Synchronisation hängen an stabilen Timecodes, Grafikdauern am Sprechtext — deshalb erst Struktur, dann Erzählung, dann Musik, dann Effekte. Begründung und Abhängigkeiten: `docs/PRODUCTION_PROCESS.md`. *(Nutzervorgabe + Prüfung, 2026-12-02 · alle Stufen)*
+- **Produktionsreihenfolge mit zwei Schnittphasen** (eingeführt als S1–S16, seit 2026-12-05 S1–S14) (Story Cut → Erzählung → Musik → Music Cut → Effekte): Effekte und Musik-Synchronisation hängen an stabilen Timecodes, Grafikdauern am Sprechtext — deshalb erst Struktur, dann Erzählung, dann Musik, dann Effekte. Begründung und Abhängigkeiten: `docs/PRODUCTION_PROCESS.md`. *(Nutzervorgabe + Prüfung, 2026-12-02 · alle Stufen)*
 - **Hilfsskripte: erst rechnen, dann schreiben** — `open(p, 'w').write(f(text))` leert die Datei, bevor `f` scheitert; so ging am 2026-12-02 beinahe eine fremde, nicht committete Änderung verloren (wiederhergestellt aus `~/.claude/file-history/<session>/` + dem Edit-Skript der anderen Session). Bei geteilten Dateien Ergebnis vollständig berechnen, nur bei Erfolg schreiben, Zeilenenden (CRLF) erhalten. Ersetzungen idempotent halten: enthält der neue Text den alten, verdoppelt ein zweiter Lauf die Einfügung (passiert in derselben Session, korrigiert). *(2026-12-02 · alle Stufen)*
 - **Inhalt vor Feinschliff** — in Video 2 entstanden Route Check, Markenintro und die erste Playful-Animation (6 Iterationen) früh, während Reise-Infos (kein `TRIP_INFO.md`), Erzählung und Videoabschluss fehlten; das Overlay hängt zudem an einem Timecode, der sich mit jeder Schnittänderung verschiebt. Seitdem: Meilenstein „inhaltlich vollständige Fassung“ vor S9 Feinschliff, Prioritätsregeln in `PRODUCTION_PROCESS.md`, S0 Besucheranalyse am Anfang. Was nicht vom Schnitt abhängt (Recherche, Route Check, Kanal-Bausteine), darf früh laufen. *(NaturOparC, 2026-12-01 · alle Stufen)*
 - **Arbeitsstil:** Analyse gründlich, aber intern; im Chat nur die eine Schnittanleitung als Tabelle (Timecode | Szene | Änderung | Dauer | Priorität), ohne Kürzel und Zeilenverweise, mit vollständigem Dateinamen + Start/Ende bei neuem Material. *(2026-11-27)*

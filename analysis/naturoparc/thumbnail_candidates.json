@@ -1,0 +1,290 @@
+[
+ {
+  "id": "turtles-log-a",
+  "clip": "0014",
+  "t": 4.0,
+  "note": "Schildkröten auf Baumstamm, nah"
+ },
+ {
+  "id": "turtles-log-b",
+  "clip": "0014",
+  "t": 12.0,
+  "note": "Schildkröten-Nahaufnahme"
+ },
+ {
+  "id": "turtles-log-c",
+  "clip": "0014",
+  "t": 22.0,
+  "note": "Schildkröten, Zoom"
+ },
+ {
+  "id": "turtles-late",
+  "clip": "0014",
+  "t": 30.0,
+  "note": "Nachzügler schwimmt zur Pyramide (Hook-Szene)"
+ },
+ {
+  "id": "turtles-late-b",
+  "clip": "0014",
+  "t": 33.0,
+  "note": "Nachzügler am Stamm"
+ },
+ {
+  "id": "turtles-wide",
+  "clip": "0013",
+  "t": 8.0,
+  "note": "Schildkröten Weitwinkel"
+ },
+ {
+  "id": "sturgeon-a",
+  "clip": "0020",
+  "t": 53.4,
+  "note": "Stör-Kopf schiebt sich ins Bild"
+ },
+ {
+  "id": "sturgeon-b",
+  "clip": "0020",
+  "t": 54.4,
+  "note": "Stör-Kopf groß"
+ },
+ {
+  "id": "perch",
+  "clip": "0020",
+  "t": 47.3,
+  "note": "gestreifter Barsch"
+ },
+ {
+  "id": "trout",
+  "clip": "0020",
+  "t": 25.0,
+  "note": "Forelle an der Scheibe"
+ },
+ {
+  "id": "otter-a",
+  "clip": "0037",
+  "t": 3.5,
+  "note": "Otter schwimmt (Tunnel)"
+ },
+ {
+  "id": "otter-b",
+  "clip": "0037",
+  "t": 4.2,
+  "note": "Otter schwimmt"
+ },
+ {
+  "id": "otter-c",
+  "clip": "0037",
+  "t": 4.9,
+  "note": "Otter taucht"
+ },
+ {
+  "id": "koi-a",
+  "clip": "0017",
+  "t": 2.0,
+  "note": "Koi kommen zur Hand"
+ },
+ {
+  "id": "koi-b",
+  "clip": "0017",
+  "t": 9.0,
+  "note": "Koi + Kinderhand"
+ },
+ {
+  "id": "koi-c",
+  "clip": "0017",
+  "t": 16.0,
+  "note": "Koi"
+ },
+ {
+  "id": "koi-d",
+  "clip": "0017",
+  "t": 22.0,
+  "note": "Koi"
+ },
+ {
+  "id": "swans-drink",
+  "clip": "0051",
+  "t": 1.3,
+  "note": "Schwarze Schwäne rote Schnäbel"
+ },
+ {
+  "id": "swans-walk-a",
+  "clip": "0041",
+  "t": 6.0,
+  "note": "Schwarze Schwäne laufen"
+ },
+ {
+  "id": "swans-walk-b",
+  "clip": "0041",
+  "t": 17.0,
+  "note": "Schwarze Schwäne"
+ },
+ {
+  "id": "ducks-light",
+  "clip": "0042",
+  "t": 4.0,
+  "note": "Enten im Bach, Licht"
+ },
+ {
+  "id": "ducks-light-b",
+  "clip": "0042",
+  "t": 14.0,
+  "note": "Enten"
+ },
+ {
+  "id": "stork-nest",
+  "clip": "0039",
+  "t": 75.5,
+  "note": "Storchennest vom Turm"
+ },
+ {
+  "id": "tower-view",
+  "clip": "0039",
+  "t": 62.0,
+  "note": "Panorama Aussichtsturm"
+ },
+ {
+  "id": "storks-meadow",
+  "clip": "0022",
+  "t": 11.3,
+  "note": "Störche in der Wiese (Draft-Szene)"
+ },
+ {
+  "id": "storks-meadow-b",
+  "clip": "0024",
+  "t": 4.0,
+  "note": "Störche näher"
+ },
+ {
+  "id": "goat-feed-a",
+  "clip": "0054",
+  "t": 1.0,
+  "note": "Ziege frisst aus der Hand"
+ },
+ {
+  "id": "goat-feed-b",
+  "clip": "0054",
+  "t": 8.5,
+  "note": "Ziege"
+ },
+ {
+  "id": "nutria-veg",
+  "clip": "0033",
+  "t": 8.0,
+  "note": "Nutrias mampfen Gemüse"
+ },
+ {
+  "id": "nutria-feed",
+  "clip": "0031",
+  "t": 8.0,
+  "note": "Nutria-Fütterung nah"
+ },
+ {
+  "id": "pig",
+  "clip": "0053",
+  "t": 41.0,
+  "note": "Schwein nah"
+ },
+ {
+  "id": "bridge",
+  "clip": "0052",
+  "t": 5.0,
+  "note": "Wackelbrücke"
+ },
+ {
+  "id": "pond-path",
+  "clip": "0008",
+  "t": 6.0,
+  "note": "Weiden-Teichweg"
+ },
+ {
+  "id": "goat-horns",
+  "clip": "0056",
+  "t": 10.0,
+  "note": "letzte Szene"
+ },
+ {
+  "id": "goat-horns-b",
+  "clip": "0056",
+  "t": 25.0,
+  "note": "letzte Szene"
+ },
+ {
+  "id": "entrance",
+  "clip": "0002",
+  "t": 2.0,
+  "note": "Eingang"
+ },
+ {
+  "id": "smell",
+  "clip": "0043",
+  "t": 8.0,
+  "note": "Riech-Station"
+ },
+ {
+  "id": "insect-hotel",
+  "clip": "0011",
+  "t": 3.0,
+  "note": "Insektenhotel"
+ },
+ {
+  "id": "sturgeon-c",
+  "clip": "0020",
+  "t": 53.0,
+  "note": "Stör"
+ },
+ {
+  "id": "sturgeon-d",
+  "clip": "0020",
+  "t": 53.9,
+  "note": "Stör"
+ },
+ {
+  "id": "sturgeon-e",
+  "clip": "0020",
+  "t": 55.0,
+  "note": "Stör"
+ },
+ {
+  "id": "sturgeon-f",
+  "clip": "0020",
+  "t": 55.6,
+  "note": "Stör"
+ },
+ {
+  "id": "turtles-chain-a",
+  "clip": "0014",
+  "t": 1.0,
+  "note": "Schildkröten-Reihe auf gebogenem Stamm"
+ },
+ {
+  "id": "turtles-chain-b",
+  "clip": "0014",
+  "t": 7.5,
+  "note": "Schildkröten-Reihe"
+ },
+ {
+  "id": "turtles-chain-c",
+  "clip": "0014",
+  "t": 15.0,
+  "note": "Schildkröten-Reihe"
+ },
+ {
+  "id": "frogs-lily",
+  "clip": "0034",
+  "t": 2.5,
+  "note": "Frösche auf Seerose (Marker 29)"
+ },
+ {
+  "id": "goat-feed-c",
+  "clip": "0054",
+  "t": 0.5,
+  "note": "Ziege + Kinderhand"
+ },
+ {
+  "id": "goat-feed-d",
+  "clip": "0054",
+  "t": 2.0,
+  "note": "Ziege + Kinderhand"
+ }
+]
