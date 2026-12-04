@@ -20,69 +20,96 @@
     },
     {
       "id": "fx02",
-      "marker": "Marker 05",
-      "name": "ausgebucht",
-      "title": "Schildkröte: Ausgebucht",
+      "marker": "Marker 30",
+      "name": "und-ich",
+      "title": "Schildkröte: Und ich?",
       "kind": "animation",
       "anchor": "0014@29.03",
       "duration": 66,
-      "status": "approved",
+      "status": "draft",
       "priority": "A",
-      "idea": "Die kleine Schildkröte kommt am voll besetzten Baumstamm an — nach P2 („Hier dürfen sie bleiben.“) trocken: „Ausgebucht.“ Hotel-Humor statt Sprechblase.",
+      "idea": "Die kleine Schildkröte schwimmt an den voll besetzten Baumstamm — alle Plätze belegt. Aus ihrer Sicht: „Und ich?“ (kürzer und frecher als „Kein Platz :(“ / „Wo soll ich hin?“), daneben ein enttäuschtes Gesicht mit Träne, das ihr folgt. Ton: echte Posaune „wah-wah“ (Mixkit Trombone disappoint).",
       "track": [],
       "elements": [
         {
-          "type": "dots",
-          "path": [[1110, 425], [1135, 385], [1155, 360], [1175, 330]],
-          "startAt": 6,
-          "exitFrom": 50,
+          "type": "face",
+          "x": 1235,
+          "y": 370,
+          "size": 175,
+          "at": 6,
+          "exitFrom": 56,
+          "mood": "sad",
+          "bob": 5,
           "track": [[0, 0, 0], [66, 40, 60]]
         },
         {
           "type": "phrase",
-          "words": [["Ausgebucht", 12]],
-          "accent": [".", 18],
-          "exitFrom": 54,
-          "x": 1150,
-          "y": 250,
+          "words": [["Und", 12], ["ich", 16]],
+          "accent": ["?", 22],
+          "exitFrom": 56,
+          "x": 1290,
+          "y": 180,
           "size": 108
         }
       ],
       "sfx": {
         "seed": 5,
-        "length": 2.0,
+        "length": 2.7,
+        "source": "echte Aufnahme: Mixkit #744 „Trombone disappoint“ (Mixkit SFX Free License)",
         "events": [
-          [2, "drip", [520, 0.45]],
-          [6, "air", [0.45, 1200, 0.16]],
-          [18, "pluck", [587.33, 0.5, 0.3]],
-          [21, "pluck", [440.0, 0.6, 0.24]]
+          [10, "sample", ["mixkit-0744-trombone-disappoint", 0.0, 2.3, 0.7, 0, 0.005, 0.35, 0]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: unverändert freigegeben. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben.",
-      "insertNote": "nach P2; Punkte folgen der Schildkröte"
+      "feedback": "Nutzer-Review 2026-12-03: unverändert freigegeben. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben. | Runde 4 (Nutzer, 2026-12-04, neue Marker): Text überarbeiten (Richtung „Kein Platz :(“ / „Hier ist alles besetzt!“ / „Und wo soll ich hin?“), enttäuschte Mimik + kurzer humorvoller Sound.",
+      "insertNote": "nach P2; Gesicht folgt der kleinen Schildkröte"
     },
     {
       "id": "fx03",
       "marker": "Marker 06",
-      "name": "koi",
-      "title": "Koi-Fütterung",
-      "kind": "none",
-      "anchor": "0017@0.0",
-      "duration": 90,
-      "status": "none",
-      "idea": "Bewusst kein Effekt: Erlebnis wirkt über Originalton (Wasser, Kinder) — NARRATION.md §2."
+      "name": "blubb",
+      "title": "Koi-Teich: Blubb blubb",
+      "kind": "animation",
+      "anchor": "0017@0.4",
+      "duration": 66,
+      "status": "draft",
+      "idea": "Bei der Koi-Fütterung steigen neben den Koi-Mäulern unterschiedlich große Luftblasen auf (seitliches Schwanken, verschiedene Tempi) und zerplatzen an der Oberfläche — jedes Platzen ist ein echtes „Blubb“ (Mixkit-Aufnahmen, Tonhöhe nach Blasengröße: groß = tiefer).",
+      "priority": "B",
+      "elements": [
+        {
+          "type": "bubbles",
+          "sway": 12,
+          "items": [[1080, 580, 2, 71, 143, 20], [1135, 610, 6, 46, 104, 20], [1010, 600, 9, 97, 195, 24], [1175, 540, 15, 55, 117, 22], [1060, 630, 19, 63, 156, 22], [1215, 590, 24, 84, 169, 23], [1100, 560, 32, 42, 91, 18], [1150, 620, 35, 71, 143, 20]]
+        }
+      ],
+      "sfx": {
+        "seed": 6,
+        "length": 2.4,
+        "source": "echte Aufnahmen: Mixkit #1317 „Water bubble“, #3000 „Liquid bubble“, #3192 „Egg bubble pop“ (Mixkit SFX Free License)",
+        "events": [
+          [22, "sample", ["mixkit-1317-water-bubble", 0, 0.3, 0.8, -1, 0.005, 0.03, 0]],
+          [26, "sample", ["mixkit-3192-egg-bubble-pop", 0.06, 0.3, 0.6, 4, 0.005, 0.03, 0]],
+          [33, "sample", ["mixkit-3000-liquid-bubble", 0, 0.4, 0.9, -3, 0.005, 0.03, 0]],
+          [37, "sample", ["mixkit-1317-water-bubble", 0, 0.3, 0.6, 3, 0.005, 0.03, 0]],
+          [41, "sample", ["mixkit-3000-liquid-bubble", 0, 0.35, 0.7, 1, 0.005, 0.03, 0]],
+          [47, "sample", ["mixkit-1317-water-bubble", 0, 0.32, 0.85, -2, 0.005, 0.03, 0]],
+          [50, "sample", ["mixkit-3192-egg-bubble-pop", 0.06, 0.3, 0.5, 5, 0.005, 0.03, 0]],
+          [55, "sample", ["mixkit-3000-liquid-bubble", 0, 0.35, 0.75, 0, 0.005, 0.03, 0]]
+        ]
+      },
+      "feedback": "Runde 4 (Nutzer, 2026-12-04, neue Marker): Animation mit unterschiedlich großen, natürlich aufsteigenden Luftblasen, einzelne zerplatzen; synchronisierte verspielte „Blup Blup“-Geräusche; gut in die Wasserszene integriert.",
+      "insertNote": "Kinderhände im Bild: Blasen liegen zwischen Händen und Koi"
     },
     {
       "id": "fx04",
-      "marker": "Marker 07",
+      "marker": "Marker 31",
       "name": "tropfen",
-      "title": "Wassertropfen-Schild: Trinkpause",
+      "title": "Trinkpause: durstiges Gesicht",
       "kind": "animation",
       "anchor": "0021@2.6",
-      "duration": 64,
-      "status": "approved",
+      "duration": 76,
+      "status": "draft",
       "priority": "C",
-      "idea": "Ein Tropfen fällt genau in den gemalten Tropfen des Schilds, Wellenringe laufen über das Schild hinaus — das Schild wird kurz zu Wasser. Leiser Übergang ohne Text. Runde 2: nach dem Aufprall „Trinkpause.“ neben dem Schild (Wunsch des Nutzers).",
+      "idea": "Ein völlig verdurstetes Gesicht (Zunge hängt heraus, Schweißtropfen) wartet neben dem Wassertropfen-Schild; der Tropfen fällt ins Schild = Trinken (echte Schluck-Geräusche), dann Erleichterung: das Gesicht wird selig, „Aaah“, und erst jetzt „Trinkpause.“",
       "track": [[0, 0, 0], [64, -17, 12]],
       "elements": [
         {
@@ -99,10 +126,22 @@
           "splash": false
         },
         {
+          "type": "face",
+          "x": 1470,
+          "y": 245,
+          "size": 185,
+          "at": 0,
+          "exitFrom": 66,
+          "mood": "thirsty",
+          "moodTo": "bliss",
+          "switchAt": 44,
+          "bob": 4
+        },
+        {
           "type": "phrase",
-          "words": [["Trinkpause", 22]],
-          "accent": [".", 27],
-          "exitFrom": 54,
+          "words": [["Trinkpause", 46]],
+          "accent": [".", 51],
+          "exitFrom": 66,
           "x": 1330,
           "y": 470,
           "size": 92
@@ -110,15 +149,15 @@
       ],
       "sfx": {
         "seed": 7,
-        "length": 2.2,
+        "length": 2.7,
+        "source": "Tropfen synthetisch (freigegeben); Schlucken + „Aaah“: Mixkit #161 „Wallowing drink quickly“, #2832 „Satisfied drink voice“ (Mixkit SFX Free License)",
         "events": [
-          [19, "drip", [760, 0.8]],
-          [20, "pluck", [523.25, 0.7, 0.18]],
-          [22, "air", [0.4, 1300, 0.12]],
-          [27, "pluck", [659.25, 0.4, 0.14]]
+          [19, "drip", [760, 0.7]],
+          [21, "sample", ["mixkit-0161-drink-gulps", 0.24, 0.98, 0.85, 0, 0.01, 0.08, 0]],
+          [44, "sample", ["mixkit-2832-satisfied-drink-voice", 0, 1.1, 0.9, 0, 0.005, 0.3, 0]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: gut; kurzen Text „Trinkpause“ ergänzen. | Nutzer-Review 2 (2026-12-04): vollständig freigegeben. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben.",
+      "feedback": "Nutzer-Review 2026-12-03: gut; kurzen Text „Trinkpause“ ergänzen. | Nutzer-Review 2 (2026-12-04): vollständig freigegeben. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben. | Runde 4 (Nutzer, 2026-12-04, neue Marker): Text „Trinkpause“ bleibt; lustiges animiertes Gesicht, extrem durstig (Zunge, Tropfen), Erleichterung beim Trinken, Schlürf-/Trink-/Erleichterungsgeräusch.",
       "insertNote": "stille Stelle, P3 beginnt danach"
     },
     {
@@ -210,17 +249,40 @@
       "id": "fx07",
       "marker": "Marker 13",
       "name": "otter-belohnung",
-      "title": "Otter: Platscher + leiser Applaus",
-      "kind": "sfx",
+      "title": "Otter: Platscher + Applaus",
+      "kind": "animation",
       "anchor": "0037@3.1",
       "after": "0035@14.9",
-      "duration": 36,
-      "status": "approved",
+      "duration": 40,
+      "status": "draft",
       "priority": "B",
-      "idea": "Belohnung für die Geduld, nur Ton (das Bild gehört dem Otter): ein deutlich erkennbarer, echter Platscher genau beim Abtauchen des Otters (Clip 0037 ≈ 3,13 s: Körper knickt ab, Schwanz an der Oberfläche), danach ein kurzer, leiser Applaus einer kleinen Gruppe. Gewählt aus drei Varianten (A Harfe, B Applaus, C Chor), Platscher in der Endfassung ersetzt.",
-      "elements": [],
-      "feedback": "Nutzer-Review 2026-12-03: bisheriger Effekt gefällt nicht; hochwertiger, natürlicher Wasser-/Wow-Moment als kleine Belohnung, nicht kitschig. | Nutzer-Review 2 (2026-12-04): Wasser und Erfolgsklang gefallen beide nicht; Sound komplett neu: realistisches Wasser + kurzer hochwertiger Wow-/Erfolgsmoment, überraschend, emotional, nicht kindisch/kitschig, keine künstlichen Glocken; ausnahmsweise drei Varianten zum Vergleich; Otter bleibt visuell im Mittelpunkt. | Finale Freigabe (Nutzer, 2026-12-04): Variante B (Applaus) gewählt; Applaus unverändert; bisherigen Wasserklang ersetzen durch deutlich erkennbaren natürlichen Platscher (Schlag auf die Wasseroberfläche / Eintauchen), exakt auf die Bewegung des Otters, danach Applaus; sonst nichts.",
-      "sfxVariants": [
+      "idea": "Belohnung für die Geduld, nur Ton (das Bild gehört dem Otter): ein deutlich erkennbarer, echter Platscher genau beim Abtauchen des Otters (Clip 0037 ≈ 3,13 s: Körper knickt ab, Schwanz an der Oberfläche), danach ein kurzer, leiser Applaus einer kleinen Gruppe. Gewählt aus drei Varianten (A Harfe, B Applaus, C Chor), Platscher in der Endfassung ersetzt. Runde 4: Applaus deutlicher als humorvolle Anerkennung (kleine Gruppe jubelt und klatscht, Mixkit #518) und zwei klatschende Hände oben rechts im Takt — der Otter bleibt frei.",
+      "elements": [
+        {
+          "type": "clap",
+          "x": 1560,
+          "y": 300,
+          "size": 150,
+          "at": 8,
+          "exitFrom": 32,
+          "beats": [11, 16, 21, 26, 31]
+        }
+      ],
+      "feedback": "Nutzer-Review 2026-12-03: bisheriger Effekt gefällt nicht; hochwertiger, natürlicher Wasser-/Wow-Moment als kleine Belohnung, nicht kitschig. | Nutzer-Review 2 (2026-12-04): Wasser und Erfolgsklang gefallen beide nicht; Sound komplett neu: realistisches Wasser + kurzer hochwertiger Wow-/Erfolgsmoment, überraschend, emotional, nicht kindisch/kitschig, keine künstlichen Glocken; ausnahmsweise drei Varianten zum Vergleich; Otter bleibt visuell im Mittelpunkt. | Finale Freigabe (Nutzer, 2026-12-04): Variante B (Applaus) gewählt; Applaus unverändert; bisherigen Wasserklang ersetzen durch deutlich erkennbaren natürlichen Platscher (Schlag auf die Wasseroberfläche / Eintauchen), exakt auf die Bewegung des Otters, danach Applaus; sonst nichts. | Runde 4 (Nutzer, 2026-12-04, neue Marker): bestehenden Effekt um passenden Applaus ergänzen, optional klatschende Hände/begeisterte Reaktion; humorvolle Anerkennung der Leistung; sinnvolle Elemente erhalten.",
+      "review": {
+        "post": 0.5
+      },
+      "sfx": {
+        "seed": 13,
+        "length": 2.8,
+        "source": "echte Aufnahmen: BigSoundBank #1519 „Splash, big #1“ (CC0, freigegeben) + Mixkit #518 „Small group cheer and applause“ (Mixkit SFX Free License)",
+        "events": [
+          [0, "sample", ["bsb-1519-splash-big-1", 0.11, 1.0, 0.9, 0, 0.003, 0.35, 60]],
+          [9, "sample", ["mixkit-0518-cheer-applause", 0.45, 2.4, 1.0, 0, 0.15, 0.7, 0]]
+        ]
+      },
+      "insertNote": "Platscher bei Frame 0/1 = Abtauchen des Otters (Hauptteil, nicht Hook); Hände klatschen bis kurz nach dem Schnitt 01:47:26",
+      "sfxVariantsRound3": [
         {
           "key": "a",
           "label": "Platscher + Harfe",
@@ -230,7 +292,7 @@
             "length": 2.6,
             "events": [
               [0, "sample", ["bsb-1531-splash-small-3", 0.0, 1.3, 0.9, 0, 0.003, 0.3, 60]],
-              [5, "sample", ["mixkit-3062-harp-sweep", 0.0, 2.0, 1.0, 0, 0.01, 0.45, 0]]
+              [5, "sample", ["mixkit-3062-magic-wand-sparkle", 0.0, 2.0, 1.0, 0, 0.01, 0.45, 0]]
             ]
           },
           "chosen": false
@@ -258,60 +320,44 @@
             "length": 2.6,
             "events": [
               [0, "sample", ["bsb-1531-splash-small-3", 0.0, 1.3, 0.9, 0, 0.003, 0.3, 60]],
-              [5, "sample", ["mixkit-1463-choir-shine", 0.03, 2.0, 0.5, 0, 0.02, 0.45, 0]]
+              [5, "sample", ["mixkit-1463-fairy-swoosh", 0.03, 2.0, 0.5, 0, 0.02, 0.45, 0]]
             ]
           },
           "chosen": false
         }
-      ],
-      "review": {
-        "post": 1.6
-      },
-      "sfx": {
-        "seed": 13,
-        "length": 2.6,
-        "source": "echte Aufnahmen: BigSoundBank #1519 „Splash, big #1“ (CC0) + #0812 „Applause about 25-50 people #1“ (CC0, unverändert aus Variante B)",
-        "events": [
-          [0, "sample", ["bsb-1519-splash-big-1", 0.11, 1.0, 0.9, 0, 0.003, 0.35, 60]],
-          [10, "sample", ["bsb-0812-applause-small", 0.5, 2.1, 1.0, 0, 0.35, 0.6, 0]]
-        ]
-      },
-      "insertNote": "nur Ton, kein Video. Platscher-Einsatz bei Frame 1 = Abtauchen des Otters. Clip 0037 kommt auch im Hook vor – hier die Stelle im Hauptteil. Applaus läuft ≈ 1,4 s über den Schnitt (01:48:11) in die nächste Einstellung (gewollt, sonst dort ausblenden)"
+      ]
     },
     {
       "id": "fx08",
-      "marker": "Marker 14",
-      "name": "storch-abflug",
-      "title": "Storchennest: Abflug",
+      "marker": "Marker 33",
+      "name": "eier",
+      "title": "Storchennest: Wo sind die Eier?",
       "kind": "animation",
-      "anchor": "0039@73.97",
-      "duration": 36,
-      "status": "rejected",
+      "anchor": "0039@74.1",
+      "duration": 50,
+      "status": "draft",
       "priority": "A",
-      "idea": "In der Pause nach „Das Nest? //“ hebt ein gezeichneter Storch genau jetzt aus dem Nest ab und fliegt mit oranger Spur aus dem Bild — dann „Leer. Ab in den Süden.“ Bild bereitet die Pointe vor, Sprache löst sie auf.",
+      "idea": "Leeres Storchennest: zwei gestrichelte Ei-Umrisse (fehlende Eier) und ein echtes Ei erscheinen im Nest — das Ei macht „puff“ und ist weg; drei Fragezeichen ploppen über dem Nest auf und wackeln ratlos. Ton: Plopp, Puff, tiefer ratloser Ton. Kein Text.",
       "elements": [
         {
-          "type": "bird",
-          "path": [[1400, 820], [1290, 600], [900, 300], [340, 70]],
-          "at": 0,
-          "dur": 34,
-          "size": 250,
-          "scaleEnd": 0.55,
-          "flapFrames": 8,
-          "trail": true
+          "type": "icons",
+          "exitFrom": 38,
+          "wiggle": 7,
+          "items": [["eggGhost", 1120, 680, 2, 110], ["eggGhost", 1240, 662, 5, 110], ["egg", 1360, 680, 8, 110, 20], ["question", 1050, 420, 22, 150], ["question", 1235, 350, 26, 185], ["question", 1420, 420, 30, 150]]
         }
       ],
       "sfx": {
-        "seed": 17,
-        "length": 1.4,
+        "seed": 8,
+        "length": 2.0,
+        "source": "echte Aufnahmen: Mixkit #3192 „Egg bubble pop“, #3082 „Magic sparkle poof hit“, #2876 „Funny fail low tone“ (Mixkit SFX Free License)",
         "events": [
-          [0, "flap", [0.8]],
-          [8, "flap", [0.62]],
-          [16, "flap", [0.46]],
-          [2, "air", [0.8, 1000, 0.22]]
+          [8, "sample", ["mixkit-3192-egg-bubble-pop", 0.06, 0.3, 0.5, 0, 0.005, 0.03, 0]],
+          [20, "sample", ["mixkit-3082-sparkle-poof", 0, 0.7, 0.7, 0, 0.005, 0.25, 0]],
+          [24, "sample", ["mixkit-2876-funny-fail-low-tone", 0, 0.9, 0.75, 0, 0.005, 0.2, 0]]
         ]
       },
-      "feedback": "Finale Freigabe (Nutzer, 2026-12-04): für NaturOparC nicht verwendet (nie beurteilt); Entwurf bleibt erhalten."
+      "feedback": "Finale Freigabe (Nutzer, 2026-12-04): für NaturOparC nicht verwendet (nie beurteilt); Entwurf bleibt erhalten. | Runde 4 (Nutzer, 2026-12-04, neue Marker): neue Idee am Nest: Fragezeichen und Eier, man sucht Eier und findet keine; Ei verschwindet, fragender Ausdruck, kurzer lustiger Verwirrungs-Sound; ohne Text.",
+      "insertNote": "endet vor dem Schnitt zu den Schwänen (01:57:22)"
     },
     {
       "id": "fx09",
@@ -354,14 +400,49 @@
     },
     {
       "id": "fx10",
-      "marker": "Marker 15",
-      "name": "enten",
-      "title": "Enten im Bach",
-      "kind": "none",
-      "anchor": "0042@3.0",
-      "duration": 90,
-      "status": "none",
-      "idea": "Bewusst kein Effekt: Planschen = Originalton (NARRATION §2); die Enten sind klein im Bild, ein Overlay würde sie verdecken."
+      "marker": "Marker 34",
+      "name": "ententanz",
+      "title": "Ente: Party im Bach",
+      "kind": "animation",
+      "anchor": "0042@3.8",
+      "duration": 60,
+      "status": "draft",
+      "idea": "Die Ente wirbelt planschend im Kreis: zwei Comic-Drehpfeile kreisen in Perspektive um sie, Musiknoten hüpfen im Takt — Party im Bach. Ton: kurzer Funk-Gitarrenriff, darunter ein Dreh-Pfeifspielzeug, zweiter Riff höher. Die Ente bleibt frei sichtbar.",
+      "priority": "A",
+      "elements": [
+        {
+          "type": "spin",
+          "x": 810,
+          "y": 585,
+          "rx": 155,
+          "ry": 58,
+          "at": 2,
+          "exitFrom": 48,
+          "speed": 16,
+          "arcs": 2,
+          "track": [[0, 0, 0], [40, 10, -20], [60, 20, 40]]
+        },
+        {
+          "type": "notes",
+          "items": [[650, 520, 8], [975, 500, 16], [690, 455, 26], [945, 545, 34]],
+          "exitFrom": 44,
+          "size": 72,
+          "accentLast": true,
+          "track": [[0, 0, 0], [40, 10, -20], [60, 20, 40]]
+        }
+      ],
+      "sfx": {
+        "seed": 10,
+        "length": 2.4,
+        "source": "echte Aufnahmen: Mixkit #2321 „Cool guitar riff“, #2647 „Spinning whistle toy“ (Mixkit SFX Free License)",
+        "events": [
+          [4, "sample", ["mixkit-2321-cool-guitar-riff", 0.08, 1.25, 0.85, 0, 0.005, 0.08, 0]],
+          [12, "sample", ["mixkit-2647-spinning-whistle-toy", 0.12, 0.8, 0.45, 0, 0.01, 0.2, 0]],
+          [40, "sample", ["mixkit-2321-cool-guitar-riff", 0.08, 0.75, 0.7, 2, 0.005, 0.3, 0]]
+        ]
+      },
+      "feedback": "Runde 4 (Nutzer, 2026-12-04, neue Marker): Ente dreht sich beinahe verrückt im Kreis: besonders humorvoller Effekt (Drehsymbole, Noten, kurzer Tanzrhythmus/DJ-Party-Sound), exakt synchron; Ente gut sichtbar; darf etwas übertriebener sein.",
+      "insertNote": "Drehpfeile um die weiße Ente links im Bach"
     },
     {
       "id": "fx11",
@@ -488,42 +569,39 @@
     },
     {
       "id": "fx14",
-      "marker": "Marker 22",
-      "name": "eilig",
-      "title": "Schwein: eilig (+ Oink)",
+      "marker": "Marker 35",
+      "name": "zufrieden",
+      "title": "Schwein: total zufrieden",
       "kind": "animation",
-      "anchor": "0053@17.27",
-      "duration": 36,
-      "status": "approved",
+      "anchor": "0053@16.9",
+      "duration": 48,
+      "status": "draft",
       "priority": "B",
-      "idea": "Ironie: direkt nach „Hier hat's jemand eilig.“ bekommt das gemächlich schlendernde Schwein drei Tempo-Linien. Bild und Text widersprechen sich absichtlich — funktioniert nur mit der ursprünglichen P9-Fassung (Empfehlung: „eilig“ behalten, Alternative „Chef“ nicht nötig). Runde 2: zwei zufriedene Grunzer (kurz, dann kürzer) statt der Schritt-Geräusche — das gemütliche Schwein kommentiert die Tempo-Linien selbst.",
+      "idea": "Das Schwein schlendert gemütlich durchs Gehege: über ihm ein seliges Gesicht (geschlossene Augen, breites Grinsen, rote Bäckchen), das langsam mitschaukelt — Leben genießen, alle Sorgen vergessen. Ton: langer, echter, ausdrucksstarker Oink mit zwei zufriedenen Nachgrunzern. Ironie zu P9 „Hier hat's jemand eilig.“ bleibt erhalten (Tempo-Linien entfallen).",
       "elements": [
         {
-          "type": "speed",
-          "x": 1060,
-          "y": 690,
-          "at": 2,
-          "exitFrom": 24,
-          "count": 3,
-          "length": 120,
-          "gap": 22,
-          "angle": -4,
-          "track": [[0, 0, 0], [18, -30, 16], [36, -60, 28]],
-          "thick": 8
+          "type": "face",
+          "x": 1080,
+          "y": 505,
+          "size": 170,
+          "at": 3,
+          "exitFrom": 40,
+          "mood": "bliss",
+          "bob": 7,
+          "tilt": -6,
+          "track": [[0, 0, 0], [48, -90, 30]]
         }
       ],
       "sfx": {
         "seed": 37,
-        "length": 1.4,
-        "source": "echte Aufnahme: Mixkit „Pig grunting“ (#3, Mixkit SFX Free License), zwei kurze Laute (Runde 2: synthetisches grunt, abgelehnt)",
+        "length": 2.6,
+        "source": "echte Aufnahme: Mixkit #3 „Pig grunting“, langer Laut 0,25–2,45 s (Mixkit SFX Free License)",
         "events": [
-          [2, "air", [0.35, 1600, 0.12]],
-          [3, "sample", ["mixkit-0003-pig-grunting", 8.51, 0.36, 0.9, 0, 0.004, 0.05, 0]],
-          [14, "sample", ["mixkit-0003-pig-grunting", 8.89, 0.52, 0.75, 0, 0.004, 0.08, 0]]
+          [3, "sample", ["mixkit-0003-pig-grunting", 0.25, 2.2, 0.95, 0, 0.01, 0.3, 0]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: Tempo-Linien bleiben; natürliches, nicht zu lautes Schweinegrunzen ergänzen. | Nutzer-Review 2 (2026-12-04): Bild bleibt; Ton soll eindeutig ein typisches, humorvolles Schweine-„Oink“ sein, kein abstraktes/schwer erkennbares Grunzen; echte Aufnahme erlaubt. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben.",
-      "insertNote": "endet 1 Frame vor dem Schnitt; P9 „Hier hat's jemand eilig.“ soll direkt davor enden (bei der Aufnahme)"
+      "feedback": "Nutzer-Review 2026-12-03: Tempo-Linien bleiben; natürliches, nicht zu lautes Schweinegrunzen ergänzen. | Nutzer-Review 2 (2026-12-04): Bild bleibt; Ton soll eindeutig ein typisches, humorvolles Schweine-„Oink“ sein, kein abstraktes/schwer erkennbares Grunzen; echte Aufnahme erlaubt. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben. | Runde 4 (Nutzer, 2026-12-04, neue Marker): längerer, echter, ausdrucksstarker Oink + lustiger Smiley mit extremer Zufriedenheit/Entspannung (endlich entspannen, Leben genießen, Sorgen vergessen); gemütlich und lustig.",
+      "insertNote": "Oink läuft ≈ 0,5 s über den Schnitt 02:32:17 (gewollt, sonst dort ausblenden); P9 soll direkt davor enden"
     },
     {
       "id": "fx15",
@@ -533,9 +611,9 @@
       "kind": "animation",
       "anchor": "0054@1.6",
       "duration": 60,
-      "status": "approved",
+      "status": "draft",
       "priority": "B",
-      "idea": "Die Ziege genießt das Kraulen: drei kleine Herzen steigen sanft neben ihrem Kopf auf (zwei Elfenbein, das mittlere größere in Orange), leichtes Schaukeln, dann ausblenden. Kein Text. Ton: drei sehr leise Glockentöne C–E–G auf einem weichen Luftschwell.",
+      "idea": "Die Ziege genießt das Kraulen: drei kleine Herzen steigen sanft neben ihrem Kopf auf (zwei Elfenbein, das mittlere größere in Orange), leichtes Schaukeln, dann ausblenden. Kein Text. Ton (Runde 4): warmer, echter Harfenlauf (Mixkit #2628 „Relaxing harp sweep“) statt der synthetischen Glockentöne.",
       "elements": [
         {
           "type": "hearts",
@@ -548,16 +626,104 @@
       ],
       "sfx": {
         "seed": 41,
-        "length": 2.2,
+        "length": 2.7,
+        "source": "echte Aufnahme: Mixkit #2628 „Relaxing harp sweep“ (Mixkit SFX Free License); bis Runde 3: synthetische Glocken (zu kühl)",
         "events": [
-          [4, "air", [0.8, 1100, 0.12]],
-          [6, "chime", [523.25, 0.22, 1.2]],
-          [12, "chime", [659.25, 0.26, 1.2]],
-          [19, "chime", [783.99, 0.2, 1.1]]
+          [5, "sample", ["mixkit-2628-relaxing-harp-sweep", 0.85, 2.4, 0.6, 0, 0.02, 0.9, 0]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: Text vollständig entfernen; liebevolle, kurze Animation (z. B. aufsteigende Herzen), warm, nicht kitschig. | Nutzer-Review 2 (2026-12-04): vollständig freigegeben. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben.",
+      "feedback": "Nutzer-Review 2026-12-03: Text vollständig entfernen; liebevolle, kurze Animation (z. B. aufsteigende Herzen), warm, nicht kitschig. | Nutzer-Review 2 (2026-12-04): vollständig freigegeben. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben. | Runde 4 (Nutzer, 2026-12-04, neue Marker): Bild bleibt; Sound ersetzen durch wärmeren, liebevolleren Klang (Wärme, Zuneigung, Geborgenheit, Sympathie), nicht kalt/technisch/künstlich.",
       "insertNote": "letzter Gag, danach Abschied mit Originalton"
+    },
+    {
+      "id": "fx16",
+      "marker": "Marker 32",
+      "name": "insekten",
+      "title": "Mistkäfer: Iiih!",
+      "kind": "animation",
+      "anchor": "0028@18.6",
+      "duration": 40,
+      "status": "draft",
+      "elements": [
+        {
+          "type": "face",
+          "x": 1600,
+          "y": 270,
+          "size": 200,
+          "at": 4,
+          "exitFrom": 32,
+          "mood": "disgust",
+          "shake": [8, 30, 9],
+          "bob": 0
+        },
+        {
+          "type": "phrase",
+          "words": [["Iiih", 8]],
+          "accent": ["!", 13],
+          "exitFrom": 32,
+          "x": 1130,
+          "y": 150,
+          "size": 124,
+          "wobble": {
+            "from": 12,
+            "to": 34,
+            "amp": 5,
+            "cycles": 4
+          }
+        }
+      ],
+      "priority": "B",
+      "idea": "Großaufnahme der Mistkäfer in der Schauröhre („Bulldozer miniature“, recyceln Exkremente): kurzer Ekel-Moment — ein grünlich angewidertes Gesicht schüttelt sich, daneben zitterndes „Iiih!“. Ton: kurzes Insektensummen, dann ein quiekender Schreck. Endet vor dem Schwenk.",
+      "sfx": {
+        "seed": 16,
+        "length": 1.6,
+        "source": "echte Aufnahmen: Mixkit #33 „Quick insect buzz“, #1010 „Cartoon panic squeak“ (Mixkit SFX Free License)",
+        "events": [
+          [0, "sample", ["mixkit-0033-quick-insect-buzz", 0, 0.45, 0.55, 0, 0.02, 0.1, 0]],
+          [8, "sample", ["mixkit-1010-cartoon-panic-squeak", 0, 0.8, 0.85, 0, 0.005, 0.15, 0]]
+        ]
+      },
+      "insertNote": "endet vor dem Schwenk zu den anderen Röhren",
+      "feedback": "Runde 4 (Nutzer, 2026-12-04, neue Marker): neu: lustige Reaktion mit leichtem Ekelgefühl („Iiih!“, angewidertes Gesicht, schüttelnd, kurzer Ekel-Sound); Text oder rein visuell selbst entscheiden."
+    },
+    {
+      "id": "fx17",
+      "marker": "Marker 36",
+      "name": "mampf",
+      "title": "Nutrias: mampf mampf",
+      "kind": "animation",
+      "anchor": "0033@7.73",
+      "duration": 46,
+      "status": "draft",
+      "elements": [
+        {
+          "type": "burst",
+          "items": [[1275, 915, 2, 96, -15], [1275, 915, 9, 96, 15], [1275, 915, 16, 96, -15], [1275, 915, 23, 96, 15], [1275, 915, 30, 96, -15], [1275, 915, 37, 96, 15], [372, 515, 5, 84, -20], [372, 515, 12, 84, 20], [372, 515, 19, 84, -20], [372, 515, 26, 84, 20], [372, 515, 33, 84, -20]],
+          "color": "orange"
+        }
+      ],
+      "priority": "B",
+      "idea": "Die Nutrias fressen um die Wette: an beiden Mäulern pulsieren im Kau-Rhythmus kleine Kau-Striche, jedes Pulsieren ein echtes Knabber-/Kaugeräusch (schnell, rhythmisch, „nom nom“ nur akustisch). Kein Text.",
+      "sfx": {
+        "seed": 17,
+        "length": 1.8,
+        "source": "echte Aufnahmen: Mixkit #2241 „Animal eating herb“, #2244 „Chewing something crunchy“ (Mixkit SFX Free License)",
+        "events": [
+          [2, "sample", ["mixkit-2241-animal-eating-herb", 0.11, 0.26, 0.9, 0, 0.005, 0.03, 0]],
+          [9, "sample", ["mixkit-2241-animal-eating-herb", 0.53, 0.26, 0.85, 0, 0.005, 0.03, 0]],
+          [16, "sample", ["mixkit-2241-animal-eating-herb", 0.97, 0.3, 0.9, 0, 0.005, 0.03, 0]],
+          [23, "sample", ["mixkit-2241-animal-eating-herb", 0.11, 0.26, 0.8, 1, 0.005, 0.03, 0]],
+          [30, "sample", ["mixkit-2241-animal-eating-herb", 0.53, 0.26, 0.85, -1, 0.005, 0.03, 0]],
+          [37, "sample", ["mixkit-2241-animal-eating-herb", 0.97, 0.3, 0.8, 0, 0.005, 0.03, 0]],
+          [5, "sample", ["mixkit-2244-chewing-crunchy", 0.11, 0.25, 0.45, 2, 0.005, 0.03, 0]],
+          [12, "sample", ["mixkit-2244-chewing-crunchy", 0.11, 0.25, 0.4, 3, 0.005, 0.03, 0]],
+          [19, "sample", ["mixkit-2244-chewing-crunchy", 0.11, 0.25, 0.45, 2, 0.005, 0.03, 0]],
+          [26, "sample", ["mixkit-2244-chewing-crunchy", 0.11, 0.25, 0.4, 3, 0.005, 0.03, 0]],
+          [33, "sample", ["mixkit-2244-chewing-crunchy", 0.11, 0.25, 0.45, 2, 0.005, 0.03, 0]]
+        ]
+      },
+      "insertNote": "Kau-Striche an den Mäulern der zwei fressenden Nutrias",
+      "feedback": "Runde 4 (Nutzer, 2026-12-04, neue Marker): neu: kein Text; lustiger Effekt für schnelles Beißen/Kauen/Fressen, rhythmische Kau-/Knabbergeräusche („Nom Nom“ nur akustisch), kleine Kau-Symbole; synchron zu den Fressbewegungen."
     }
   ]
 }

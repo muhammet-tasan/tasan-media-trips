@@ -64,3 +64,37 @@ def sample(sound_id, start, dur, gain=1.0, semitones=0.0, fade_in=0.005, fade_ou
     env[-fo:] *= np.linspace(1, 0, min(fo, n))
     seg = seg * env
     return gain * seg / (np.max(np.abs(seg)) or 1)
+
+
+def events(sound_id, floor_db=-30.0, min_gap=0.06):
+    """Level-envelope events of a library sound (10 ms RMS): [(start_s, length_s, peak_dBFS)] above `floor_db` relative to
+    the loudest point. Only for choosing cut points (start/dur of a `sample`), never a judgement of how it sounds."""
+    x = load(sound_id)
+    hop = SR // 100
+    rms = np.sqrt(np.convolve(x ** 2, np.ones(hop) / hop, mode="same")[::hop] + 1e-12)
+    db = 20 * np.log10(rms / (rms.max() or 1))
+    on = db > floor_db
+    out, i = [], 0
+    while i < len(on):
+        if on[i]:
+            j = i
+            while j < len(on) and (on[j] or (j + 1 < len(on) and on[j + 1:j + 1 + int(min_gap * 100)].any())):
+                j += 1
+            out.append((round(i / 100, 2), round((j - i) / 100, 2), round(float(db[i:j].max()), 1)))
+            i = j
+        i += 1
+    return out
+
+
+if __name__ == "__main__":
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8")
+    if len(sys.argv) < 2:
+        print("Usage: python3 scripts/playful/sfx_samples.py <library id> [floor_dB]   -> duration + level events (start, length, peak)")
+        sys.exit(2)
+    for sid in sys.argv[1:]:
+        if sid.lstrip("-").replace(".", "").isdigit():
+            continue
+        fl = next((float(a) for a in sys.argv[1:] if a.lstrip("-").replace(".", "").isdigit()), -30.0)
+        x = load(sid)
+        print(f"{sid}: {len(x) / SR:.2f} s  events(start s, length s, peak dB): {events(sid, fl)}")

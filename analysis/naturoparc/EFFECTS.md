@@ -4,6 +4,8 @@ Stand 2026-12-03 · Entwurf `1124` (gespeichert 2026-12-03 20:46, 30 fps, 3:25:1
 
 **Ausnahme nur für dieses Video (Nutzerentscheid 2026-12-03):** Voice-over-Aufnahme (S9), Musikauswahl (S10) und Music Cut (S11) werden **nach** der Effektphase nachgeholt — nicht erledigt, nicht gestrichen. Effekte sind deshalb am Inhalt verankert; nach Aufnahme und Music Cut liefert `fx_batch.py naturoparc table` die neuen Einfügezeiten, ohne neu zu rendern.
 
+**Runde 4 (2026-12-04, läuft):** 10 Marker überarbeitet/neu, „einen Tick lustiger“ — Abschnitt „Runde 4“ unten; Vorschau-Reel zur Beurteilung, noch kein Export.
+
 **FINAL (Nutzer, 2026-12-04):** freigegeben und exportiert **01, 02, 04, 06, 07 (Variante B, nur Ton), 09, 11, 12, 13, 14, 15** — Dateien in `out/naturoparc/overlays/final/` (ProRes 4444 mit Alpha, 3840×2160, 30 fps, ohne Tonspur; Töne als WAV 48 kHz), Einbau nach der **CapCut-Einfügetabelle** am Ende dieses Dokuments (auch `out/naturoparc/overlays/final/EINFUEGEN.md`). **Nicht verwendet:** 05, 08 (Entwürfe bleiben in `effects.json`, `status: rejected`), 03/10 bewusst ohne Effekt. Letzte Korrektur 07: Wasserklang ersetzt durch einen deutlich erkennbaren echten Platscher (BigSoundBank #1519 „Splash, big“, CC0), Einsatz Frame 1 = Abtauchen des Otters (Clip 0037 ≈ 3,13 s, an Einzelbildern geprüft), danach der unveränderte Applaus aus Variante B. **S8 bleibt offen bis zum vorläufigen Einbau in CapCut**; S9 Voice-over, S10 Musik, S11 Music Cut weiterhin verschoben, nicht erledigt.
 
 **Externe Klänge in den finalen Dateien (Lizenzen geprüft 2026-12-04, Details `scripts/playful/sfx_library.json`):** 06 BigSoundBank #0819 „One frog“ — CC0; 07 BigSoundBank #1519 „Splash, big #1“ + #0812 „Applause about 25-50 people #1“ — CC0 (Nennung freiwillig: „Sounds: BigSoundBank.com“); 14 Mixkit #3 „Pig grunting“ — Mixkit Sound Effects Free License (YouTube/kommerziell erlaubt, keine Nennung nötig; **nicht** erlaubt: Datei einzeln weitergeben, bei Rechte-Diensten wie Content ID registrieren). BigSoundBank-Quellen sind die öffentlichen MP3-Vorhörfassungen (WAV-Download nur per Hand hinter Anti-Bot-Seite); alle übrigen Töne lokal synthetisiert (rechtefrei).
@@ -103,6 +105,25 @@ Rückmeldung des Nutzers zum Prüfvideo Runde 1 (Nummern = Prüfvideo):
 
 Auswahl der Ausschnitte nur über die Pegel-Hüllkurve (Einsatz, Länge, Abstand zum Grundrauschen) — **ob es nach Frosch/Schwein klingt, beurteilt der Nutzer.** Herkunft und Lizenz aller externen Klänge: `scripts/playful/sfx_library.json`.
 
+## Runde 4: neue Marker, einen Tick lustiger (2026-12-04)
+
+**Nutzerauftrag:** neue Marker 30–36 gesetzt, 06/13/26 stehen gelassen; Effekte insgesamt lustiger, lebendiger, situationsbezogen (neue Standardausrichtung, `docs/PRODUCTION_STANDARDS.md` §12 „Humor-Ausrichtung“); Ideen des Nutzers sind Richtungen. Entwurf neu eingelesen (00:03:26:20; Seg. 11 −0,5 s, Seg. 36 +0,93 s, Schluss 0056 neu). Nur Vorschauen, kein 4K-Export. Freigegebene Effekte 01, 06, 09, 11, 12, 13 unverändert.
+
+| Nr. | Marker | Szene (Clip@s) | Umsetzung | Ton (echte Aufnahmen) |
+|---|---|---|---|---|
+| 02 | 30 | kleine Schildkröte am vollen Stamm (0014@29.0) | „Und ich?“ (frecher als „Kein Platz :(“, aus Sicht der Schildkröte) + trauriges Gesicht mit Träne, folgt ihr; Punkte entfallen | Mixkit #744 Posaune „wah-wah“ |
+| 03 | 06 | Koi-Fütterung (0017@0.4) | 8 Luftblasen verschiedener Größe steigen neben den Koi schwankend auf und platzen (Ring + Spritzer) | je Platzen ein „Blubb“ (Mixkit #1317, #3000, #3192), groß = tiefer |
+| 04 | 31 | Tropfen-Schild (0021@2.6) | verdurstetes Gesicht (Zunge, Schweißtropfen) → Tropfen fällt ins Schild → Schlucken → Gesicht selig → „Trinkpause.“ (2,53 s) | Tropfen (freigegeben) + Mixkit #161 Schlucken + #2832 „Aaah“ |
+| 16 | 32 | Mistkäfer in der Schauröhre (0028@18.6) | grünlich angewidertes, sich schüttelndes Gesicht + zitterndes „Iiih!“, vor dem Schwenk | Mixkit #33 Insektensummen + #1010 Quieker |
+| 17 | 36 | Nutrias fressen (0033@7.73) | Kau-Striche pulsieren an zwei Mäulern im Kau-Takt (alle 7 Frames, versetzt), kein Text | Mixkit #2241 + #2244 Kau-/Knabbergeräusche je Puls |
+| 07 | 13 | Otter taucht ab (0037@3.1) | + zwei klatschende Hände oben rechts im Takt (1,33 s, endet kurz vor dem Schnitt); Otter frei | Platscher (CC0, freigegeben) + Mixkit #518 Jubel und Applaus (statt leisem BSB-Applaus) |
+| 08 | 33 | leeres Storchennest (0039@74.1) | zwei gestrichelte Ei-Umrisse + ein Ei, das „puff“ macht; drei ratlose Fragezeichen; kein Text | Mixkit #3192 Plopp, #3082 Puff, #2876 ratloser Ton |
+| 10 | 34 | Ente dreht sich planschend (0042@3.8) | zwei Comic-Drehpfeile kreisen in Perspektive um die Ente, vier hüpfende Noten — Party im Bach | Mixkit #2321 Funk-Gitarrenriff (2×, zweiter höher) + #2647 Dreh-Pfeifspielzeug |
+| 14 | 35 | Schwein schlendert (0053@16.9) | seliges Gesicht (Augen zu, Grinsen, Bäckchen) schaukelt über dem Schwein mit; Tempo-Linien entfallen | Mixkit #3 langer Oink + zwei Nachgrunzer (2,2 s) |
+| 15 | 26 | Ziege (0054@1.6) | Herzen unverändert (freigegeben) | warmer Harfenlauf Mixkit #2628 statt synthetischer Glocken |
+
+**Annahmen:** Marker 32 = Mistkäfer-Röhre, Marker 36 = Nutrias am Stein (aus den Bildern bestimmt). P9 „Hier hat's jemand eilig.“ bleibt mit dem seligen Schwein ironisch. Dichte: 16 (01:26:25) und 17 (01:33:09) liegen 6 s auseinander — bewusst verspielte Passage (§17.4), bei Bedarf eines streichen. **Status:** 02, 04, 07, 14, 15 zurück auf `draft` (die alten Finals in `final/` bleiben bis zur Freigabe gültig); 03, 08, 10, 16, 17 neu als `draft`. Vorschau: `out/naturoparc/overlays/effects/preview/naturoparc-effects-review-changes_720p.mp4` + Einzelvorschauen.
+
 ## Empfehlungen an Sprechertext und Schnitt (nichts davon ist umgesetzt — Nutzerentscheid)
 
 1. **P9:** „eilig“-Fassung behalten (Ironie mit Effekt 14), Einsatz ≈ 1 s später sprechen (s. o.). Variante „Chef“ bleibt in `narration_scenes.json`.
@@ -117,25 +138,27 @@ Auswahl der Ausschnitte nur über die Pegel-Hüllkurve (Einsatz, Länge, Abstand
 ## Einfügetabelle (automatisch)
 
 <!-- fx_batch:start -->
-Automatisch erzeugt von `scripts/playful/fx_batch.py naturoparc table` aus Entwurf `1124` (30 fps, 00:03:25:12). Nicht von Hand ändern — Inhalt und Anker stehen in `src/naturoparc/overlays/effects.json`.
+Automatisch erzeugt von `scripts/playful/fx_batch.py naturoparc table` aus Entwurf `1124` (30 fps, 00:03:26:20). Nicht von Hand ändern — Inhalt und Anker stehen in `src/naturoparc/overlays/effects.json`.
 
 | # | Marker | Effekt | Art | Inhalt-Anker | **Einfügen bei** (Timeline jetzt) | Dauer | Segment | Dateien (Basisname) | Priorität | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 01 | Marker 27 | Parkplatz: Los geht's | Animation + SFX (freigegeben) | `0004@2.27` | 00:00:35:26 | 2.00 s (60 F) | 10 | `naturoparc-overlay-01_los-gehts` | – | approved |
-| 02 | Marker 05 | Schildkröte: Ausgebucht | Animation + SFX | `0014@29.03` | 00:00:54:01 | 2.20 s (66 F) | 16 | `naturoparc-overlay-02_ausgebucht` | A | approved |
-| 03 | Marker 06 | Koi-Fütterung | kein Effekt | `0017@0.0` | 00:01:03:23 | – | 19 | – | – | none |
-| 04 | Marker 07 | Wassertropfen-Schild: Trinkpause | Animation + SFX | `0021@2.6` | 00:01:11:24 | 2.13 s (64 F) | 21 | `naturoparc-overlay-04_tropfen` | C | approved |
-| 05 | Marker 10 | Forscherwand: Storch, von innen | Animation + SFX | `0027@0.1` | 00:01:22:18 | 2.00 s (60 F) | 24 | `naturoparc-overlay-05_storch-von-innen` | B | rejected |
-| 06 | Marker 29 | Frösche: Froschchor | Animation + SFX | `0034@1.93` | 00:01:38:11 | 2.20 s (66 F) | 29 | `naturoparc-overlay-06_froschchor` | A | approved |
-| 07 | Marker 13 | Otter: Platscher + leiser Applaus | nur SFX | `0037@3.1` | 00:01:47:05 | 1.20 s (36 F) | 32 | `naturoparc-overlay-07_otter-belohnung` | B | approved |
-| 08 | Marker 14 | Storchennest: Abflug | Animation + SFX | `0039@73.97` | 00:01:56:12 | 1.20 s (36 F) | 35 | `naturoparc-overlay-08_storch-abflug` | A | rejected |
-| 09 | Marker 23 | Schwarze Schwäne: Frisur sitzt | Animation + SFX | `0041@19.57` | 00:02:01:04 | 2.00 s (60 F) | 36 | `naturoparc-overlay-09_frisur-sitzt` | B | approved |
-| 10 | Marker 15 | Enten im Bach | kein Effekt | `0042@3.0` | 00:02:04:12 | – | 37 | – | – | none |
-| 11 | Marker 24 | Sinnespfad: riechen | Animation + SFX | `0043@4.33` | 00:02:13:00 | 1.67 s (50 F) | 39 | `naturoparc-overlay-11_riechen` | A | approved |
-| 12 | Marker 25 | Sinnespfad: tasten (barfuß) | Animation + SFX | `0044@8.47` | 00:02:17:06 | 1.60 s (48 F) | 40 | `naturoparc-overlay-12_tasten` | A | approved |
-| 13 | Marker 18 | Wackelbrücke: Achtung, wackelig! | Animation + SFX | `0052@9.7` | 00:02:22:18 | 1.80 s (54 F) | 43 | `naturoparc-overlay-13_wackelig` | A | approved |
-| 14 | Marker 22 | Schwein: eilig (+ Oink) | Animation + SFX | `0053@17.27` | 00:02:30:12 | 1.20 s (36 F) | 46 | `naturoparc-overlay-14_eilig` | B | approved |
-| 15 | Marker 26 | Ziege: Herzen beim Kraulen | Animation + SFX | `0054@1.6` | 00:02:36:14 | 2.00 s (60 F) | 48 | `naturoparc-overlay-15_herzen` | B | approved |
+| 02 | Marker 30 | Schildkröte: Und ich? | Animation + SFX | `0014@29.03` | 00:00:53:16 | 2.20 s (66 F) | 16 | `naturoparc-overlay-02_und-ich` | A | draft |
+| 03 | Marker 06 | Koi-Teich: Blubb blubb | Animation + SFX | `0017@0.4` | 00:01:03:20 | 2.20 s (66 F) | 19 | `naturoparc-overlay-03_blubb` | B | draft |
+| 04 | Marker 31 | Trinkpause: durstiges Gesicht | Animation + SFX | `0021@2.6` | 00:01:11:09 | 2.53 s (76 F) | 21 | `naturoparc-overlay-04_tropfen` | C | draft |
+| 05 | Marker 10 | Forscherwand: Storch, von innen | Animation + SFX | `0027@0.1` | 00:01:22:03 | 2.00 s (60 F) | 24 | `naturoparc-overlay-05_storch-von-innen` | B | rejected |
+| 16 | Marker 32 | Mistkäfer: Iiih! | Animation + SFX | `0028@18.6` | 00:01:26:25 | 1.33 s (40 F) | 25 | `naturoparc-overlay-16_insekten` | B | draft |
+| 17 | Marker 36 | Nutrias: mampf mampf | Animation + SFX | `0033@7.73` | 00:01:33:09 | 1.53 s (46 F) | 28 | `naturoparc-overlay-17_mampf` | B | draft |
+| 06 | Marker 29 | Frösche: Froschchor | Animation + SFX | `0034@1.93` | 00:01:37:26 | 2.20 s (66 F) | 29 | `naturoparc-overlay-06_froschchor` | A | approved |
+| 07 | Marker 13 | Otter: Platscher + Applaus | Animation + SFX | `0037@3.1` | 00:01:46:20 | 1.33 s (40 F) | 32 | `naturoparc-overlay-07_otter-belohnung` | B | draft |
+| 08 | Marker 33 | Storchennest: Wo sind die Eier? | Animation + SFX | `0039@74.1` | 00:01:56:01 | 1.67 s (50 F) | 35 | `naturoparc-overlay-08_eier` | A | draft |
+| 09 | Marker 23 | Schwarze Schwäne: Frisur sitzt | Animation + SFX | `0041@19.57` | 00:02:00:19 | 2.00 s (60 F) | 36 | `naturoparc-overlay-09_frisur-sitzt` | B | approved |
+| 10 | Marker 34 | Ente: Party im Bach | Animation + SFX | `0042@3.8` | 00:02:06:04 | 2.00 s (60 F) | 37 | `naturoparc-overlay-10_ententanz` | A | draft |
+| 11 | Marker 24 | Sinnespfad: riechen | Animation + SFX | `0043@4.33` | 00:02:13:28 | 1.67 s (50 F) | 39 | `naturoparc-overlay-11_riechen` | A | approved |
+| 12 | Marker 25 | Sinnespfad: tasten (barfuß) | Animation + SFX | `0044@8.47` | 00:02:18:04 | 1.60 s (48 F) | 40 | `naturoparc-overlay-12_tasten` | A | approved |
+| 13 | Marker 18 | Wackelbrücke: Achtung, wackelig! | Animation + SFX | `0052@9.7` | 00:02:23:16 | 1.80 s (54 F) | 43 | `naturoparc-overlay-13_wackelig` | A | approved |
+| 14 | Marker 35 | Schwein: total zufrieden | Animation + SFX | `0053@16.9` | 00:02:30:29 | 1.60 s (48 F) | 46 | `naturoparc-overlay-14_zufrieden` | B | draft |
+| 15 | Marker 26 | Ziege: Herzen beim Kraulen | Animation + SFX | `0054@1.6` | 00:02:37:12 | 2.00 s (60 F) | 48 | `naturoparc-overlay-15_herzen` | B | draft |
 <!-- fx_batch:end -->
 
 ## CapCut-Einfügetabelle (finale Dateien, automatisch)

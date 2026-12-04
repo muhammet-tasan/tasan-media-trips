@@ -1,14 +1,14 @@
 // Config-driven renderer for short playful overlays (TASAN Playful Documentary Style, PRODUCTION_STANDARDS §12).
 // One effect = a list of typed elements (phrase, dots, notes, drop, scent, speed, sparkles, bird, bareprints, pin,
-// wobble, hearts) with positions in px on a 1920x1080 canvas and timing in frames at 30 fps. New effects are written as JSON
+// wobble, hearts, face, bubbles, icons, burst, clap, spin) with positions in px on a 1920x1080 canvas and timing in frames at 30 fps. New effects are written as JSON
 // config (e.g. src/<slug>/overlays/effects.json), not as new code. `track` = piecewise-linear [frame, dx, dy] offsets
 // so an element follows a camera pan or a moving animal. Transparent background; footage is never part of it.
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { PlayfulPhrase } from './PlayfulPhrase';
+import { PLAYFUL_FONT, PlayfulPhrase } from './PlayfulPhrase';
 import { SteppingDots } from './SteppingDots';
-import { BareFootPrint, FlyingStork, Heart, MusicNote, Sparkle, WaterDrop } from './shapes';
-import { CURVE, PLAYFUL, prog } from './tokens';
+import { BareFootPrint, Bubble, Egg, Face, FaceMood, FlyingStork, Hand, Heart, MusicNote, Sparkle, WaterDrop } from './shapes';
+import { CURVE, PLAYFUL, extrudeShadow, prog } from './tokens';
 
 type XY = [number, number];
 export type Track = [number, number, number][];
@@ -25,7 +25,14 @@ export type PlayfulElement =
 	| (Base & { type: 'bareprints'; items: [number, number, number, number, number, number][]; exitFrom: number; ouch?: number; tone?: 'green' | 'ivory' })
 	| (Base & { type: 'pin'; x: number; y: number; to: XY; at: number; exitFrom: number; color?: string })
 	| (Base & { type: 'wobble'; x: number; y: number; w: number; at: number; exitFrom: number; h?: number; wEnd?: number })
-	| (Base & { type: 'hearts'; items: [number, number, number, number][]; exitFrom: number; rise?: number; sway?: number; accent?: number });
+	| (Base & { type: 'hearts'; items: [number, number, number, number][]; exitFrom: number; rise?: number; sway?: number; accent?: number })
+	| (Base & { type: 'face'; x: number; y: number; size?: number; at: number; exitFrom: number; mood: FaceMood; moodTo?: FaceMood; switchAt?: number; shake?: [number, number, number]; bob?: number; tilt?: number })
+	| (Base & { type: 'bubbles'; items: [number, number, number, number, number, number][]; sway?: number })
+	| (Base & { type: 'icons'; items: [Glyph, number, number, number, number, number?][]; exitFrom: number; wiggle?: number })
+	| (Base & { type: 'burst'; items: [number, number, number, number, number?][]; color?: 'ivory' | 'orange' })
+	| (Base & { type: 'clap'; x: number; y: number; size?: number; at: number; exitFrom: number; beats: number[] })
+	| (Base & { type: 'spin'; x: number; y: number; rx: number; ry: number; at: number; exitFrom: number; speed?: number; arcs?: number });
+type Glyph = 'question' | 'exclaim' | 'egg' | 'eggGhost';
 
 export type PlayfulEffect = { id: string; duration: number; track?: Track; elements: PlayfulElement[] };
 
@@ -328,6 +335,160 @@ const Element: React.FC<{ el: PlayfulElement; f: number }> = ({ el, f }) => {
 						);
 					})}
 				</>
+			);
+		}
+		case 'face': {
+			// reaction face next to the subject: pops in (settle), optional mood switch with a quick squash, shudder, bob
+			const size = el.size ?? 150;
+			if (f < el.at) return null;
+			const mood = el.moodTo && el.switchAt !== undefined && f >= el.switchAt ? el.moodTo : el.mood;
+			const squash = el.switchAt !== undefined && f >= el.switchAt ? 1 - 0.14 * Math.sin(Math.PI * prog(f, el.switchAt, el.switchAt + 6)) : 1;
+			const s = CURVE.settle(prog(f, el.at, el.at + 10)) * out(f, el.exitFrom, 8);
+			const [sf, st, amp] = el.shake ?? [0, 0, 0];
+			const shake = f >= sf && f <= st ? amp * Math.sin((f - sf) * 2.6) * (1 - prog(f, sf, st) * 0.6) : 0;
+			const bob = (el.bob ?? 6) * Math.sin((f - el.at) / 6);
+			return (
+				<div style={abs(el.x - size / 2 + shake, el.y - size / 2 + bob, { transform: `rotate(${(el.tilt ?? 0) + shake * 0.5}deg) scale(${s * (2 - squash)}, ${s * squash})`, transformOrigin: '50% 90%' })}>
+					<Face size={size} mood={mood} t={f - el.at} />
+				</div>
+			);
+		}
+		case 'bubbles': {
+			// items [x, y, at, size, rise, life]: a bubble appears small, rises `rise` px with a sway and pops after `life` frames
+			const sway = el.sway ?? 9;
+			return (
+				<>
+					{el.items.map(([x, y, at, size, rise, life], i) => {
+						if (f < at) return null;
+						const tPop = at + life;
+						const t = prog(f, at, tPop);
+						const bx = x + sway * Math.sin((f - at) / 4 + i * 1.7) * t;
+						const by = y - rise * CURVE.sweep(t);
+						if (f < tPop) {
+							const g = 0.35 + 0.65 * CURVE.enter(prog(f, at, at + 8));
+							return (
+								<div key={i} style={abs(bx - size / 2, by - size / 2, { transform: `scale(${g * (1 + 0.06 * Math.sin((f - at) / 1.7))}, ${g})` })}>
+									<Bubble size={size} />
+								</div>
+							);
+						}
+						const p = prog(f, tPop, tPop + 9);
+						if (p >= 1) return null;
+						const r = size * (0.5 + 0.7 * CURVE.enter(p));
+						return (
+							<React.Fragment key={i}>
+								<svg width={1} height={1} style={abs(bx, by, { overflow: 'visible', filter: `drop-shadow(0 1.5px 0 ${C.deep})` })}>
+									<circle r={r} fill="none" stroke={C.ivory} strokeWidth={3 * (1 - p) + 0.5} opacity={1 - p} strokeDasharray={`${r * 0.5} ${r * 0.55}`} />
+								</svg>
+								{[-60, 0, 60, 180].map((deg, k) => {
+									const a = ((deg - 90) * Math.PI) / 180;
+									const d = r * 0.9 + size * 0.5 * p;
+									return <div key={k} style={abs(bx + Math.cos(a) * d - 3, by + Math.sin(a) * d - 3, { width: 6, height: 6, borderRadius: '50%', background: C.ivory, opacity: 1 - p, boxShadow: `0 1px 0 ${C.deep}` })} />;
+								})}
+							</React.Fragment>
+						);
+					})}
+				</>
+			);
+		}
+		case 'icons': {
+			// items [glyph, x, y, at, size, vanish?]: pop in (settle), gentle wiggle; `vanish` = frame where it goes "poof"
+			const wig = el.wiggle ?? 8;
+			return (
+				<>
+					{el.items.map(([g, x, y, at, size, vanish], i) => {
+						if (f < at) return null;
+						const s = CURVE.settle(prog(f, at, at + 9));
+						const gone = vanish !== undefined && vanish !== null ? prog(f, vanish, vanish + 5) : 0;
+						const o = Math.min(1, prog(f, at, at + 3) * 1.4) * out(f, el.exitFrom + i * 2, 7) * (1 - gone);
+						if (o <= 0) return null;
+						const rot = wig * Math.sin((f - at) / 4.5 + i * 1.9);
+						const scale = (0.3 + 0.7 * s) * (1 + 0.45 * gone);
+						const body =
+							g === 'egg' || g === 'eggGhost' ? (
+								<Egg size={size} ghost={g === 'eggGhost'} opacity={o} />
+							) : (
+								<div style={{ fontFamily: PLAYFUL_FONT, fontWeight: 700, fontSize: size, lineHeight: 1, color: i % 3 === 1 ? C.orange : C.ivory, textShadow: extrudeShadow(), opacity: o }}>{g === 'question' ? '?' : '!'}</div>
+							);
+						return (
+							<div key={i} style={abs(x - size * 0.3, y - size * 0.5, { transform: `rotate(${rot}deg) scale(${scale})`, transformOrigin: '50% 90%' })}>
+								{body}
+							</div>
+						);
+					})}
+				</>
+			);
+		}
+		case 'burst': {
+			// items [x, y, at, size, angle?]: three short impact/chew strokes fanning out from a point, gone after 9 frames (stroke ~ size/9)
+			const col = el.color === 'orange' ? C.orange : C.ivory;
+			return (
+				<>
+					{el.items.map(([x, y, at, size, angle = 0], i) => {
+						const p = prog(f, at, at + 9);
+						if (f < at || p >= 1) return null;
+						return (
+							<svg key={i} width={1} height={1} style={abs(x, y, { overflow: 'visible', transform: `rotate(${angle}deg)`, filter: LIFT })}>
+								{[-38, 0, 38].map((deg, k) => {
+									const a = ((deg - 90) * Math.PI) / 180;
+									const r0 = size * (0.3 + 0.45 * CURVE.enter(p));
+									const r1 = r0 + size * 0.6 * (1 - 0.6 * p);
+									return <line key={k} x1={Math.cos(a) * r0} y1={Math.sin(a) * r0} x2={Math.cos(a) * r1} y2={Math.sin(a) * r1} stroke={col} strokeWidth={Math.max(5, size / 9) * (1 - 0.4 * p)} strokeLinecap="round" opacity={1 - p * p} />;
+								})}
+							</svg>
+						);
+					})}
+				</>
+			);
+		}
+		case 'clap': {
+			// two hands that meet on every beat (frames), small impact strokes above each clap
+			const size = el.size ?? 110;
+			if (f < el.at) return null;
+			const s = CURVE.settle(prog(f, el.at, el.at + 9)) * out(f, el.exitFrom, 7);
+			const near = el.beats.reduce((m, b) => Math.min(m, Math.abs(f - b)), 99);
+			const gap = size * (0.08 + 0.32 * Math.min(1, near / 3));
+			const hit = el.beats.find((b) => f >= b && f < b + 7);
+			return (
+				<div style={abs(el.x, el.y, { transform: `scale(${s})`, transformOrigin: '0 0' })}>
+					{[-1, 1].map((side) => (
+						<div key={side} style={abs(side < 0 ? -gap - size * 0.74 : gap, -size / 2, { transform: `${side < 0 ? 'scaleX(-1) ' : ''}rotate(${side * (8 + 10 * Math.min(1, near / 3))}deg)`, transformOrigin: '50% 100%' })}>
+							<Hand size={size} />
+						</div>
+					))}
+					{hit !== undefined ? (
+						<Element el={{ type: 'burst', items: [[0, -size * 0.6, hit, size * 0.55]] }} f={f} />
+					) : null}
+				</div>
+			);
+		}
+		case 'spin': {
+			// comic rotation arcs on a perspective ellipse around a spinning subject (arrow heads lead the turn)
+			const n = el.arcs ?? 2;
+			const sp = el.speed ?? 14;
+			if (f < el.at) return null;
+			const o = Math.min(1, prog(f, el.at, el.at + 5) * 1.3) * out(f, el.exitFrom, 8);
+			const grow = CURVE.enter(prog(f, el.at, el.at + 10));
+			const rx = el.rx * (0.7 + 0.3 * grow);
+			const ry = el.ry * (0.7 + 0.3 * grow);
+			const pt = (deg: number): XY => [Math.cos((deg * Math.PI) / 180) * rx, Math.sin((deg * Math.PI) / 180) * ry];
+			return (
+				<svg width={1} height={1} style={abs(el.x, el.y, { overflow: 'visible', opacity: o, filter: LIFT })}>
+					{Array.from({ length: n }).map((_, i) => {
+						const a0 = sp * (f - el.at) + (360 / n) * i;
+						const pts = Array.from({ length: 13 }).map((__, k) => pt(a0 + (k / 12) * 75));
+						const [hx, hy] = pts[12];
+						const [px, py] = pts[10];
+						const ang = Math.atan2(hy - py, hx - px);
+						const head = [0, 2.5, -2.5].map((da) => (da === 0 ? [hx + Math.cos(ang) * 14, hy + Math.sin(ang) * 14] : [hx + Math.cos(ang + da) * 12, hy + Math.sin(ang + da) * 12]));
+						return (
+							<React.Fragment key={i}>
+								<polyline points={pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')} fill="none" stroke={C.ivory} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+								<polygon points={head.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')} fill={i === 0 ? C.orange : C.ivory} />
+							</React.Fragment>
+						);
+					})}
+				</svg>
 			);
 		}
 		default:

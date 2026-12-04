@@ -119,7 +119,7 @@ def rows(c):
         t0 = c.start(e)
         seg = dr.segment_at(c.draft, t0 + 0.001)[0] if t0 is not None else None
         out.append((e, t0, seg))
-    return out
+    return sorted(out, key=lambda r: (r[1] is None, r[1] or 0))  # video order (new effects may have higher ids)
 
 
 def cmd_table(c, ids):
@@ -151,8 +151,10 @@ def window(c, e, t0):
     return max(0.0, ws), min(c.main[-1]["end"], we)
 
 
-def proxy_name(i):
-    return f"seg{i:02d}.mp4"
+def proxy_name(i, s):
+    """Cache key = segment number + clip + source range: a trimmed or replaced segment gets a new proxy automatically."""
+    clip = re.sub(r"[^0-9A-Za-z]", "", s["clip"] or "x")[-8:]
+    return f"seg{i:02d}_{clip}_{round(s['source_start'] * 100)}_{round(s['duration'] * 100)}.mp4"
 
 
 def needed_segments(c):
@@ -170,7 +172,7 @@ def needed_segments(c):
 def cmd_proxies(c, ids):
     raw_dir = c.info.get("raw_dir") or ""
     for i, s in sorted(needed_segments(c).items()):
-        dst = os.path.join(c.pub, proxy_name(i))
+        dst = os.path.join(c.pub, proxy_name(i, s))
         if os.path.isfile(dst) and os.path.getsize(dst) > 0:
             continue
         src = s["path"] if os.path.isfile(s["path"]) else os.path.join(raw_dir, s["file"])
@@ -179,7 +181,7 @@ def cmd_proxies(c, ids):
             continue
         ff("-ss", f"{s['source_start']:.3f}", "-t", f"{s['duration'] * s['speed'] + 0.1:.3f}", "-i", src, "-vf", "scale=1280:720", "-r", "30",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", dst)
-        print("proxy", proxy_name(i), s["file"], f"{s['duration']:.2f} s")
+        print("proxy", proxy_name(i, s), s["file"], f"{s['duration']:.2f} s")
 
 
 def clean_vo(text):
@@ -201,8 +203,8 @@ def cmd_reel(c, ids):
         clips = []
         for i, s in enumerate(c.main, 1):
             a, b = max(ws, s["start"]), min(we, s["end"])
-            if b - a > 0.01 and os.path.isfile(os.path.join(c.pub, proxy_name(i))):
-                clips.append({"src": proxy_name(i), "at": CARD + round((a - ws) * FPS), "from": round((a - s["start"]) * FPS), "dur": round((b - a) * FPS)})
+            if b - a > 0.01 and os.path.isfile(os.path.join(c.pub, proxy_name(i, s))):
+                clips.append({"src": proxy_name(i, s), "at": CARD + round((a - ws) * FPS), "from": round((a - s["start"]) * FPS), "dur": round((b - a) * FPS)})
         vo = []
         for p in passages:
             if p["start"] < we and p["start"] + p["est"] > ws:
