@@ -36,6 +36,6 @@ This project includes eleven specialized commands to streamline workflow:
 
 10. **`/my-review-check`** — TASAN Review Check for the active video: open-ended Google review analysis, the most valuable visitor insights (default five) with one original review each as evidence, editorial headlines, voice-over and scene plan; stops at your content approval (then configures the Remotion component).
 
-11. **`/my-retrospective`** — Structured retrospective after a video is finished (stage S16): what worked, what cost time, evidence vs. assumption (YouTube metrics when available), and every improvement routed to its owning doc/skill/template/script/component.
+11. **`/my-retrospective`** — Structured retrospective after a video is finished (stage S14): what worked, what cost time, evidence vs. assumption (YouTube metrics when available), and every improvement routed to its owning doc/skill/template/script/component.
 
 These commands maintain PROJECT_STATUS.md as architectural memory, ensuring continuity across sessions and handoffs.

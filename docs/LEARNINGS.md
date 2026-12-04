@@ -1,6 +1,6 @@
 # TASAN MEDIA Trips — Learnings (alle Videos)
 
-Sammlung von Erkenntnissen, Tipps und Tricks, die in jedem Video dazukommen. Wird am Ende jeder Session (Closeout) und im Rückblick (Prozessstufe S13) ergänzt und vor jeder Prozessstufe gelesen (`/my-next-task`, `/my-review-roughcut`). Kurz halten: ein Eintrag = eine Erkenntnis, mit Quelle und der Stufe, auf die sie wirkt.
+Sammlung von Erkenntnissen, Tipps und Tricks, die in jedem Video dazukommen. Wird am Ende jeder Session (Closeout) und im Rückblick (Prozessstufe S14) ergänzt und vor jeder Prozessstufe gelesen (`/my-next-task`, `/my-review-roughcut`). Kurz halten: ein Eintrag = eine Erkenntnis, mit Quelle und der Stufe, auf die sie wirkt.
 
 Format: `- **Learning** — Warum/Wie. *(Quelle, Datum · Stufe)*`
 
@@ -116,7 +116,7 @@ Stil und Regeln: `docs/PRODUCTION_STANDARDS.md` §12 (aus sechs Iterationen V1�
 - **Weniger ist hochwertiger:** Beim Flug zum Wasserzeichen wählte der Nutzer die kürzere Bewegung (42 statt 54 Frames) mit gerader Bahn (bahn 0) und halbierter Bewegungsunschärfe statt der gekrümmten Bahn mit starken Effekten — komplexere Bahnen und stärkere Effekte sind nicht automatisch hochwertiger; mit der einfacheren Fassung beginnen und Effekte nur bei sichtbarem Mehrwert steigern. *(2026-12-01 · S7)*
 - **Abgeschnittener Glint im alten Intro = Crop-Rechteck** (20 px Feather, `overflow: hidden`), nicht das Licht selbst; weiche Abdunklung als vollflächiger Radialverlauf, der vor seinem Rand auf 0 läuft (Smootherstep-Stopps), zeigt weder Kante noch Banding. *(2026-11-30 · S7)*
 
-## Ton & Musik (S9/S10 Musik, S13 Mix; bis 2026-12-02 S10)
+## Ton & Musik (S9/S10 Musik; Mix-Stufe S13 am 2026-12-05 gestrichen; bis 2026-12-02 S10)
 - **Beat-Erkennung nur auf < 2 kHz** — Spectral Flux über alle Frequenzen rastete bei „Elegant Travel Background“ (100 BPM) auf den Offbeat-Hi-Hats ein (Median 290 ms neben CapCuts Beat-Raster); auf Bass/Mitten (< 2 kHz) stimmten 92 % der Beats auf ±50 ms (Median 19 ms). Tempo aus der Steigung des Beat-Rasters, nicht aus dem Median der Abstände (Frame-Quantisierung). *(Music Cut, 2026-12-02 · S10)*
 - **CapCut speichert Musikdatei und eigene Beat-Analyse im Entwurf** — `materials.audios[].path` (Cache `…/Cache/music/<hash>.mp3`), `materials.beats[].ai_beats.beats_path` (`.beat` = JSON `{"time": [ms…]}`), Quell-Offset und Timeline-Position im Audio-Segment → Music Cut ohne Export und ohne Nachfrage nach der Datei; CapCuts Raster dient als Gegenprobe. *(2026-12-02 · S9/S10)*
 - **Remotions ffmpeg hat keine Raw-PCM-Muxer** (`f32le`/`s16le` fehlen) → zum Analysieren als temporäre 16-Bit-WAV dekodieren; numpy reicht für BPM/Beats/Abschnitte, librosa/scipy sind nicht nötig. *(2026-12-02 · S10)*

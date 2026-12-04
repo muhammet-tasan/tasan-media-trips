@@ -1,6 +1,6 @@
 ---
 name: my-next-task
-description: Tell the next task for the active video from the production process S1-S16 and its priority rules (docs/PRODUCTION_PROCESS.md - content before polish, Story Cut vs. Music Cut, effects last), evidence in the project and the CapCut draft (incl. marker check), docs/LEARNINGS.md, who does it, and start it on request
+description: Tell the next task for the active video from the production process S1-S14 and its priority rules (docs/PRODUCTION_PROCESS.md - content before polish, Story Cut vs. Music Cut, effects last), evidence in the project and the CapCut draft (incl. marker check), docs/LEARNINGS.md, who does it, and start it on request
 disable-model-invocation: true
 ---
 # /my-next-task
@@ -16,7 +16,7 @@ Process navigator: the user should never have to work out which step is due. Wor
    - `out/<slug>/`, `git log -5` (also shows parallel workstreams).
    - If `effect_markers.json` exists or overlays are inserted and the draft was saved after the last marker check: run `python3 scripts/capcut-draft/marker_check.py <slug>` (priority rule 2).
 3. Determine the current stage with the "Erledigt, wenn" and "Voraussetzung" columns. A stage that is proven done is never restarted (principle 7) — after cut changes only check that its results still fit (markers, graphic durations, overlay timecodes). If the evidence disagrees with **Process step** in the status file, say so and trust the evidence (correct the field when the user confirms). If you cannot tell (e.g. "Schnitt steht" missing), ask exactly that one question.
-3b. **Pick the next task with the priority rules** (first match wins): (1) finish a started workstream waiting for an approval or a last step, (2) cut changed since the last check and markers/overlays exist → marker check, (3) next step is the user's (S2/S3 cut, S8 markers + joint effect review, S9 recording, S10 music, approvals) → name it and offer the next independent *content* task for Claude, (4) content gaps in order S1 → S9 incl. the creative effect phase S8 (research before building; independent parts may run early), (5) after the milestone: S10 music → S11 Music Cut → S12 final effect sync + rhythmic effects → S13–S16, (6) channel components unrelated to the active video only on request. The user may override at any time — follow and mention the deviation in one sentence; a lasting deviation is recorded with its reason in the video's section of `PROJECT_STATUS.md`.
+3b. **Pick the next task with the priority rules** (first match wins): (1) finish a started workstream waiting for an approval or a last step, (2) cut changed since the last check and markers/overlays exist → marker check, (3) next step is the user's (S2/S3 cut, S8 markers + joint effect review, S9 recording, S10 music, approvals) → name it and offer the next independent *content* task for Claude, (4) content gaps in order S1 → S9 incl. the creative effect phase S8 (research before building; independent parts may run early), (5) after the milestone: S10 music → S11 Music Cut → S12 final effect sync + rhythmic effects (manual, user) → S13 publish → S14 retrospective, (6) channel components unrelated to the active video only on request. The user may override at any time — follow and mention the deviation in one sentence; a lasting deviation is recorded with its reason in the video's section of `PROJECT_STATUS.md`.
 4. Answer, short:
    - **Stage** (S-number + name) and the evidence (parallel stages/workstreams in one line),
    - **Next task** with the rule that selected it, **who does it** (user / Claude), and what Claude can start right now,
@@ -27,16 +27,16 @@ Process navigator: the user should never have to work out which step is due. Wor
 
 ## Stage tools (what "run the step" means)
 - S1: footage analysis (`scripts/footage-analysis/`), research per standards §14.1 → `TRIP_INFO.md`.
-- S3/S14: `/my-review-roughcut` (Story Cut review; final round in S14).
+- S3: `/my-review-roughcut` (Story Cut review).
 - S4: hook per standards §4 → `HOOK.md`; music for the hook may be chosen here (music-led sequence); `music_cut.py analyze <file>` helps cut it on the music.
 - S5/S6: `/my-remotion-library` → `/my-motion-design` (§13); Route Check `scripts/new-route-check.py`; Review Check `/my-review-check`.
-- After any cut change (any stage S3–S14): `python3 scripts/capcut-draft/timeline_sync.py <slug>` first — re-analyse only segments reported *neu/getrimmt*, reuse everything *verschoben*; `--accept` after the analysis.
+- After any cut change (any stage S3–S12): `python3 scripts/capcut-draft/timeline_sync.py <slug>` first — re-analyse only segments reported *neu/getrimmt*, reuse everything *verschoben*; `--accept` after the analysis.
 - S7: narration per standards §15 (binding TASAN style, 25–35 % speech in the main part, humour plan per effect marker) → texts + content anchors in `analysis/<slug>/narration_scenes.json`, `python3 scripts/narration/narration_plan.py plan <slug> --write` until no warning → `NARRATION.md`; one preferred version per passage, read the whole text as one story.
 - S8: creative effect phase via `/my-playful-animation` (batch): `marker_check.py` → all effects as config in `src/<slug>/overlays/effects.json` → `python3 scripts/playful/fx_batch.py <slug> all` → one joint review reel → fix only what the user flags → `fx_batch.py <slug> export <ids>`; text/pause/cut recommendations documented, never silent text changes (standards §17).
 - S9: after recording: read voice-over clip positions from the draft, adapt graphic durations (Route Check `timing`, Review Check `voiceOverDauer`), re-render; `fx_batch.py <slug> table` shows whether effects still sit on their content.
 - S11: `python3 scripts/music-cut/music_cut.py recommend <slug> --md analysis/<slug>/MUSIC_CUT.md`, then weigh every row against picture content, motion, narration and dramaturgy before showing the user the useful ones (standards §16).
 - S12: **manual user step in CapCut (since 2026-12-05)** — never pick it as a Claude task; only remind the user and wait for "S12 done". On explicit request only: `timeline_sync.py` → `marker_check.py` → `fx_batch.py <slug> table` (standards §17.8).
-- S15: three variants for title/thumbnail/description, chapters. S16: `/my-retrospective`.
+- S13: three variants for title/thumbnail/description, chapters. S14: `/my-retrospective`. (Mix and grading/QC were removed from the process on 2026-12-05 — never propose them as stages.)
 
 ## Rules
 - No audio analysis (levels, loudness, noise, speech, voice-over, mix) — the user's job. **Only exception:** the structure analysis of the chosen music file in S4/S11 via `scripts/music-cut/music_cut.py` (standards §16.4). Keep answers compact — no technical analysis reports.
