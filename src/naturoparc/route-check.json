@@ -25,7 +25,7 @@
         "lon": 7.3585,
         "lat": 48.0794
       },
-      "at": 11.6
+      "at": 7.8
     },
     {
       "key": "strasbourg",
@@ -36,7 +36,7 @@
         "lon": 7.7521,
         "lat": 48.5734
       },
-      "at": 13.0
+      "at": 8.1
     },
     {
       "key": "freiburg",
@@ -47,7 +47,7 @@
         "lon": 7.8421,
         "lat": 47.999
       },
-      "at": 14.4
+      "at": 8.4
     },
     {
       "key": "basel",
@@ -59,7 +59,7 @@
         "lon": 7.5886,
         "lat": 47.5596
       },
-      "at": 15.8,
+      "at": 8.7,
       "labelOffset": {
         "x": 30,
         "y": 12
@@ -71,16 +71,16 @@
   "infoLines": [
     {
       "text": "Parkplatz · kostenlos",
-      "at": 6.5
+      "at": 4.6
     },
     {
       "text": "Auch mit dem Bus ab Colmar",
-      "at": 9
+      "at": 6.0
     },
     {
       "text": "Linie 106 Colmar → Hunawihr",
       "size": "detail",
-      "at": 10.5
+      "at": 6.6
     }
   ],
   "countryLabels": [
@@ -113,8 +113,8 @@
   "timing": {
     "destinationAt": 1.5,
     "establishSeconds": 1.5,
-    "fadeSeconds": 0.6,
-    "endImageAt": 16.9,
+    "fadeSeconds": 0.7,
+    "endImageAt": 9.3,
     "plate": {
       "at": 1.5,
       "fade": 0.8
@@ -123,20 +123,20 @@
       "at": 1.5
     },
     "tagline": {
-      "at": 3.5
+      "at": 2.5
     },
     "location": {
-      "at": 5
-    }
+      "at": 3.4
+    },
+    "originDrawSeconds": 0.5,
+    "labelDelaySeconds": 0.2,
+    "labelFadeSeconds": 0.3,
+    "smoothRoutes": true
   },
   "mapEmphasis": {
     "borders": {
       "color": "rgba(25,59,43,0.78)",
-      "width": 3.4,
-      "dash": [
-        14,
-        7
-      ]
+      "width": 3.4
     },
     "rivers": {
       "color": "rgba(58,138,176,0.95)",

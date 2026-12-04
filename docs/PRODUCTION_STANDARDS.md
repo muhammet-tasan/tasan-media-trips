@@ -202,7 +202,7 @@ Gilt für jede Remotion-Szene, die als eigene MP4 in CapCut importiert wird (Rou
 
 ## 11. Route-Check-Designstandard (verbindlich)
 
-Jeder neue Route Check nutzt standardmäßig das Theme **`editorial`** («Editorial Travel Map», final abgenommen 2026-11-27): Inter, Waldgrün `#193B2B` für Titel/Ortsnamen/Icons, Graugrün `#526457` für Sekundärtext, Terrakotta `#C45E32` nur für Routen, Fahrzeiten und Zielmarker; Infoblock ohne Container/Milchglas, linksbündig bei 8 % der Breite, SVG-Linien-Icons statt Emojis, helle Textkontur statt Tafel, abgeschwächte Karte ohne Orts-Labels. Abweichung (`light`/`dark`) nur mit dokumentiertem Grund. Maße und Begründung: `docs/BROLL_GUIDELINES.md` §14; Komponente: `docs/REMOTION_LIBRARY.md` (RouteCheck, Icon). Export: §10.
+Jeder neue Route Check nutzt standardmäßig das Theme **`editorial`** («Editorial Travel Map», final abgenommen 2026-11-27): Inter, Waldgrün `#193B2B` für Titel/Ortsnamen/Icons, Graugrün `#526457` für Sekundärtext, Terrakotta `#C45E32` nur für Routen, Fahrzeiten und Zielmarker; Infoblock ohne Container/Milchglas, linksbündig bei 8 % der Breite, SVG-Linien-Icons statt Emojis, helle Textkontur statt Tafel, abgeschwächte Karte ohne Orts-Labels, Ländergrenzen als durchgezogene Linien (seit 2026-12-04). Tempo: Infoblock in gleichmäßigen ~1-s-Schritten, die Fahrzeiten danach als schnelle Folge (~0,3 s Abstand, weiches Routen-Easing), Lesezeit im Endbild (Referenz NaturOparC v4, `BROLL_GUIDELINES` §13). Abweichung (`light`/`dark`) nur mit dokumentiertem Grund. Maße und Begründung: `docs/BROLL_GUIDELINES.md` §14; Komponente: `docs/REMOTION_LIBRARY.md` (RouteCheck, Icon). Export: §10.
 
 
 ## 12. TASAN Playful Documentary Style (verbindlich, freigegeben 2026-11-29)

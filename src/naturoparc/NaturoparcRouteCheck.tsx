@@ -20,14 +20,15 @@ export const NaturoparcRouteCheckNoPlate: React.FC<RouteCheckProps> = ({ holdSec
 );
 
 // Editorial Travel Map variant: theme 'editorial' (Inter, forest green/terracotta, container-free left-aligned block, SVG icons).
-// Same routes, animations, order and timing as the other variants (`at` values unchanged).
+// Same routes, animations, order and timing as the other variants (`at` values taken from route-check.json).
+const infoAt = (i: number) => (config as RouteCheckConfig).infoLines?.[i]?.at;
 export const NATUROPARC_ROUTE_CHECK_EDITORIAL_CONFIG: RouteCheckConfig = {
 	...(config as RouteCheckConfig),
 	theme: 'editorial',
 	infoLines: [
-		{ text: 'Kostenloser Parkplatz', icon: 'parking', at: 6.5 },
-		{ text: 'Busverbindung', icon: 'bus', at: 9 },
-		{ text: 'Linie 106 · Colmar → Hunawihr', size: 'detail', at: 10.5 },
+		{ text: 'Kostenloser Parkplatz', icon: 'parking', at: infoAt(0) },
+		{ text: 'Busverbindung', icon: 'bus', at: infoAt(1) },
+		{ text: 'Linie 106 · Colmar → Hunawihr', size: 'detail', at: infoAt(2) },
 	],
 	destination: { ...(config as RouteCheckConfig).destination, location: 'Hunawihr · bei Colmar' },
 };

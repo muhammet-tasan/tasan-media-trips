@@ -88,6 +88,13 @@ export type RouteCheckTiming = {
 	establishSeconds?: number;
 	firstOriginAt?: number;
 	originStep?: number;
+	/** Route draw duration per origin in s (default 0.8). */
+	originDrawSeconds?: number;
+	/** Origin label (place + driving time): start after the route start and fade duration in s (defaults 16/30 + 16/30). */
+	labelDelaySeconds?: number;
+	labelFadeSeconds?: number;
+	/** Ease the route draw (easeInOutCubic) instead of linear (default false). */
+	smoothRoutes?: boolean;
 	/** Default fade-in duration of all text blocks (default 0.6) incl. a small upward move. */
 	fadeSeconds?: number;
 	/** Start of the static end image; total duration = endImageAt + holdSeconds (default: after the last reveal). */
@@ -152,6 +159,7 @@ const THEMES: Record<'dark' | 'light' | 'editorial', Theme> = {
 // (`endImageAt` + `holdSeconds`). The plate keeps its final size from the start, so nothing shifts.
 const ORIGIN_DRAW = 24;
 const LABEL_IN = 32; // marker + label fully visible this many frames after an origin starts
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 type Block = { at: number; dur: number };
 
@@ -167,9 +175,12 @@ export const routeCheckTimeline = (cfg: RouteCheckConfig, holdSeconds: number, f
 	const establish = f(t.establishSeconds ?? 2);
 	const firstOrigin = f(t.firstOriginAt ?? 4);
 	const step = f(t.originStep ?? 62 / 30);
+	const draw = Math.max(1, t.originDrawSeconds !== undefined ? f(t.originDrawSeconds) : ORIGIN_DRAW);
+	const labelDelay = t.labelDelaySeconds !== undefined ? f(t.labelDelaySeconds) : LABEL_IN / 2;
+	const labelFade = Math.max(1, t.labelFadeSeconds !== undefined ? f(t.labelFadeSeconds) : LABEL_IN / 2);
 	const phases = cfg.origins.map((o, i) => {
 		const start = o.at !== undefined ? f(o.at) : firstOrigin + i * step;
-		return { key: o.key, start, drawEnd: start + ORIGIN_DRAW, end: start + LABEL_IN };
+		return { key: o.key, start, drawEnd: start + draw, labelAt: start + labelDelay, labelFade, end: start + labelDelay + labelFade };
 	});
 	const title = block(t.title, destSec);
 	const tagline = block(t.tagline, destSec);
@@ -407,6 +418,7 @@ export const RouteCheck: React.FC<{ config: RouteCheckConfig; routesFile: string
 								color={origin.emphasis ? th.routeMain : th.routeSecondary}
 								casingColor={th.routeCasing}
 								width={origin.emphasis ? 4 : 3}
+								easing={config.timing?.smoothRoutes ? easeInOutCubic : undefined}
 							/>
 						);
 					})}
@@ -415,8 +427,10 @@ export const RouteCheck: React.FC<{ config: RouteCheckConfig; routesFile: string
 					{config.origins.map((origin, i) => {
 						const phase = phases[i];
 						const px = map.project([origin.coords.lon, origin.coords.lat]);
-						const labelOpacity = interpolate(frame, [phase.start + 16, phase.start + 32], [0, 1], CLAMP);
-						const labelY = interpolate(frame, [phase.start + 16, phase.start + 32], [10, 0], CLAMP);
+						const labelP = interpolate(frame, [phase.labelAt, phase.labelAt + phase.labelFade], [0, 1], CLAMP);
+						const labelE = config.timing?.smoothRoutes ? easeOutCubic(labelP) : labelP;
+						const labelOpacity = labelE;
+						const labelY = (1 - labelE) * 10;
 						const radius = origin.emphasis ? 10 : 7;
 						const off = origin.labelOffset ?? (ed ? { x: origin.emphasis ? 26 : 30, y: origin.emphasis ? -16 : -14 } : { x: origin.emphasis ? 100 : 30, y: origin.emphasis ? 46 : -14 });
 						return (

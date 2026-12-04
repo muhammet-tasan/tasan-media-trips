@@ -17,9 +17,12 @@ export const RouteDraw: React.FC<{
 	/** Line width in px (default 3); casing is `casingExtra` wider. */
 	width?: number;
 	casingExtra?: number;
-}> = ({ points, start, end, color, casingColor, width = 3, casingExtra = 2.2 }) => {
+	/** Optional easing of the draw progress (default linear). */
+	easing?: (t: number) => number;
+}> = ({ points, start, end, color, casingColor, width = 3, casingExtra = 2.2, easing }) => {
 	const frame = useCurrentFrame();
-	const progress = interpolate(frame, [start, end], [0, 1], CLAMP);
+	const linear = interpolate(frame, [start, end], [0, 1], CLAMP);
+	const progress = easing ? easing(linear) : linear;
 	const d = `M ${points.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L ')}`;
 	const common = { d, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round', pathLength: 1, strokeDasharray: 1, strokeDashoffset: 1 - progress } as const;
 	return (
