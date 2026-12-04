@@ -26,7 +26,7 @@
       "kind": "animation",
       "anchor": "0014@29.03",
       "duration": 66,
-      "status": "draft",
+      "status": "approved",
       "priority": "A",
       "idea": "Die kleine Schildkröte schwimmt an den voll besetzten Baumstamm — alle Plätze belegt. Aus ihrer Sicht: „Und ich?“ (kürzer und frecher als „Kein Platz :(“ / „Wo soll ich hin?“), daneben ein enttäuschtes Gesicht mit Träne, das ihr folgt. Ton: echte Posaune „wah-wah“ (Mixkit Trombone disappoint).",
       "track": [],
@@ -60,7 +60,7 @@
           [10, "sample", ["mixkit-0744-trombone-disappoint", 0.0, 2.3, 0.7, 0, 0.005, 0.35, 0]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: unverändert freigegeben. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben. | Runde 4 (Nutzer, 2026-12-04, neue Marker): Text überarbeiten (Richtung „Kein Platz :(“ / „Hier ist alles besetzt!“ / „Und wo soll ich hin?“), enttäuschte Mimik + kurzer humorvoller Sound.",
+      "feedback": "Nutzer-Review 2026-12-03: unverändert freigegeben. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben. | Runde 4 (Nutzer, 2026-12-04, neue Marker): Text überarbeiten (Richtung „Kein Platz :(“ / „Hier ist alles besetzt!“ / „Und wo soll ich hin?“), enttäuschte Mimik + kurzer humorvoller Sound. Runde 4 freigegeben (Nutzer, 2026-12-04): \"es ist alles ok\".",
       "insertNote": "nach P2; Gesicht folgt der kleinen Schildkröte"
     },
     {
@@ -71,7 +71,7 @@
       "kind": "animation",
       "anchor": "0017@0.4",
       "duration": 66,
-      "status": "draft",
+      "status": "approved",
       "idea": "Bei der Koi-Fütterung steigen neben den Koi-Mäulern unterschiedlich große Luftblasen auf (seitliches Schwanken, verschiedene Tempi) und zerplatzen an der Oberfläche — jedes Platzen ist ein echtes „Blubb“ (Mixkit-Aufnahmen, Tonhöhe nach Blasengröße: groß = tiefer).",
       "priority": "B",
       "elements": [
@@ -96,7 +96,7 @@
           [55, "sample", ["mixkit-3000-liquid-bubble", 0, 0.35, 0.75, 0, 0.005, 0.03, 0]]
         ]
       },
-      "feedback": "Runde 4 (Nutzer, 2026-12-04, neue Marker): Animation mit unterschiedlich großen, natürlich aufsteigenden Luftblasen, einzelne zerplatzen; synchronisierte verspielte „Blup Blup“-Geräusche; gut in die Wasserszene integriert.",
+      "feedback": "Runde 4 (Nutzer, 2026-12-04, neue Marker): Animation mit unterschiedlich großen, natürlich aufsteigenden Luftblasen, einzelne zerplatzen; synchronisierte verspielte „Blup Blup“-Geräusche; gut in die Wasserszene integriert. Runde 4 freigegeben (Nutzer, 2026-12-04): \"es ist alles ok\".",
       "insertNote": "Kinderhände im Bild: Blasen liegen zwischen Händen und Koi"
     },
     {
@@ -107,7 +107,7 @@
       "kind": "animation",
       "anchor": "0021@2.6",
       "duration": 76,
-      "status": "draft",
+      "status": "approved",
       "priority": "C",
       "idea": "Ein völlig verdurstetes Gesicht (Zunge hängt heraus, Schweißtropfen) wartet neben dem Wassertropfen-Schild; der Tropfen fällt ins Schild = Trinken (echte Schluck-Geräusche), dann Erleichterung: das Gesicht wird selig, „Aaah“, und erst jetzt „Trinkpause.“",
       "track": [[0, 0, 0], [64, -17, 12]],
@@ -157,7 +157,7 @@
           [44, "sample", ["mixkit-2832-satisfied-drink-voice", 0, 1.1, 0.9, 0, 0.005, 0.3, 0]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: gut; kurzen Text „Trinkpause“ ergänzen. | Nutzer-Review 2 (2026-12-04): vollständig freigegeben. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben. | Runde 4 (Nutzer, 2026-12-04, neue Marker): Text „Trinkpause“ bleibt; lustiges animiertes Gesicht, extrem durstig (Zunge, Tropfen), Erleichterung beim Trinken, Schlürf-/Trink-/Erleichterungsgeräusch.",
+      "feedback": "Nutzer-Review 2026-12-03: gut; kurzen Text „Trinkpause“ ergänzen. | Nutzer-Review 2 (2026-12-04): vollständig freigegeben. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben. | Runde 4 (Nutzer, 2026-12-04, neue Marker): Text „Trinkpause“ bleibt; lustiges animiertes Gesicht, extrem durstig (Zunge, Tropfen), Erleichterung beim Trinken, Schlürf-/Trink-/Erleichterungsgeräusch. Runde 4 freigegeben (Nutzer, 2026-12-04): \"es ist alles ok\".",
       "insertNote": "stille Stelle, P3 beginnt danach"
     },
     {
@@ -254,7 +254,7 @@
       "anchor": "0037@3.1",
       "after": "0035@14.9",
       "duration": 40,
-      "status": "draft",
+      "status": "approved",
       "priority": "B",
       "idea": "Belohnung für die Geduld, nur Ton (das Bild gehört dem Otter): ein deutlich erkennbarer, echter Platscher genau beim Abtauchen des Otters (Clip 0037 ≈ 3,13 s: Körper knickt ab, Schwanz an der Oberfläche), danach ein kurzer, leiser Applaus einer kleinen Gruppe. Gewählt aus drei Varianten (A Harfe, B Applaus, C Chor), Platscher in der Endfassung ersetzt. Runde 4: Applaus deutlicher als humorvolle Anerkennung (kleine Gruppe jubelt und klatscht, Mixkit #518) und zwei klatschende Hände oben rechts im Takt — der Otter bleibt frei.",
       "elements": [
@@ -268,7 +268,7 @@
           "beats": [11, 16, 21, 26, 31]
         }
       ],
-      "feedback": "Nutzer-Review 2026-12-03: bisheriger Effekt gefällt nicht; hochwertiger, natürlicher Wasser-/Wow-Moment als kleine Belohnung, nicht kitschig. | Nutzer-Review 2 (2026-12-04): Wasser und Erfolgsklang gefallen beide nicht; Sound komplett neu: realistisches Wasser + kurzer hochwertiger Wow-/Erfolgsmoment, überraschend, emotional, nicht kindisch/kitschig, keine künstlichen Glocken; ausnahmsweise drei Varianten zum Vergleich; Otter bleibt visuell im Mittelpunkt. | Finale Freigabe (Nutzer, 2026-12-04): Variante B (Applaus) gewählt; Applaus unverändert; bisherigen Wasserklang ersetzen durch deutlich erkennbaren natürlichen Platscher (Schlag auf die Wasseroberfläche / Eintauchen), exakt auf die Bewegung des Otters, danach Applaus; sonst nichts. | Runde 4 (Nutzer, 2026-12-04, neue Marker): bestehenden Effekt um passenden Applaus ergänzen, optional klatschende Hände/begeisterte Reaktion; humorvolle Anerkennung der Leistung; sinnvolle Elemente erhalten.",
+      "feedback": "Nutzer-Review 2026-12-03: bisheriger Effekt gefällt nicht; hochwertiger, natürlicher Wasser-/Wow-Moment als kleine Belohnung, nicht kitschig. | Nutzer-Review 2 (2026-12-04): Wasser und Erfolgsklang gefallen beide nicht; Sound komplett neu: realistisches Wasser + kurzer hochwertiger Wow-/Erfolgsmoment, überraschend, emotional, nicht kindisch/kitschig, keine künstlichen Glocken; ausnahmsweise drei Varianten zum Vergleich; Otter bleibt visuell im Mittelpunkt. | Finale Freigabe (Nutzer, 2026-12-04): Variante B (Applaus) gewählt; Applaus unverändert; bisherigen Wasserklang ersetzen durch deutlich erkennbaren natürlichen Platscher (Schlag auf die Wasseroberfläche / Eintauchen), exakt auf die Bewegung des Otters, danach Applaus; sonst nichts. | Runde 4 (Nutzer, 2026-12-04, neue Marker): bestehenden Effekt um passenden Applaus ergänzen, optional klatschende Hände/begeisterte Reaktion; humorvolle Anerkennung der Leistung; sinnvolle Elemente erhalten. Runde 4 freigegeben (Nutzer, 2026-12-04): \"es ist alles ok\".",
       "review": {
         "post": 0.5
       },
@@ -335,7 +335,7 @@
       "kind": "animation",
       "anchor": "0039@74.1",
       "duration": 50,
-      "status": "draft",
+      "status": "approved",
       "priority": "A",
       "idea": "Leeres Storchennest: zwei gestrichelte Ei-Umrisse (fehlende Eier) und ein echtes Ei erscheinen im Nest — das Ei macht „puff“ und ist weg; drei Fragezeichen ploppen über dem Nest auf und wackeln ratlos. Ton: Plopp, Puff, tiefer ratloser Ton. Kein Text.",
       "elements": [
@@ -356,7 +356,7 @@
           [24, "sample", ["mixkit-2876-funny-fail-low-tone", 0, 0.9, 0.75, 0, 0.005, 0.2, 0]]
         ]
       },
-      "feedback": "Finale Freigabe (Nutzer, 2026-12-04): für NaturOparC nicht verwendet (nie beurteilt); Entwurf bleibt erhalten. | Runde 4 (Nutzer, 2026-12-04, neue Marker): neue Idee am Nest: Fragezeichen und Eier, man sucht Eier und findet keine; Ei verschwindet, fragender Ausdruck, kurzer lustiger Verwirrungs-Sound; ohne Text.",
+      "feedback": "Finale Freigabe (Nutzer, 2026-12-04): für NaturOparC nicht verwendet (nie beurteilt); Entwurf bleibt erhalten. | Runde 4 (Nutzer, 2026-12-04, neue Marker): neue Idee am Nest: Fragezeichen und Eier, man sucht Eier und findet keine; Ei verschwindet, fragender Ausdruck, kurzer lustiger Verwirrungs-Sound; ohne Text. Runde 4 freigegeben (Nutzer, 2026-12-04): \"es ist alles ok\".",
       "insertNote": "endet vor dem Schnitt zu den Schwänen (01:57:22)"
     },
     {
@@ -406,7 +406,7 @@
       "kind": "animation",
       "anchor": "0042@3.8",
       "duration": 60,
-      "status": "draft",
+      "status": "approved",
       "idea": "Die Ente wirbelt planschend im Kreis: zwei Comic-Drehpfeile kreisen in Perspektive um sie, Musiknoten hüpfen im Takt — Party im Bach. Ton: kurzer Funk-Gitarrenriff, darunter ein Dreh-Pfeifspielzeug, zweiter Riff höher. Die Ente bleibt frei sichtbar.",
       "priority": "A",
       "elements": [
@@ -441,7 +441,7 @@
           [40, "sample", ["mixkit-2321-cool-guitar-riff", 0.08, 0.75, 0.7, 2, 0.005, 0.3, 0]]
         ]
       },
-      "feedback": "Runde 4 (Nutzer, 2026-12-04, neue Marker): Ente dreht sich beinahe verrückt im Kreis: besonders humorvoller Effekt (Drehsymbole, Noten, kurzer Tanzrhythmus/DJ-Party-Sound), exakt synchron; Ente gut sichtbar; darf etwas übertriebener sein.",
+      "feedback": "Runde 4 (Nutzer, 2026-12-04, neue Marker): Ente dreht sich beinahe verrückt im Kreis: besonders humorvoller Effekt (Drehsymbole, Noten, kurzer Tanzrhythmus/DJ-Party-Sound), exakt synchron; Ente gut sichtbar; darf etwas übertriebener sein. Runde 4 freigegeben (Nutzer, 2026-12-04): \"es ist alles ok\".",
       "insertNote": "Drehpfeile um die weiße Ente links im Bach"
     },
     {
@@ -575,7 +575,7 @@
       "kind": "animation",
       "anchor": "0053@16.9",
       "duration": 48,
-      "status": "draft",
+      "status": "approved",
       "priority": "B",
       "idea": "Das Schwein schlendert gemütlich durchs Gehege: über ihm ein seliges Gesicht (geschlossene Augen, breites Grinsen, rote Bäckchen), das langsam mitschaukelt — Leben genießen, alle Sorgen vergessen. Ton: langer, echter, ausdrucksstarker Oink mit zwei zufriedenen Nachgrunzern. Ironie zu P9 „Hier hat's jemand eilig.“ bleibt erhalten (Tempo-Linien entfallen).",
       "elements": [
@@ -600,7 +600,7 @@
           [3, "sample", ["mixkit-0003-pig-grunting", 0.25, 2.2, 0.95, 0, 0.01, 0.3, 0]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: Tempo-Linien bleiben; natürliches, nicht zu lautes Schweinegrunzen ergänzen. | Nutzer-Review 2 (2026-12-04): Bild bleibt; Ton soll eindeutig ein typisches, humorvolles Schweine-„Oink“ sein, kein abstraktes/schwer erkennbares Grunzen; echte Aufnahme erlaubt. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben. | Runde 4 (Nutzer, 2026-12-04, neue Marker): längerer, echter, ausdrucksstarker Oink + lustiger Smiley mit extremer Zufriedenheit/Entspannung (endlich entspannen, Leben genießen, Sorgen vergessen); gemütlich und lustig.",
+      "feedback": "Nutzer-Review 2026-12-03: Tempo-Linien bleiben; natürliches, nicht zu lautes Schweinegrunzen ergänzen. | Nutzer-Review 2 (2026-12-04): Bild bleibt; Ton soll eindeutig ein typisches, humorvolles Schweine-„Oink“ sein, kein abstraktes/schwer erkennbares Grunzen; echte Aufnahme erlaubt. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben. | Runde 4 (Nutzer, 2026-12-04, neue Marker): längerer, echter, ausdrucksstarker Oink + lustiger Smiley mit extremer Zufriedenheit/Entspannung (endlich entspannen, Leben genießen, Sorgen vergessen); gemütlich und lustig. Runde 4 freigegeben (Nutzer, 2026-12-04): \"es ist alles ok\".",
       "insertNote": "Oink läuft ≈ 0,5 s über den Schnitt 02:32:17 (gewollt, sonst dort ausblenden); P9 soll direkt davor enden"
     },
     {
@@ -611,7 +611,7 @@
       "kind": "animation",
       "anchor": "0054@1.6",
       "duration": 60,
-      "status": "draft",
+      "status": "approved",
       "priority": "B",
       "idea": "Die Ziege genießt das Kraulen: drei kleine Herzen steigen sanft neben ihrem Kopf auf (zwei Elfenbein, das mittlere größere in Orange), leichtes Schaukeln, dann ausblenden. Kein Text. Ton (Runde 4): warmer, echter Harfenlauf (Mixkit #2628 „Relaxing harp sweep“) statt der synthetischen Glockentöne.",
       "elements": [
@@ -632,7 +632,7 @@
           [5, "sample", ["mixkit-2628-relaxing-harp-sweep", 0.85, 2.4, 0.6, 0, 0.02, 0.9, 0]]
         ]
       },
-      "feedback": "Nutzer-Review 2026-12-03: Text vollständig entfernen; liebevolle, kurze Animation (z. B. aufsteigende Herzen), warm, nicht kitschig. | Nutzer-Review 2 (2026-12-04): vollständig freigegeben. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben. | Runde 4 (Nutzer, 2026-12-04, neue Marker): Bild bleibt; Sound ersetzen durch wärmeren, liebevolleren Klang (Wärme, Zuneigung, Geborgenheit, Sympathie), nicht kalt/technisch/künstlich.",
+      "feedback": "Nutzer-Review 2026-12-03: Text vollständig entfernen; liebevolle, kurze Animation (z. B. aufsteigende Herzen), warm, nicht kitschig. | Nutzer-Review 2 (2026-12-04): vollständig freigegeben. | Finale Freigabe (Nutzer, 2026-12-04): freigegeben. | Runde 4 (Nutzer, 2026-12-04, neue Marker): Bild bleibt; Sound ersetzen durch wärmeren, liebevolleren Klang (Wärme, Zuneigung, Geborgenheit, Sympathie), nicht kalt/technisch/künstlich. Runde 4 freigegeben (Nutzer, 2026-12-04): \"es ist alles ok\".",
       "insertNote": "letzter Gag, danach Abschied mit Originalton"
     },
     {
@@ -643,7 +643,7 @@
       "kind": "animation",
       "anchor": "0028@18.6",
       "duration": 40,
-      "status": "draft",
+      "status": "approved",
       "elements": [
         {
           "type": "face",
@@ -684,7 +684,7 @@
         ]
       },
       "insertNote": "endet vor dem Schwenk zu den anderen Röhren",
-      "feedback": "Runde 4 (Nutzer, 2026-12-04, neue Marker): neu: lustige Reaktion mit leichtem Ekelgefühl („Iiih!“, angewidertes Gesicht, schüttelnd, kurzer Ekel-Sound); Text oder rein visuell selbst entscheiden."
+      "feedback": "Runde 4 (Nutzer, 2026-12-04, neue Marker): neu: lustige Reaktion mit leichtem Ekelgefühl („Iiih!“, angewidertes Gesicht, schüttelnd, kurzer Ekel-Sound); Text oder rein visuell selbst entscheiden. Runde 4 freigegeben (Nutzer, 2026-12-04): \"es ist alles ok\"."
     },
     {
       "id": "fx17",
@@ -694,7 +694,7 @@
       "kind": "animation",
       "anchor": "0033@7.73",
       "duration": 46,
-      "status": "draft",
+      "status": "approved",
       "elements": [
         {
           "type": "burst",
@@ -723,7 +723,7 @@
         ]
       },
       "insertNote": "Kau-Striche an den Mäulern der zwei fressenden Nutrias",
-      "feedback": "Runde 4 (Nutzer, 2026-12-04, neue Marker): neu: kein Text; lustiger Effekt für schnelles Beißen/Kauen/Fressen, rhythmische Kau-/Knabbergeräusche („Nom Nom“ nur akustisch), kleine Kau-Symbole; synchron zu den Fressbewegungen."
+      "feedback": "Runde 4 (Nutzer, 2026-12-04, neue Marker): neu: kein Text; lustiger Effekt für schnelles Beißen/Kauen/Fressen, rhythmische Kau-/Knabbergeräusche („Nom Nom“ nur akustisch), kleine Kau-Symbole; synchron zu den Fressbewegungen. Runde 4 freigegeben (Nutzer, 2026-12-04): \"es ist alles ok\"."
     }
   ]
 }
