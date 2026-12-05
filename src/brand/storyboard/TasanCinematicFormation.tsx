@@ -20,7 +20,7 @@ import { Checkerboard, PLATE, WM, falloffStops } from '../styleframes/TasanStyle
 
 export const formationSchema = z.object({
 	fassung: z.enum(['Motion Study', 'Einfach (Storyboard)']).describe('Motion Study oder bisherige einfache Transformation zum Vergleich'),
-	hintergrund: z.enum(['hell', 'dunkel', 'natur', 'natur-video', 'transparenz']).describe('Vorschauhintergrund (nicht Teil des Designs; natur-video = bewegtes Laub)'),
+	hintergrund: z.enum(['hell', 'dunkel', 'natur', 'natur-video', 'transparenz', 'export-transparent']).describe('Vorschauhintergrund (nicht Teil des Designs; natur-video = bewegtes Laub; export-transparent = kein Hintergrund, für den Alpha-Export)'),
 	dauer: z.number().int().min(12).max(48).step(1).describe('Dauer der Transformation pro A (Frames)'),
 	versatzA2: z.number().int().min(-8).max(8).step(1).describe('Zeitversatz des zweiten A gegenüber dem ersten (Frames)'),
 	unschaerfe: z.number().min(0).max(1).step(0.05).describe('Unschärfe: Bewegungsunschärfe der Balken + weiche Maskenkante'),
@@ -783,9 +783,9 @@ export const TasanCinematicFormation: React.FC<Props> = ({ fassung, hintergrund,
 
 	return (
 		<>
-			<AbsoluteFill style={{ backgroundColor: '#000' }}>
+			<AbsoluteFill style={{ backgroundColor: hintergrund === 'export-transparent' ? undefined : '#000' }}>
 				{/* preview background — not part of the design */}
-				{hintergrund === 'transparenz' ? <Checkerboard /> : hintergrund === 'natur-video' ? <OffthreadVideo src={staticFile('_brandtest/busy.mp4')} muted style={{ width, height, objectFit: 'cover' }} /> : <Img src={staticFile(PLATE[hintergrund])} style={{ width, height, objectFit: 'cover' }} />}
+				{hintergrund === 'export-transparent' ? null : hintergrund === 'transparenz' ? <Checkerboard /> : hintergrund === 'natur-video' ? <OffthreadVideo src={staticFile('_brandtest/busy.mp4')} muted style={{ width, height, objectFit: 'cover' }} /> : <Img src={staticFile(PLATE[hintergrund])} style={{ width, height, objectFit: 'cover' }} />}
 				{/* approved darkening */}
 				{(!fst || fst.darkOp > 0) && <AbsoluteFill style={{ background: `radial-gradient(ellipse ${rx}px ${ry}px at ${width / 2}px ${height / 2}px, ${falloffStops(AP.intensitaet, AP.weichheit)})`, opacity: fst && fst.darkOp < 1 ? fst.darkOp : undefined }} />}
 				{/* cinematic retreat: replaces the (static, styleframe-exact) centre logo from flugStart on */}
