@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 /**
  * TASAN thumbnail scene — props schema (Studio Inspector).
- * A thumbnail is a free stack of layers (photo, fill, text, ring, line, grain) — no fixed template:
+ * A thumbnail is a free stack of layers (photo, cutout, fill, text, ring, line, arrow, grain) — no fixed template:
  * every video composes its own layout in src/<slug>/thumbnails.json. Rules: docs/PRODUCTION_STANDARDS.md §18.
  * Coordinates are fractions of the canvas (0..1, canvas 3840x2160); sizes in px at 3840 width.
  * Photos only from our own footage/photos (scripts/thumbnail/frames.py → public/_thumbnail/<slug>/).
@@ -46,6 +46,29 @@ const photo = z.object({
 	pinGroesse: z.number().min(20).max(300).step(1),
 	pinStil: z.enum(['ring', 'ticket']).describe('ring = dünner Kreis, ticket = gefüllte Nummernmarke'),
 	imgW: z.number().int(), imgH: z.number().int(),
+	unschaerfe: z.number().min(0).max(60).step(0.5).describe('Tiefenunschärfe px (Hintergrundplatte)'),
+	drehung: z.number().min(-45).max(45).step(0.5),
+	rand: z.number().min(0).max(60).step(1).describe('Rahmen px (Fenster/Panel)'),
+	randFarbe: hex,
+	schatten: z.number().min(0).max(1).step(0.01).describe('Schlagschatten des Panels'),
+});
+
+/** Freigestelltes Motiv (scripts/thumbnail/cutout.py → public/_thumbnail/<slug>/cut-*.png), frei platziert. */
+const cutout = z.object({
+	type: z.literal('cutout'),
+	src: z.string(),
+	cx: frac.describe('Mittelpunkt X (Leinwand 0..1)'),
+	cy: frac,
+	breite: z.number().min(50).max(9000).step(1).describe('Breite px bei 3840'),
+	drehung: z.number().min(-180).max(180).step(0.5),
+	spiegeln: z.boolean(),
+	grade: gradeSchema,
+	schatten: z.number().min(0).max(1).step(0.01).describe('weicher Schlagschatten (Tiefe)'),
+	schattenBlur: z.number().min(0).max(300).step(1),
+	schattenX: z.number().min(-300).max(300).step(1),
+	schattenY: z.number().min(-300).max(300).step(1),
+	rand: z.number().min(0).max(40).step(1).describe('Freisteller-Kontur px (0 = aus)'),
+	randFarbe: hex,
 });
 
 const fill = z.object({
@@ -54,6 +77,8 @@ const fill = z.object({
 	farbe: hex,
 	deckkraft: z.number().min(0).max(1).step(0.01),
 	papier: z.boolean().describe('feine Papierstruktur'),
+	verlauf: z.string().describe('optional CSS-Hintergrund (Verlauf) statt Farbe'),
+	mischung: z.enum(['normal', 'multiply', 'screen', 'overlay', 'soft-light']),
 });
 
 const text = z.object({
@@ -61,7 +86,7 @@ const text = z.object({
 	text: z.string().describe('Zeilenumbruch mit \\n'),
 	x: frac, y: frac, w: frac,
 	ausrichtung: z.enum(['left', 'center', 'right']),
-	schrift: z.enum(['serif', 'sans', 'mono']),
+	schrift: z.enum(['serif', 'sans', 'mono', 'display', 'grotesk']),
 	gewicht: z.number().int().min(100).max(900).step(100),
 	kursiv: z.boolean(),
 	groesse: z.number().min(20).max(900).step(1),
@@ -70,7 +95,17 @@ const text = z.object({
 	versal: z.boolean(),
 	farbe: hex,
 	akzentFarbe: hex.describe('Farbe für [eckige Klammern] im Text'),
-	schatten: z.number().min(0).max(1).step(0.01).describe('sehr weicher Kontaktschatten (kein Glow, keine Kontur)'),
+	schatten: z.number().min(0).max(1).step(0.01).describe('weicher Schatten hinter der Schrift'),
+	kontur: z.number().min(0).max(60).step(1).describe('Schriftkontur px'),
+	konturFarbe: hex,
+	hartSchatten: z.number().min(0).max(80).step(1).describe('versetzter harter Schatten px (Tiefe)'),
+	hartFarbe: hex,
+	drehung: z.number().min(-30).max(30).step(0.5),
+	box: z.string().describe('Hintergrund-Box (#RRGGBB), leer = keine'),
+	boxPadding: z.number().min(0).max(200).step(1),
+	boxRadius: z.number().min(0).max(200).step(1),
+	zipfel: z.number().min(-1).max(1).step(0.01).describe('Sprechblasen-Zipfel: Position unten (0..1), -1 = keiner'),
+	zipfelRichtung: z.number().min(-1).max(1).step(0.05).describe('Neigung des Zipfels'),
 });
 
 const ring = z.object({
@@ -95,13 +130,24 @@ const line = z.object({
 	gestrichelt: z.boolean(),
 });
 
+const arrow = z.object({
+	type: z.literal('arrow'),
+	von: z.tuple([z.number(), z.number()]),
+	kurve: z.tuple([z.number(), z.number()]).describe('Kontrollpunkt (Bogen)'),
+	nach: z.tuple([z.number(), z.number()]),
+	farbe: hex,
+	breite: z.number().min(2).max(80).step(1),
+	kontur: z.number().min(0).max(40).step(1),
+	konturFarbe: hex,
+});
+
 const grain = z.object({
 	type: z.literal('grain'),
 	staerke: z.number().min(0).max(0.4).step(0.005),
 	frequenz: z.number().min(0.2).max(3).step(0.05),
 });
 
-export const layerSchema = z.discriminatedUnion('type', [photo, fill, text, ring, line, grain]);
+export const layerSchema = z.discriminatedUnion('type', [photo, cutout, fill, text, ring, line, arrow, grain]);
 
 export const thumbnailSchema = z.object({
 	name: z.string(),
@@ -112,3 +158,4 @@ export const thumbnailSchema = z.object({
 export type ThumbnailProps = z.infer<typeof thumbnailSchema>;
 export type Layer = z.infer<typeof layerSchema>;
 export type PhotoLayer = z.infer<typeof photo>;
+export type CutoutLayer = z.infer<typeof cutout>;

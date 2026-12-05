@@ -286,5 +286,71 @@
   "clip": "0054",
   "t": 2.0,
   "note": "Ziege + Kinderhand"
+ },
+ {
+  "id": "house-a",
+  "clip": "0006",
+  "t": 4.6,
+  "note": "rotes Fachwerkhaus (Elsass-Code)"
+ },
+ {
+  "id": "house-b",
+  "clip": "0006",
+  "t": 6.0,
+  "note": "Fachwerkhaus"
+ },
+ {
+  "id": "panorama-a",
+  "clip": "0039",
+  "t": 47.0,
+  "note": "Vogesen-Panorama vom Turm"
+ },
+ {
+  "id": "panorama-b",
+  "clip": "0039",
+  "t": 51.0,
+  "note": "Vogesen-Panorama"
+ },
+ {
+  "id": "turtles-pile-a",
+  "clip": "0014",
+  "t": 29.2,
+  "note": "Schildkröten-Pyramide + Nachzügler"
+ },
+ {
+  "id": "turtles-pile-b",
+  "clip": "0014",
+  "t": 31.0,
+  "note": "Pyramide, Nachzügler streckt sich"
+ },
+ {
+  "id": "turtles-pile-c",
+  "clip": "0014",
+  "t": 31.8,
+  "note": "Pyramide"
+ },
+ {
+  "id": "goat-feed-e",
+  "clip": "0054",
+  "t": 0.3,
+  "note": "Ziege + Kinderhand"
+ },
+ {
+  "id": "goat-feed-f",
+  "clip": "0054",
+  "t": 0.9,
+  "note": "Ziege + Kinderhand"
+ },
+ {
+  "id": "tunnel-a",
+  "clip": "0020",
+  "t": 5.0,
+  "note": "Aquarium-Tunnel weit"
+ },
+ {
+  "id": "tunnel-b",
+  "clip": "0020",
+  "t": 12.0,
+  "note": "Aquarium-Tunnel"
  }
 ]

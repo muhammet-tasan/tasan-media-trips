@@ -1,462 +1,234 @@
 {
- "A-blickkontakt": {
-  "name": "A · Blickkontakt (fotografisch, ohne Text)",
-  "hintergrund": "#20160E",
-  "ebenen": [
-   {
-    "type": "photo",
-    "src": "_thumbnail/naturoparc/sturgeon-f.png",
-    "fokusX": 0.66,
-    "fokusY": 0.79,
-    "ankerX": 0.6,
-    "ankerY": 0.6,
-    "zoom": 1.6,
-    "grade": {
-     "helligkeit": 1.04,
-     "kontrast": 1.1,
-     "saettigung": 1.08,
-     "waerme": 0.06,
-     "abwedeln": 0.35,
-     "abwedelnX": 0.6,
-     "abwedelnY": 0.62
-    }
-   },
-   {
-    "type": "grain",
-    "staerke": 0.07
-   }
-  ]
- },
- "B-anstellen": {
-  "name": "B · Bitte hinten anstellen (Storytelling, Humor)",
-  "hintergrund": "#1B2A14",
-  "ebenen": [
-   {
-    "type": "photo",
-    "src": "_thumbnail/naturoparc/turtles-chain-a.png",
-    "fokusX": 0.64,
-    "fokusY": 0.45,
-    "ankerX": 0.66,
-    "ankerY": 0.45,
-    "zoom": 1.32,
-    "grade": {
-     "helligkeit": 1.0,
-     "kontrast": 1.08,
-     "saettigung": 1.02,
-     "waerme": 0.04,
-     "abwedeln": 0.3,
-     "abwedelnX": 0.68,
-     "abwedelnY": 0.4
-    },
-    "pinGroesse": 150,
-    "pins": [
-     {
-      "x": 0.652,
-      "y": 0.285,
-      "label": "1",
-      "dx": 0,
-      "dy": -110
-     },
-     {
-      "x": 0.735,
-      "y": 0.465,
-      "label": "2",
-      "dx": 0,
-      "dy": -115
-     },
-     {
-      "x": 0.725,
-      "y": 0.555,
-      "label": "3",
-      "dx": 150,
-      "dy": -40
-     },
-     {
-      "x": 0.685,
-      "y": 0.625,
-      "label": "4",
-      "dx": 150,
-      "dy": 60
-     },
-     {
-      "x": 0.575,
-      "y": 0.6,
-      "label": "5",
-      "dx": -20,
-      "dy": -150
-     }
-    ],
-    "pinFarbe": "#FFF4DE",
-    "pinStil": "ticket"
-   },
-   {
-    "type": "text",
-    "text": "Bitte hinten\nanstellen.",
-    "x": 0.045,
-    "y": 0.6,
-    "w": 0.55,
-    "schrift": "sans",
-    "gewicht": 800,
-    "groesse": 330,
-    "zeilenhoehe": 0.92,
-    "laufweite": -0.025,
-    "schatten": 0.35
-   },
-   {
-    "type": "grain",
-    "staerke": 0.06
-   }
-  ]
- },
- "C-feldnotiz": {
-  "name": "C · Feldnotiz (Editorial, Swiss Grid)",
-  "hintergrund": "#F1EBDD",
-  "ebenen": [
-   {
-    "type": "fill",
-    "farbe": "#F1EBDD",
-    "papier": true
-   },
-   {
-    "type": "photo",
-    "src": "_thumbnail/naturoparc/goat-feed-c.png",
-    "x": 0,
-    "y": 0,
-    "w": 0.6,
-    "h": 1,
-    "fokusX": 0.28,
-    "fokusY": 0.42,
-    "ankerX": 0.5,
-    "ankerY": 0.5,
-    "zoom": 1.0,
-    "grade": {
-     "helligkeit": 1.03,
-     "kontrast": 1.06,
-     "saettigung": 1.05,
-     "waerme": 0.05
-    }
-   },
-   {
-    "type": "text",
-    "text": "FELDNOTIZ 02 — ELSASS",
-    "x": 0.645,
-    "y": 0.1,
-    "w": 0.33,
-    "schrift": "mono",
-    "gewicht": 500,
-    "groesse": 54,
-    "laufweite": 0.12,
-    "farbe": "#193B2B"
-   },
-   {
-    "type": "line",
-    "punkte": [
-     [
-      0.645,
-      0.165
-     ],
-     [
-      0.965,
-      0.165
-     ]
-    ],
-    "farbe": "#193B2B",
-    "breite": 4
-   },
-   {
-    "type": "text",
-    "text": "Hörner[.]\nPanzer[.]\nSchnäbel[.]",
-    "x": 0.64,
-    "y": 0.21,
-    "w": 0.35,
-    "schrift": "serif",
-    "gewicht": 700,
-    "groesse": 276,
-    "zeilenhoehe": 1.0,
-    "laufweite": -0.025,
-    "farbe": "#193B2B",
-    "akzentFarbe": "#C45E32"
-   },
-   {
-    "type": "text",
-    "text": "Ein Tierpark zum Anfassen,\nmitten im Elsass.",
-    "x": 0.645,
-    "y": 0.69,
-    "w": 0.33,
-    "schrift": "serif",
-    "gewicht": 400,
-    "kursiv": true,
-    "groesse": 86,
-    "zeilenhoehe": 1.2,
-    "laufweite": 0,
-    "farbe": "#3E4F43"
-   },
-   {
-    "type": "grain",
-    "staerke": 0.05
-   }
-  ]
- },
- "D-preis-linse": {
-  "name": "D · Linse + Preis (Information, eigenes Zeichen)",
-  "hintergrund": "#193B2B",
-  "ebenen": [
-   {
-    "type": "fill",
-    "farbe": "#193B2B",
-    "papier": true
-   },
-   {
-    "type": "photo",
-    "src": "_thumbnail/naturoparc/swans-drink.png",
-    "x": 0.47,
-    "y": 0.06,
-    "w": 0.5,
-    "h": 0.88,
-    "form": "kreis",
-    "fokusX": 0.71,
-    "fokusY": 0.62,
-    "ankerX": 0.5,
-    "ankerY": 0.52,
-    "zoom": 1.5,
-    "grade": {
-     "helligkeit": 1.02,
-     "kontrast": 1.08,
-     "saettigung": 1.06,
-     "waerme": 0.03
-    }
-   },
-   {
-    "type": "ring",
-    "cx": 0.72,
-    "cy": 0.5,
-    "r": 975,
-    "text": "NATUROPARC · HUNAWIHR · ELSASS · SEPTEMBER 2026 · ",
-    "groesse": 40,
-    "laufweite": 0.3,
-    "strich": 4,
-    "textAbstand": 52,
-    "start": 200,
-    "punkt": false
-   },
-   {
-    "type": "text",
-    "text": "Eintritt",
-    "x": 0.05,
-    "y": 0.22,
-    "w": 0.42,
-    "schrift": "serif",
-    "gewicht": 400,
-    "kursiv": true,
-    "groesse": 150,
-    "zeilenhoehe": 1,
-    "laufweite": 0
-   },
-   {
-    "type": "text",
-    "text": "12,50 €",
-    "x": 0.045,
-    "y": 0.33,
-    "w": 0.45,
-    "schrift": "serif",
-    "gewicht": 700,
-    "groesse": 400,
-    "zeilenhoehe": 1,
-    "laufweite": -0.03
-   },
-   {
-    "type": "text",
-    "text": "ERWACHSENE\nKINDER 3–11 J.: 9 €",
-    "x": 0.052,
-    "y": 0.585,
-    "w": 0.4,
-    "schrift": "mono",
-    "gewicht": 500,
-    "groesse": 64,
-    "zeilenhoehe": 1.45,
-    "laufweite": 0.08,
-    "farbe": "#CFD8C9"
-   },
-   {
-    "type": "grain",
-    "staerke": 0.05
-   }
-  ]
- },
- "E-bestimmungstafel": {
-  "name": "E · Bestimmungstafel (neuartig: Feldbuch-Tafel)",
-  "hintergrund": "#F1EBDD",
-  "ebenen": [
-   {
-    "type": "fill",
-    "farbe": "#F1EBDD",
-    "papier": true
-   },
-   {
-    "type": "text",
-    "text": "Wer\nwohnt\nhier[?]",
-    "x": 0.05,
-    "y": 0.12,
-    "w": 0.36,
-    "schrift": "serif",
-    "gewicht": 700,
-    "groesse": 400,
-    "zeilenhoehe": 0.98,
-    "laufweite": -0.03,
-    "farbe": "#193B2B",
-    "akzentFarbe": "#C45E32"
-   },
-   {
-    "type": "text",
-    "text": "FELDNOTIZ 02 — NATUROPARC, ELSASS",
-    "x": 0.052,
-    "y": 0.82,
-    "w": 0.36,
-    "schrift": "mono",
-    "gewicht": 500,
-    "groesse": 50,
-    "laufweite": 0.1,
-    "farbe": "#3E4F43"
-   },
-   {
-    "type": "text",
-    "text": "01 Stör · 02 Schildkröte\n03 Trauerschwan · 04 Ziege",
-    "x": 0.052,
-    "y": 0.7,
-    "w": 0.37,
-    "schrift": "mono",
-    "gewicht": 500,
-    "groesse": 52,
-    "zeilenhoehe": 1.5,
-    "laufweite": 0.02,
-    "farbe": "#193B2B"
-   },
-   {
-    "type": "photo",
-    "src": "_thumbnail/naturoparc/sturgeon-f.png",
-    "x": 0.42,
-    "y": 0.06,
-    "w": 0.24187499999999998,
-    "h": 0.43,
-    "form": "kreis",
-    "fokusX": 0.71,
-    "fokusY": 0.76,
-    "ankerX": 0.5,
-    "ankerY": 0.5,
-    "zoom": 2.6,
-    "grade": {
-     "kontrast": 1.08,
-     "saettigung": 1.05,
-     "waerme": 0.05
-    }
-   },
-   {
-    "type": "photo",
-    "src": "_thumbnail/naturoparc/turtles-late.png",
-    "x": 0.6775,
-    "y": 0.06,
-    "w": 0.24187499999999998,
-    "h": 0.43,
-    "form": "kreis",
-    "fokusX": 0.4,
-    "fokusY": 0.5,
-    "ankerX": 0.5,
-    "ankerY": 0.5,
-    "zoom": 1.8,
-    "grade": {
-     "kontrast": 1.06,
-     "saettigung": 1.0
-    }
-   },
-   {
-    "type": "photo",
-    "src": "_thumbnail/naturoparc/swans-drink.png",
-    "x": 0.42,
-    "y": 0.5177777777777777,
-    "w": 0.24187499999999998,
-    "h": 0.43,
-    "form": "kreis",
-    "fokusX": 0.72,
-    "fokusY": 0.6,
-    "ankerX": 0.5,
-    "ankerY": 0.5,
-    "zoom": 2.4,
-    "grade": {
-     "kontrast": 1.08,
-     "saettigung": 1.05
-    }
-   },
-   {
-    "type": "photo",
-    "src": "_thumbnail/naturoparc/goat-feed-c.png",
-    "x": 0.6775,
-    "y": 0.5177777777777777,
-    "w": 0.24187499999999998,
-    "h": 0.43,
-    "form": "kreis",
-    "fokusX": 0.36,
-    "fokusY": 0.4,
-    "ankerX": 0.5,
-    "ankerY": 0.5,
-    "zoom": 1.7,
-    "grade": {
-     "kontrast": 1.06,
-     "saettigung": 1.04,
-     "waerme": 0.04
-    }
-   },
-   {
-    "type": "text",
-    "text": "01",
-    "x": 0.4173958333333333,
-    "y": 0.06462962962962962,
-    "w": 0.05,
-    "schrift": "mono",
-    "gewicht": 500,
-    "groesse": 56,
-    "laufweite": 0.05,
-    "farbe": "#193B2B"
-   },
-   {
-    "type": "text",
-    "text": "02",
-    "x": 0.6748958333333334,
-    "y": 0.06462962962962962,
-    "w": 0.05,
-    "schrift": "mono",
-    "gewicht": 500,
-    "groesse": 56,
-    "laufweite": 0.05,
-    "farbe": "#193B2B"
-   },
-   {
-    "type": "text",
-    "text": "03",
-    "x": 0.4173958333333333,
-    "y": 0.5224074074074073,
-    "w": 0.05,
-    "schrift": "mono",
-    "gewicht": 500,
-    "groesse": 56,
-    "laufweite": 0.05,
-    "farbe": "#193B2B"
-   },
-   {
-    "type": "text",
-    "text": "04",
-    "x": 0.6748958333333334,
-    "y": 0.5224074074074073,
-    "w": 0.05,
-    "schrift": "mono",
-    "gewicht": 500,
-    "groesse": 56,
-    "laufweite": 0.05,
-    "farbe": "#193B2B"
-   },
-   {
-    "type": "grain",
-    "staerke": 0.05
-   }
-  ]
- }
+	"F-urzeitfisch": {
+		"name": "F · Urzeit-Fisch (spektakulär)",
+		"hintergrund": "#0E2A22",
+		"ebenen": [
+			{
+				"type": "photo",
+				"src": "_thumbnail/naturoparc/pond-path.png",
+				"unschaerfe": 9,
+				"zoom": 1.1,
+				"fokusX": 0.4,
+				"fokusY": 0.45,
+				"grade": {
+					"helligkeit": 1.05,
+					"kontrast": 1.05,
+					"saettigung": 1.3,
+					"waerme": 0.05
+				}
+			},
+			{
+				"type": "fill",
+				"verlauf": "linear-gradient(90deg, rgba(5,25,20,0.55) 0%, rgba(5,25,20,0.0) 45%)"
+			},
+			{
+				"type": "photo",
+				"src": "_thumbnail/naturoparc/sturgeon-f.png",
+				"x": 0.5,
+				"y": 0.13,
+				"w": 0.55,
+				"h": 0.78,
+				"radius": 70,
+				"rand": 22,
+				"randFarbe": "#1B130D",
+				"schatten": 0.7,
+				"fokusX": 0.7,
+				"fokusY": 0.55,
+				"zoom": 1.25,
+				"grade": {
+					"helligkeit": 0.55,
+					"kontrast": 1.15,
+					"saettigung": 1.35,
+					"waerme": -0.28
+				}
+			},
+			{
+				"type": "cutout",
+				"src": "_thumbnail/naturoparc/cut-sturgeon.png",
+				"cx": 0.645,
+				"cy": 0.54,
+				"breite": 4700,
+				"spiegeln": true,
+				"drehung": -7,
+				"schatten": 0.65,
+				"schattenBlur": 70,
+				"schattenX": -20,
+				"schattenY": 50,
+				"grade": {
+					"helligkeit": 1.12,
+					"kontrast": 1.12,
+					"saettigung": 1.2
+				}
+			},
+			{
+				"type": "text",
+				"text": "URZEIT-\nFISCH!",
+				"x": 0.035,
+				"y": 0.035,
+				"w": 0.6,
+				"schrift": "display",
+				"gewicht": 400,
+				"groesse": 470,
+				"zeilenhoehe": 0.98,
+				"laufweite": 0.005,
+				"versal": true,
+				"farbe": "#FFFFFF",
+				"hartSchatten": 22,
+				"hartFarbe": "#0B2019",
+				"schatten": 0.5
+			},
+			{
+				"type": "text",
+				"text": "mitten im Elsass",
+				"x": 0.04,
+				"y": 0.79,
+				"w": 0.6,
+				"schrift": "grotesk",
+				"gewicht": 800,
+				"groesse": 170,
+				"zeilenhoehe": 1,
+				"laufweite": -0.01,
+				"farbe": "#0B2019",
+				"box": "#FFD23F",
+				"boxPadding": 60,
+				"boxRadius": 26,
+				"drehung": -3
+			}
+		]
+	},
+	"G-und-ich": {
+		"name": "G · „Und ich?!“ (Neugier/Humor)",
+		"hintergrund": "#1E3B12",
+		"ebenen": [
+			{
+				"type": "photo",
+				"src": "_thumbnail/naturoparc/turtles-pile-b.png",
+				"zoom": 1.12,
+				"fokusX": 0.38,
+				"fokusY": 0.55,
+				"ankerX": 0.4,
+				"ankerY": 0.55,
+				"grade": {
+					"helligkeit": 1.04,
+					"kontrast": 1.12,
+					"saettigung": 1.3,
+					"waerme": 0.06,
+					"abwedeln": 0.35,
+					"abwedelnX": 0.35,
+					"abwedelnY": 0.5
+				}
+			},
+			{
+				"type": "cutout",
+				"src": "_thumbnail/naturoparc/cut-turtle-late.png",
+				"cx": 0.72,
+				"cy": 0.6,
+				"breite": 1500,
+				"drehung": 62,
+				"schatten": 0.6,
+				"schattenBlur": 50,
+				"schattenX": 30,
+				"schattenY": 50,
+				"rand": 0,
+				"grade": {
+					"helligkeit": 1.15,
+					"kontrast": 1.1,
+					"saettigung": 1.25
+				}
+			},
+			{
+				"type": "text",
+				"text": "UND ICH?!",
+				"x": 0.5,
+				"y": 0.06,
+				"w": 0.48,
+				"ausrichtung": "center",
+				"schrift": "display",
+				"gewicht": 400,
+				"groesse": 330,
+				"zeilenhoehe": 1,
+				"laufweite": 0.01,
+				"farbe": "#111111",
+				"box": "#FFFFFF",
+				"boxPadding": 80,
+				"boxRadius": 120,
+				"zipfel": 0.55,
+				"zipfelRichtung": 0.2,
+				"drehung": 3
+			}
+		]
+	},
+	"H-ab-ins-elsass": {
+		"name": "H · Ab ins Elsass (Familie/Ausflug)",
+		"hintergrund": "#2C5D2A",
+		"ebenen": [
+			{
+				"type": "photo",
+				"src": "_thumbnail/naturoparc/house-b.png",
+				"unschaerfe": 13,
+				"zoom": 1.12,
+				"fokusX": 0.26,
+				"fokusY": 0.55,
+				"ankerX": 0.42,
+				"ankerY": 0.55,
+				"grade": {
+					"helligkeit": 1.06,
+					"kontrast": 1.06,
+					"saettigung": 1.25,
+					"waerme": 0.06
+				}
+			},
+			{
+				"type": "fill",
+				"verlauf": "linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0) 72%, rgba(0,0,0,0.3) 100%)"
+			},
+			{
+				"type": "cutout",
+				"src": "_thumbnail/naturoparc/cut-swan.png",
+				"cx": 0.13,
+				"cy": 0.78,
+				"breite": 1300,
+				"spiegeln": true,
+				"schatten": 0.55,
+				"schattenBlur": 50,
+				"schattenY": 40,
+				"grade": {
+					"helligkeit": 1.15,
+					"kontrast": 1.05,
+					"saettigung": 1.15
+				}
+			},
+			{
+				"type": "cutout",
+				"src": "_thumbnail/naturoparc/cut-pig.png",
+				"cx": 0.82,
+				"cy": 0.87,
+				"breite": 2000,
+				"schatten": 0.55,
+				"schattenBlur": 50,
+				"schattenY": 40,
+				"grade": {
+					"helligkeit": 1.05,
+					"kontrast": 1.05,
+					"saettigung": 1.15
+				}
+			},
+			{
+				"type": "text",
+				"text": "AB INS\nELSASS!",
+				"x": 0.03,
+				"y": 0.03,
+				"w": 0.55,
+				"schrift": "display",
+				"gewicht": 400,
+				"groesse": 420,
+				"zeilenhoehe": 0.98,
+				"laufweite": 0.005,
+				"farbe": "#FFFFFF",
+				"hartSchatten": 20,
+				"hartFarbe": "#7A1E14",
+				"schatten": 0.4
+			}
+		]
+	}
 }

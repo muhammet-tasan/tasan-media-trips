@@ -3,13 +3,15 @@ import { AbsoluteFill, Img, staticFile, useVideoConfig } from 'remotion';
 import { loadFont as loadFraunces } from '@remotion/google-fonts/Fraunces';
 import { loadFont as loadInterTight } from '@remotion/google-fonts/InterTight';
 import { loadFont as loadDMMono } from '@remotion/google-fonts/DMMono';
-import type { Layer, PhotoLayer, ThumbnailProps } from './schema';
+import { loadFont as loadAnton } from '@remotion/google-fonts/Anton';
+import { loadFont as loadBricolage } from '@remotion/google-fonts/BricolageGrotesque';
+import type { CutoutLayer, Layer, PhotoLayer, ThumbnailProps } from './schema';
 
 /**
- * TASAN thumbnail scene renderer: draws a free stack of layers (photo, fill, text, ring, line, grain).
- * No template — each video's layouts live in src/<slug>/thumbnails.json. Base canvas 3840x2160;
- * everything scales with the composition width, so a 1280x720 still renders identical proportions.
- * Deliberately absent: glow, outlines, stroke text, drop shadows, generated imagery (standards §18).
+ * TASAN thumbnail scene renderer: draws a free stack of layers (photo plate, cutout, fill, text, ring, line,
+ * arrow, grain) — a compositing stack, not a template. Each video's layouts live in src/<slug>/thumbnails.json.
+ * Base canvas 3840x2160; everything scales with the composition width (1280x720 renders identical proportions).
+ * Photographic content only from our own footage (frames.py / cutout.py); nothing is generated (standards §18).
  */
 const BASE_W = 3840;
 const sub = { subsets: ['latin', 'latin-ext'] as ('latin' | 'latin-ext')[] };
@@ -17,7 +19,9 @@ const fraunces = loadFraunces('normal', { weights: ['400', '600', '700', '900'],
 loadFraunces('italic', { weights: ['400', '600', '700', '900'], ...sub });
 const interTight = loadInterTight('normal', { weights: ['400', '500', '600', '700', '800', '900'], ...sub }).fontFamily;
 const dmMono = loadDMMono('normal', { weights: ['400', '500'], ...sub }).fontFamily;
-export const FONTS = { serif: fraunces, sans: interTight, mono: dmMono } as const;
+const anton = loadAnton('normal', { weights: ['400'], ...sub }).fontFamily;
+const bricolage = loadBricolage('normal', { weights: ['600', '700', '800'], ...sub }).fontFamily;
+export const FONTS = { serif: fraunces, sans: interTight, mono: dmMono, display: anton, grotesk: bricolage } as const;
 
 /** Where a photo's image lands inside its box (cover + zoom, focus point placed on the anchor, edges never exposed). */
 export const photoGeometry = (l: PhotoLayer, bw: number, bh: number) => {
@@ -51,6 +55,9 @@ const Photo: React.FC<{ l: PhotoLayer; W: number; H: number; k: number }> = ({ l
 			style={{
 				position: 'absolute', left: bx, top: by, width: bw, height: bh, overflow: 'hidden',
 				borderRadius: l.form === 'kreis' ? '50%' : l.radius * k,
+				transform: l.drehung ? `rotate(${l.drehung}deg)` : undefined,
+				boxShadow: [l.rand > 0 ? `0 0 0 ${l.rand * k}px ${l.randFarbe}` : '', l.schatten > 0 ? `0 ${40 * k}px ${120 * k}px rgba(0,0,0,${l.schatten})` : '']
+					.filter(Boolean).join(', ') || undefined,
 			}}
 		>
 			<Img
@@ -58,7 +65,9 @@ const Photo: React.FC<{ l: PhotoLayer; W: number; H: number; k: number }> = ({ l
 				style={{
 					position: 'absolute', left: g.left, top: g.top, width: g.dw, height: g.dh, maxWidth: 'none',
 					transform: l.spiegeln ? 'scaleX(-1)' : undefined,
-					filter: `brightness(${gr.helligkeit}) contrast(${gr.kontrast}) saturate(${gr.saettigung})`,
+					filter: `brightness(${gr.helligkeit}) contrast(${gr.kontrast}) saturate(${gr.saettigung})${l.unschaerfe > 0 ? ` blur(${l.unschaerfe * k}px)` : ''}`,
+					// blur bleeds transparent edges: overscan the image by 2x the radius
+					...(l.unschaerfe > 0 ? { left: g.left - l.unschaerfe * 2 * k, top: g.top - l.unschaerfe * 2 * k, width: g.dw + l.unschaerfe * 4 * k, height: g.dh + l.unschaerfe * 4 * k } : {}),
 				}}
 			/>
 			{gr.waerme !== 0 && <AbsoluteFill style={{ background: warm, mixBlendMode: 'soft-light' }} />}
@@ -89,6 +98,25 @@ const Photo: React.FC<{ l: PhotoLayer; W: number; H: number; k: number }> = ({ l
 	);
 };
 
+/** Freed subject from our own still: free position/scale/rotation, soft cast shadow, optional sticker edge. */
+const Cutout: React.FC<{ l: CutoutLayer; W: number; H: number; k: number }> = ({ l, W, H, k }) => {
+	const gr = l.grade;
+	const edge = l.rand > 0
+		? [0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
+			const r = l.rand * k;
+			return `drop-shadow(${(Math.cos((a * Math.PI) / 180) * r).toFixed(2)}px ${(Math.sin((a * Math.PI) / 180) * r).toFixed(2)}px 0 ${l.randFarbe})`;
+		}).join(' ')
+		: '';
+	const shadow = l.schatten > 0 ? `drop-shadow(${l.schattenX * k}px ${l.schattenY * k}px ${l.schattenBlur * k}px rgba(0,0,0,${l.schatten}))` : '';
+	const w = l.breite * k;
+	return (
+		<div style={{ position: 'absolute', left: l.cx * W - w / 2, top: l.cy * H, width: w, transform: `translateY(-50%) rotate(${l.drehung}deg)`, filter: [edge, shadow].filter(Boolean).join(' ') || undefined }}>
+			<Img src={staticFile(l.src)} style={{ width: '100%', display: 'block', transform: l.spiegeln ? 'scaleX(-1)' : undefined,
+				filter: `brightness(${gr.helligkeit}) contrast(${gr.kontrast}) saturate(${gr.saettigung})` }} />
+		</div>
+	);
+};
+
 const renderText = (t: string, accent: string) =>
 	t.split('\n').map((line, i) => (
 		<div key={i}>
@@ -102,27 +130,50 @@ const LayerView: React.FC<{ l: Layer; W: number; H: number; k: number; i: number
 	switch (l.type) {
 		case 'photo':
 			return <Photo l={l} W={W} H={H} k={k} />;
+		case 'cutout':
+			return <Cutout l={l} W={W} H={H} k={k} />;
 		case 'fill':
 			return (
-				<div style={{ position: 'absolute', left: l.x * W, top: l.y * H, width: l.w * W, height: l.h * H, background: l.farbe, opacity: l.deckkraft }}>
+				<div style={{ position: 'absolute', left: l.x * W, top: l.y * H, width: l.w * W, height: l.h * H, background: l.verlauf || l.farbe, opacity: l.deckkraft,
+					mixBlendMode: l.mischung === 'normal' ? undefined : l.mischung }}>
 					{l.papier && <Grain staerke={0.12} frequenz={0.55} id={`p${i}`} blend="multiply" />}
 				</div>
 			);
-		case 'text':
+		case 'text': {
+			const shadows = [
+				l.hartSchatten > 0 ? `${l.hartSchatten * 0.6 * k}px ${l.hartSchatten * k}px 0 ${l.hartFarbe}` : '',
+				l.schatten > 0 ? `0 ${10 * k}px ${60 * k}px rgba(0,0,0,${l.schatten})` : '',
+			].filter(Boolean).join(', ');
+			const pad = l.boxPadding * k;
 			return (
-				<div
-					style={{
-						position: 'absolute', left: l.x * W, top: l.y * H, width: l.w * W, textAlign: l.ausrichtung,
-						fontFamily: FONTS[l.schrift], fontWeight: l.gewicht, fontStyle: l.kursiv ? 'italic' : 'normal',
-						fontSize: l.groesse * k, lineHeight: l.zeilenhoehe, letterSpacing: `${l.laufweite}em`,
-						textTransform: l.versal ? 'uppercase' : 'none', color: l.farbe,
-						textShadow: l.schatten > 0 ? `0 ${6 * k}px ${48 * k}px rgba(0,0,0,${l.schatten})` : undefined,
-						fontVariationSettings: l.schrift === 'serif' ? '"opsz" 144, "SOFT" 30' : undefined,
-					}}
-				>
-					{renderText(l.text, l.akzentFarbe)}
+				<div style={{ position: 'absolute', left: l.x * W, top: l.y * H, width: l.w * W, display: 'flex',
+					justifyContent: l.ausrichtung === 'left' ? 'flex-start' : l.ausrichtung === 'right' ? 'flex-end' : 'center',
+					transform: l.drehung ? `rotate(${l.drehung}deg)` : undefined, transformOrigin: 'center center' }}>
+					<div
+						style={{
+							position: 'relative', textAlign: l.ausrichtung,
+							fontFamily: FONTS[l.schrift], fontWeight: l.gewicht, fontStyle: l.kursiv ? 'italic' : 'normal',
+							fontSize: l.groesse * k, lineHeight: l.zeilenhoehe, letterSpacing: `${l.laufweite}em`,
+							textTransform: l.versal ? 'uppercase' : 'none', color: l.farbe,
+							textShadow: shadows || undefined,
+							WebkitTextStroke: l.kontur > 0 ? `${l.kontur * k}px ${l.konturFarbe}` : undefined,
+							paintOrder: 'stroke fill',
+							fontVariationSettings: l.schrift === 'serif' ? '"opsz" 144, "SOFT" 30' : undefined,
+							background: l.box || undefined, padding: l.box ? `${pad * 0.55}px ${pad}px` : undefined,
+							borderRadius: l.box ? l.boxRadius * k : undefined,
+							boxShadow: l.box ? `0 ${18 * k}px ${50 * k}px rgba(0,0,0,0.35)` : undefined,
+						}}
+					>
+						{renderText(l.text, l.akzentFarbe)}
+						{l.box && l.zipfel >= 0 && (
+							<svg width={pad * 2.4} height={pad * 2} style={{ position: 'absolute', top: '98%', left: `calc(${l.zipfel * 100}% - ${pad * 1.2}px)`, overflow: 'visible' }}>
+								<path d={`M 0 0 L ${pad * 2.4} 0 L ${pad * 1.2 + l.zipfelRichtung * pad * 2} ${pad * 2} Z`} fill={l.box} />
+							</svg>
+						)}
+					</div>
 				</div>
 			);
+		}
 		case 'ring': {
 			const cx = l.cx * W;
 			const cy = l.cy * H;
@@ -154,6 +205,21 @@ const LayerView: React.FC<{ l: Layer; W: number; H: number; k: number; i: number
 						strokeWidth={l.breite * k} strokeDasharray={l.gestrichelt ? `${l.breite * 3 * k} ${l.breite * 3 * k}` : undefined} strokeLinecap="round" />
 				</svg>
 			);
+		case 'arrow': {
+			const [x0, y0] = [l.von[0] * W, l.von[1] * H];
+			const [cx, cy] = [l.kurve[0] * W, l.kurve[1] * H];
+			const [x1, y1] = [l.nach[0] * W, l.nach[1] * H];
+			const ang = Math.atan2(y1 - cy, x1 - cx);
+			const hl = l.breite * 3.2 * k;
+			const head = [ang + 2.6, ang - 2.6].map((a) => `${x1 + hl * Math.cos(a)} ${y1 + hl * Math.sin(a)}`);
+			const d = `M ${x0} ${y0} Q ${cx} ${cy} ${x1} ${y1} M ${head[0]} L ${x1} ${y1} L ${head[1]}`;
+			return (
+				<svg width={W} height={H} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }}>
+					{l.kontur > 0 && <path d={d} fill="none" stroke={l.konturFarbe} strokeWidth={(l.breite + l.kontur * 2) * k} strokeLinecap="round" strokeLinejoin="round" />}
+					<path d={d} fill="none" stroke={l.farbe} strokeWidth={l.breite * k} strokeLinecap="round" strokeLinejoin="round" />
+				</svg>
+			);
+		}
 		case 'grain':
 			return <Grain staerke={l.staerke} frequenz={l.frequenz} id={`g${i}`} blend="overlay" />;
 	}

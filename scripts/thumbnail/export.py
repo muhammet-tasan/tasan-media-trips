@@ -2,7 +2,7 @@
 """
 TASAN MEDIA Trips — thumbnail export + feed comparison (process stage S13).
 
-Renders every variant of src/<slug>/thumbnails.json (Remotion Stills `Thumb-<slug>-<id>`, 3840x2160)
+Renders every variant of src/<slug>/thumbnails.json (current round; rejected rounds live in thumbnails_runde<N>.json) (Remotion Stills `Thumb-<slug>-<id>`, 3840x2160)
 with ONE bundle, writes upload-ready files and a comparison sheet that shows each variant large and
 at realistic YouTube feed sizes (desktop home, mobile home, mobile search; dark + light, duration badge).
 
