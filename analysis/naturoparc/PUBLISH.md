@@ -21,7 +21,9 @@ Kandidaten: 48 Stills aus 22 Originalclips (`thumbnail_candidates.json`, `python
 | Koi + Kinder (0017) | Interaktion | erkennbare Kindergesichter (§2) | nein |
 | Nutrias mit Gemüse (0033 @ 8) | Humor | kleines Motiv, Schattenflecken | Reserve |
 
-## 2. Runde 2 (aktuell, 2026-12-05) — drei Compositing-Varianten
+## 2. Runde 2 (abgelehnt 2026-12-05) — drei Compositing-Varianten
+
+> **Nutzerentscheidung 2026-12-05:** Runde 2 ebenfalls abgelehnt („sehr schlecht“); der Nutzer lässt die Thumbnails mit ChatGPT erstellen. Die Dateien F/G/H bleiben als Archiv in `out/naturoparc/thumbnail/export/` und im CapCut-Ordner; die A/B-Empfehlung unten ist hinfällig. Konflikt mit §18 (keine KI-Bildinhalte) klärt der Nutzer.
 
 **Runde 1 (A–E) hat der Nutzer vollständig abgelehnt** (wirkten wie Folien, Broschüren, Preis-/Bestimmungstafeln, Standbilder; Tiere zu klein). Lessons: `docs/LEARNINGS.md` → Thumbnail; Regeln überarbeitet: `docs/PRODUCTION_STANDARDS.md` §18 (Feldnotiz verworfen, Designsprache noch offen).
 
