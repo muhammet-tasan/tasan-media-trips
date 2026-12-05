@@ -52,3 +52,6 @@ sfx-library/
 
 # Thumbnail source stills from family footage (scripts/thumbnail/frames.py --publish), never commit
 public/_thumbnail/
+
+# Official Remotion skills: real files in .agents/skills/ (skills-lock.json); .claude/skills/remotion-* are machine-local absolute symlinks
+.claude/skills/remotion-*
